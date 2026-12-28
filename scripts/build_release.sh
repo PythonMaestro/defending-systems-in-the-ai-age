@@ -24,6 +24,8 @@ ALLOW=(
   plans
   docs
   scripts
+  .github
+  .gitignore
 )
 # LICENSE is included only once it exists (added after author approval).
 [[ -f LICENSE ]] && ALLOW+=(LICENSE)
