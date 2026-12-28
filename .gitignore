@@ -1,0 +1,53 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Node.js (the PostgreSQL lab ships a lockfile, never installed code)
+node_modules/
+npm-debug.log*
+.pnpm-store/
+
+# Secrets and local configuration - never commit
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+secrets/
+.claude/
+.claude/settings.local.json
+
+# Local databases and lab scratch state
+*.sqlite
+*.sqlite3
+*.db
+hd-rls.*/
+pgdata/
+
+# Private author material - never publish from this repository
+manuscript/
+reviews/
+editorial/
+*_Manuscript_*.md
+*_Editorial_*.md
+*_Independent_Review*.md
+*_Review_Pack*/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Release build output
+dist/
+release/

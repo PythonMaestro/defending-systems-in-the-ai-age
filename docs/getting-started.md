@@ -1,0 +1,84 @@
+# Getting started
+
+This guide gets the Python fixtures running from a clean checkout. It assumes a Unix shell; Windows notes are included where the commands differ.
+
+## 1. What you need
+
+- `uv` (Python environment and package manager)
+- Python 3.12.x — `uv` can fetch it for you
+- Git
+
+The PostgreSQL exercise is optional and needs more; see [`lab-guide.md`](lab-guide.md).
+
+## 2. Get the files
+
+Either clone the repository:
+
+```sh
+git clone https://github.com/PythonMaestro/defending-systems-in-the-ai-age.git
+cd defending-systems-in-the-ai-age
+```
+
+…or download the companion archive from the repository's **Releases** page and verify it before unpacking:
+
+```sh
+shasum -a 256 -c SHA256SUMS.txt      # macOS
+sha256sum -c SHA256SUMS.txt          # GNU coreutils
+```
+
+Compare the printed digest against the one in the release notes. If they differ, stop and do not use the archive.
+
+## 3. Create the environment
+
+From the repository root:
+
+```sh
+uv venv --python 3.12
+uv pip install -r requirements.txt
+```
+
+`requirements.txt` pins one direct dependency, `cryptography==50.0.0`. If installation fails on x86-64 macOS, read [`reproducibility.md`](reproducibility.md) — that platform has no prebuilt wheel for this version and needs a source build.
+
+## 4. Run everything
+
+```sh
+.venv/bin/python run_python_labs.py
+```
+
+On Windows: `.venv\Scripts\python.exe run_python_labs.py`.
+
+Expect the final line:
+
+```
+RESULT: 715 passing local test methods, 20/20 programs matched
+```
+
+The runner hash-checks each program before running it, so a modified fixture fails rather than quietly passing. Anything other than `20/20` and a zero exit status is a failure — investigate it, don't ignore it.
+
+## 5. Run one lab
+
+```sh
+.venv/bin/python labs/HarborDesk_Chapter04_Authorization_Lab_v0.1.py
+```
+
+Each fixture prints a standard `unittest` summary. The per-program expected count is in `evidence/V4G3_Local_Test_Index.csv`.
+
+## 6. Check integrity
+
+```sh
+bash scripts/verify_source_integrity.sh    # payload matches the original V4G12 package
+.venv/bin/python scripts/check_counts.py   # documented baselines match the shipped data
+```
+
+## 7. Where to go next
+
+| You want to… | Read |
+|---|---|
+| Understand what each lab teaches and run the database exercise | [`lab-guide.md`](lab-guide.md) |
+| Use the threat matrices and scenario catalogue | [`security-assessment-guide.md`](security-assessment-guide.md) |
+| Reproduce the recorded evidence exactly, or understand environment drift | [`reproducibility.md`](reproducibility.md) |
+| See what the V4G12 candidate itself claims | [`v4g12-package-readme.md`](v4g12-package-readme.md) |
+
+## Before you run anything
+
+Every exercise is offline and synthetic by design. Keep it that way: run on synthetic data, offline fixtures, or an environment you are explicitly authorized to test. Never point the PostgreSQL exercise at an existing, shared or production database, and never supply live credentials or real tenant data.

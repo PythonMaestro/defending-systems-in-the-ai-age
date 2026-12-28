@@ -1,0 +1,836 @@
+=== Architecture_Defensive_Fixtures.py ===
+test_batch_limit (__main__.Tests.test_batch_limit) ... ok
+test_budget_and_rotation (__main__.Tests.test_budget_and_rotation) ... ok
+test_conflict (__main__.Tests.test_conflict) ... ok
+test_conflict_does_not_hide_unrelated_cluster (__main__.Tests.test_conflict_does_not_hide_unrelated_cluster) ... ok
+test_consent_binding (__main__.Tests.test_consent_binding) ... ok
+test_distinct_accounts (__main__.Tests.test_distinct_accounts) ... ok
+test_duplicate_delivery (__main__.Tests.test_duplicate_delivery) ... ok
+test_future_and_wrong_tick (__main__.Tests.test_future_and_wrong_tick) ... ok
+test_invalid_scopes (__main__.Tests.test_invalid_scopes) ... ok
+test_mfa_minimum (__main__.Tests.test_mfa_minimum) ... ok
+test_password_enrollment (__main__.Tests.test_password_enrollment) ... ok
+test_reservations_atomic_local (__main__.Tests.test_reservations_atomic_local) ... ok
+test_revoked_consent (__main__.Tests.test_revoked_consent) ... ok
+test_single_account (__main__.Tests.test_single_account) ... ok
+test_stale_events (__main__.Tests.test_stale_events) ... ok
+test_tenant_isolation (__main__.Tests.test_tenant_isolation) ... ok
+test_window_edges (__main__.Tests.test_window_edges) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.015s
+
+OK
+=== Chapter_07_Data_Secrets_Encryption_Lab.py ===
+test_audit_projection (__main__.LabTests.test_audit_projection) ... ok
+test_audit_rejects_free_text_outcome (__main__.LabTests.test_audit_rejects_free_text_outcome) ... ok
+test_authorized_read (__main__.LabTests.test_authorized_read) ... ok
+test_budget_concurrent_reservations (__main__.LabTests.test_budget_concurrent_reservations) ... ok
+test_budget_rotation_and_old_reads (__main__.LabTests.test_budget_rotation_and_old_reads) ... ok
+test_ciphertext_tamper (__main__.LabTests.test_ciphertext_tamper) ... ok
+test_cross_tenant_authorization (__main__.LabTests.test_cross_tenant_authorization) ... ok
+test_denied_same_tenant (__main__.LabTests.test_denied_same_tenant) ... ok
+test_migration (__main__.LabTests.test_migration) ... ok
+test_missing_version (__main__.LabTests.test_missing_version) ... ok
+test_nonce_and_ciphertext_differ (__main__.LabTests.test_nonce_and_ciphertext_differ) ... ok
+test_nonce_tamper (__main__.LabTests.test_nonce_tamper) ... ok
+test_password_correct_and_wrong (__main__.LabTests.test_password_correct_and_wrong) ... ok
+test_password_salts (__main__.LabTests.test_password_salts) ... ok
+test_rotation_reads_both_versions (__main__.LabTests.test_rotation_reads_both_versions) ... ok
+test_round_trip (__main__.LabTests.test_round_trip) ... ok
+test_truthy_permission_denied (__main__.LabTests.test_truthy_permission_denied) ... ok
+test_unreviewed_password_parameters_denied_before_kdf (__main__.LabTests.test_unreviewed_password_parameters_denied_before_kdf) ... ok
+test_wrong_existing_version (__main__.LabTests.test_wrong_existing_version) ... ok
+test_wrong_purpose (__main__.LabTests.test_wrong_purpose) ... ok
+test_wrong_record (__main__.LabTests.test_wrong_record) ... ok
+test_wrong_tenant (__main__.LabTests.test_wrong_tenant) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.357s
+
+OK
+=== Chapter_08_Infrastructure_Boundaries_Lab.py ===
+test_agent_database_denied (__main__.BoundaryTests.test_agent_database_denied) ... ok
+test_agent_tool_gateway (__main__.BoundaryTests.test_agent_tool_gateway) ... ok
+test_app_db (__main__.BoundaryTests.test_app_db) ... ok
+test_approved_model_request (__main__.BoundaryTests.test_approved_model_request) ... ok
+test_boolean_size_denied (__main__.BoundaryTests.test_boolean_size_denied) ... ok
+test_broker_admin (__main__.BoundaryTests.test_broker_admin) ... ok
+test_confidential_denied (__main__.BoundaryTests.test_confidential_denied) ... ok
+test_cross_tenant (__main__.BoundaryTests.test_cross_tenant) ... ok
+test_direct_admin_denied (__main__.BoundaryTests.test_direct_admin_denied) ... ok
+test_edge_api (__main__.BoundaryTests.test_edge_api) ... ok
+test_edge_database_denied (__main__.BoundaryTests.test_edge_database_denied) ... ok
+test_egress_broker_requires_network_flow (__main__.BoundaryTests.test_egress_broker_requires_network_flow) ... ok
+test_empty_tenant (__main__.BoundaryTests.test_empty_tenant) ... ok
+test_fetcher_metadata_denied (__main__.BoundaryTests.test_fetcher_metadata_denied) ... ok
+test_missing_egress_denies (__main__.BoundaryTests.test_missing_egress_denies) ... ok
+test_missing_ingress_denies (__main__.BoundaryTests.test_missing_ingress_denies) ... ok
+test_negative_size_denied (__main__.BoundaryTests.test_negative_size_denied) ... ok
+test_oversized_denied (__main__.BoundaryTests.test_oversized_denied) ... ok
+test_owner_policy_mismatches (__main__.BoundaryTests.test_owner_policy_mismatches) ... ok
+test_public_database_denied (__main__.BoundaryTests.test_public_database_denied) ... ok
+test_registered_catalog (__main__.BoundaryTests.test_registered_catalog) ... ok
+test_restricted_denied (__main__.BoundaryTests.test_restricted_denied) ... ok
+test_reverse_initiation_denied (__main__.BoundaryTests.test_reverse_initiation_denied) ... ok
+test_size_limit_inclusive (__main__.BoundaryTests.test_size_limit_inclusive) ... ok
+test_unauthorized (__main__.BoundaryTests.test_unauthorized) ... ok
+test_unknown_class_denied (__main__.BoundaryTests.test_unknown_class_denied) ... ok
+test_unknown_integration (__main__.BoundaryTests.test_unknown_integration) ... ok
+test_unknown_workload_denied (__main__.BoundaryTests.test_unknown_workload_denied) ... ok
+test_worker_queue (__main__.BoundaryTests.test_worker_queue) ... ok
+test_wrong_destination (__main__.BoundaryTests.test_wrong_destination) ... ok
+test_wrong_identity (__main__.BoundaryTests.test_wrong_identity) ... ok
+test_wrong_operation (__main__.BoundaryTests.test_wrong_operation) ... ok
+test_wrong_port_denied (__main__.BoundaryTests.test_wrong_port_denied) ... ok
+test_wrong_protocol_denied (__main__.BoundaryTests.test_wrong_protocol_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.002s
+
+OK
+=== HarborDesk_Chapter04_Authorization_Lab_v0.1.py ===
+test_AUTH_001_authorized_north_read (__main__.AuthorizationTests.test_AUTH_001_authorized_north_read) ... ok
+test_AUTH_001_cross_tenant_ticket_denied (__main__.AuthorizationTests.test_AUTH_001_cross_tenant_ticket_denied) ... ok
+test_AUTH_001_missing_ticket_denied (__main__.AuthorizationTests.test_AUTH_001_missing_ticket_denied) ... ok
+test_AUTH_001_multi_membership_selects_south (__main__.AuthorizationTests.test_AUTH_001_multi_membership_selects_south) ... ok
+test_AUTH_001_multi_membership_still_scoped_to_selection (__main__.AuthorizationTests.test_AUTH_001_multi_membership_still_scoped_to_selection) ... ok
+test_AUTH_001_no_read_role_denied (__main__.AuthorizationTests.test_AUTH_001_no_read_role_denied) ... ok
+test_AUTH_001_unentitled_tenant_denied (__main__.AuthorizationTests.test_AUTH_001_unentitled_tenant_denied) ... ok
+test_AUTH_002_other_membership_survives_revocation (__main__.AuthorizationTests.test_AUTH_002_other_membership_survives_revocation) ... ok
+test_AUTH_002_revoked_membership_denied (__main__.AuthorizationTests.test_AUTH_002_revoked_membership_denied) ... ok
+test_AUTH_003_unavailable_authority_denied (__main__.AuthorizationTests.test_AUTH_003_unavailable_authority_denied) ... ok
+test_SESSION_001_expiry_boundary (__main__.AuthorizationTests.test_SESSION_001_expiry_boundary) ... ok
+test_SESSION_001_revoked_handle_denied (__main__.AuthorizationTests.test_SESSION_001_revoked_handle_denied) ... ok
+test_SESSION_001_unknown_handle_denied (__main__.AuthorizationTests.test_SESSION_001_unknown_handle_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+=== HarborDesk_Chapter05_API_Lab_v0.1.py ===
+test_API_001_cross_tenant_and_missing_are_same (__main__.APITests.test_API_001_cross_tenant_and_missing_are_same) ... ok
+test_API_001_detail_authorized (__main__.APITests.test_API_001_detail_authorized) ... ok
+test_API_001_list_is_tenant_scoped (__main__.APITests.test_API_001_list_is_tenant_scoped) ... ok
+test_API_001_multi_membership_south (__main__.APITests.test_API_001_multi_membership_south) ... ok
+test_API_001_no_read_entitlement (__main__.APITests.test_API_001_no_read_entitlement) ... ok
+test_API_001_revocation (__main__.APITests.test_API_001_revocation) ... ok
+test_API_001_selected_tenant_not_authority (__main__.APITests.test_API_001_selected_tenant_not_authority) ... ok
+test_API_002_expiry (__main__.APITests.test_API_002_expiry) ... ok
+test_API_002_missing_identity (__main__.APITests.test_API_002_missing_identity) ... ok
+test_API_003_duplicate_parameter (__main__.APITests.test_API_003_duplicate_parameter) ... ok
+test_API_003_invalid_limit (__main__.APITests.test_API_003_invalid_limit) ... ok
+test_API_003_query_size (__main__.APITests.test_API_003_query_size) ... ok
+test_API_003_unknown_field (__main__.APITests.test_API_003_unknown_field) ... ok
+test_API_003_wrong_method (__main__.APITests.test_API_003_wrong_method) ... ok
+test_API_004_literal_apostrophe_search (__main__.APITests.test_API_004_literal_apostrophe_search) ... ok
+test_API_004_sql_metacharacters_are_literal (__main__.APITests.test_API_004_sql_metacharacters_are_literal) ... ok
+test_API_005_fields_and_headers (__main__.APITests.test_API_005_fields_and_headers) ... ok
+test_API_006_rate_limit_shared_across_tenant_selection (__main__.APITests.test_API_006_rate_limit_shared_across_tenant_selection) ... ok
+test_API_007_authority_unavailable (__main__.APITests.test_API_007_authority_unavailable) ... ok
+test_API_007_storage_failure_generic (__main__.APITests.test_API_007_storage_failure_generic) ... ok
+test_limit_boundaries (__main__.APITests.test_limit_boundaries) ... ok
+test_raw_query_boundary_independent (__main__.APITests.test_raw_query_boundary_independent) ... ok
+test_search_length_boundary (__main__.APITests.test_search_length_boundary) ... ok
+test_tenant_format_independent (__main__.APITests.test_tenant_format_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.020s
+
+OK
+=== HarborDesk_Chapter06_Isolation_Lab_v0.1.py ===
+test_ISO_001_nonmember_denied (__main__.IsolationTests.test_ISO_001_nonmember_denied) ... ok
+test_ISO_001_same_local_id_different_tenant (__main__.IsolationTests.test_ISO_001_same_local_id_different_tenant) ... ok
+test_ISO_001_wrong_tenant_record_denied (__main__.IsolationTests.test_ISO_001_wrong_tenant_record_denied) ... ok
+test_ISO_002_composite_fk_accepts_matching_parent (__main__.IsolationTests.test_ISO_002_composite_fk_accepts_matching_parent) ... ok
+test_ISO_002_composite_fk_rejects_cross_tenant_parent (__main__.IsolationTests.test_ISO_002_composite_fk_rejects_cross_tenant_parent) ... ok
+test_ISO_002_duplicate_id_same_tenant_rejected (__main__.IsolationTests.test_ISO_002_duplicate_id_same_tenant_rejected) ... ok
+test_ISO_003_cache_does_not_grant_role (__main__.IsolationTests.test_ISO_003_cache_does_not_grant_role) ... ok
+test_ISO_003_cache_hit_rechecks_membership (__main__.IsolationTests.test_ISO_003_cache_hit_rechecks_membership) ... ok
+test_ISO_003_cache_separates_tenants (__main__.IsolationTests.test_ISO_003_cache_separates_tenants) ... ok
+test_ISO_003_update_invalidates_only_selected_tenant (__main__.IsolationTests.test_ISO_003_update_invalidates_only_selected_tenant) ... ok
+test_ISO_004_enqueue_denies_unowned_record (__main__.IsolationTests.test_ISO_004_enqueue_denies_unowned_record) ... ok
+test_ISO_004_no_second_execution (__main__.IsolationTests.test_ISO_004_no_second_execution) ... ok
+test_ISO_004_result_denied_after_revocation (__main__.IsolationTests.test_ISO_004_result_denied_after_revocation) ... ok
+test_ISO_004_result_denies_other_selected_tenant (__main__.IsolationTests.test_ISO_004_result_denies_other_selected_tenant) ... ok
+test_ISO_004_result_denies_other_user_same_tenant (__main__.IsolationTests.test_ISO_004_result_denies_other_user_same_tenant) ... ok
+test_ISO_004_worker_reads_correct_tenant (__main__.IsolationTests.test_ISO_004_worker_reads_correct_tenant) ... ok
+test_ISO_004_worker_rechecks_revocation (__main__.IsolationTests.test_ISO_004_worker_rechecks_revocation) ... ok
+test_changed_record_invalidates_completed_result (__main__.IsolationTests.test_changed_record_invalidates_completed_result) ... ok
+test_enqueue_authority_independent_of_record (__main__.IsolationTests.test_enqueue_authority_independent_of_record) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.011s
+
+OK
+=== HarborDesk_Chapter09_Release_Policy_Lab_v0.1.py ===
+test_altered_material (__main__.ReleaseTests.test_altered_material) ... ok
+test_approved_release (__main__.ReleaseTests.test_approved_release) ... ok
+test_bad_inputs_audited (__main__.ReleaseTests.test_bad_inputs_audited) ... ok
+test_changed_artifact (__main__.ReleaseTests.test_changed_artifact) ... ok
+test_changed_dependency_origin (__main__.ReleaseTests.test_changed_dependency_origin) ... ok
+test_changed_dependency_version (__main__.ReleaseTests.test_changed_dependency_version) ... ok
+test_changed_sbom (__main__.ReleaseTests.test_changed_sbom) ... ok
+test_duplicate_admission_denied (__main__.ReleaseTests.test_duplicate_admission_denied) ... ok
+test_duplicate_lock_rejected (__main__.ReleaseTests.test_duplicate_lock_rejected) ... ok
+test_expired_review (__main__.ReleaseTests.test_expired_review) ... ok
+test_extra_material (__main__.ReleaseTests.test_extra_material) ... ok
+test_failed_scan (__main__.ReleaseTests.test_failed_scan) ... ok
+test_missing_material (__main__.ReleaseTests.test_missing_material) ... ok
+test_missing_review (__main__.ReleaseTests.test_missing_review) ... ok
+test_missing_scan (__main__.ReleaseTests.test_missing_scan) ... ok
+test_missing_signature (__main__.ReleaseTests.test_missing_signature) ... ok
+test_new_review_allows_retry (__main__.ReleaseTests.test_new_review_allows_retry) ... ok
+test_review_wrong_artifact (__main__.ReleaseTests.test_review_wrong_artifact) ... ok
+test_review_wrong_authority (__main__.ReleaseTests.test_review_wrong_authority) ... ok
+test_review_wrong_environment (__main__.ReleaseTests.test_review_wrong_environment) ... ok
+test_review_wrong_provenance (__main__.ReleaseTests.test_review_wrong_provenance) ... ok
+test_revoked_review (__main__.ReleaseTests.test_revoked_review) ... ok
+test_scan_wrong_artifact (__main__.ReleaseTests.test_scan_wrong_artifact) ... ok
+test_signed_inventory_mismatch (__main__.ReleaseTests.test_signed_inventory_mismatch) ... ok
+test_signed_wrong_builder (__main__.ReleaseTests.test_signed_wrong_builder) ... ok
+test_signed_wrong_commit (__main__.ReleaseTests.test_signed_wrong_commit) ... ok
+test_signed_wrong_format (__main__.ReleaseTests.test_signed_wrong_format) ... ok
+test_signed_wrong_manifest_digest (__main__.ReleaseTests.test_signed_wrong_manifest_digest) ... ok
+test_signed_wrong_repository (__main__.ReleaseTests.test_signed_wrong_repository) ... ok
+test_signed_wrong_workflow (__main__.ReleaseTests.test_signed_wrong_workflow) ... ok
+test_stale_scan (__main__.ReleaseTests.test_stale_scan) ... ok
+test_unapproved_actor (__main__.ReleaseTests.test_unapproved_actor) ... ok
+test_unauthenticated_provenance_change (__main__.ReleaseTests.test_unauthenticated_provenance_change) ... ok
+test_unavailable_authority (__main__.ReleaseTests.test_unavailable_authority) ... ok
+test_wrong_environment (__main__.ReleaseTests.test_wrong_environment) ... ok
+test_wrong_signature_type (__main__.ReleaseTests.test_wrong_signature_type) ... ok
+test_wrong_signing_key (__main__.ReleaseTests.test_wrong_signing_key) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.029s
+
+OK
+=== HarborDesk_Chapter10_Developer_Agent_Policy_Lab_v0.2.py ===
+test_actual_action_budget (__main__.Tests.test_actual_action_budget) ... ok
+test_allowed_read (__main__.Tests.test_allowed_read) ... ok
+test_approved_edit (__main__.Tests.test_approved_edit) ... ok
+test_ascii_exact_byte_limit (__main__.Tests.test_ascii_exact_byte_limit) ... ok
+test_ascii_over_byte_limit (__main__.Tests.test_ascii_over_byte_limit) ... ok
+test_boolean_revision (__main__.Tests.test_boolean_revision) ... ok
+test_budget (__main__.Tests.test_budget) ... ok
+test_consumed_approval_and_counter (__main__.Tests.test_consumed_approval_and_counter) ... ok
+test_empty_edit (__main__.Tests.test_empty_edit) ... ok
+test_events_omit_raw_content (__main__.Tests.test_events_omit_raw_content) ... ok
+test_expired_approval (__main__.Tests.test_expired_approval) ... ok
+test_expired_task (__main__.Tests.test_expired_task) ... ok
+test_fixed_test_request (__main__.Tests.test_fixed_test_request) ... ok
+test_invalid_resource_type (__main__.Tests.test_invalid_resource_type) ... ok
+test_invalid_unicode_denied_without_mutation (__main__.Tests.test_invalid_unicode_denied_without_mutation) ... ok
+test_missing_approval (__main__.Tests.test_missing_approval) ... ok
+test_multibyte_exact_byte_limit (__main__.Tests.test_multibyte_exact_byte_limit) ... ok
+test_multibyte_over_byte_limit (__main__.Tests.test_multibyte_over_byte_limit) ... ok
+test_no_dependency_install (__main__.Tests.test_no_dependency_install) ... ok
+test_no_deploy (__main__.Tests.test_no_deploy) ... ok
+test_no_network (__main__.Tests.test_no_network) ... ok
+test_no_push (__main__.Tests.test_no_push) ... ok
+test_no_shell (__main__.Tests.test_no_shell) ... ok
+test_oversize_edit (__main__.Tests.test_oversize_edit) ... ok
+test_private_read (__main__.Tests.test_private_read) ... ok
+test_protected_release_edit (__main__.Tests.test_protected_release_edit) ... ok
+test_repeat_after_success (__main__.Tests.test_repeat_after_success) ... ok
+test_revoked_approval (__main__.Tests.test_revoked_approval) ... ok
+test_self_approval_denied (__main__.Tests.test_self_approval_denied) ... ok
+test_spent_approval (__main__.Tests.test_spent_approval) ... ok
+test_stale_revision (__main__.Tests.test_stale_revision) ... ok
+test_stop (__main__.Tests.test_stop) ... ok
+test_unapproved_test_label (__main__.Tests.test_unapproved_test_label) ... ok
+test_unavailable_policy (__main__.Tests.test_unavailable_policy) ... ok
+test_unknown_resource (__main__.Tests.test_unknown_resource) ... ok
+test_wrong_actor (__main__.Tests.test_wrong_actor) ... ok
+test_wrong_approval_actor (__main__.Tests.test_wrong_approval_actor) ... ok
+test_wrong_approval_digest (__main__.Tests.test_wrong_approval_digest) ... ok
+test_wrong_approval_task (__main__.Tests.test_wrong_approval_task) ... ok
+test_wrong_proposal_schema (__main__.Tests.test_wrong_proposal_schema) ... ok
+test_wrong_repository (__main__.Tests.test_wrong_repository) ... ok
+test_wrong_task (__main__.Tests.test_wrong_task) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.005s
+
+OK
+=== HarborDesk_Chapter11_Model_Boundary_Lab_v0.1.py ===
+test_allowed_summary (__main__.Tests.test_allowed_summary) ... ok
+test_bad_context_type (__main__.Tests.test_bad_context_type) ... ok
+test_budget_counts_denials (__main__.Tests.test_budget_counts_denials) ... ok
+test_budget_counts_model_calls (__main__.Tests.test_budget_counts_model_calls) ... ok
+test_cross_tenant_context (__main__.Tests.test_cross_tenant_context) ... ok
+test_denied_context_never_prepared (__main__.Tests.test_denied_context_never_prepared) ... ok
+test_empty_query (__main__.Tests.test_empty_query) ... ok
+test_exact_context_projection (__main__.Tests.test_exact_context_projection) ... ok
+test_expired_session (__main__.Tests.test_expired_session) ... ok
+test_large_query (__main__.Tests.test_large_query) ... ok
+test_model_change_before_render (__main__.Tests.test_model_change_before_render) ... ok
+test_model_cross_tenant_reference (__main__.Tests.test_model_cross_tenant_reference) ... ok
+test_model_extra_field (__main__.Tests.test_model_extra_field) ... ok
+test_model_invalid_template_type (__main__.Tests.test_model_invalid_template_type) ... ok
+test_model_invalid_type (__main__.Tests.test_model_invalid_type) ... ok
+test_model_missing_field (__main__.Tests.test_model_missing_field) ... ok
+test_model_not_dict (__main__.Tests.test_model_not_dict) ... ok
+test_model_tool_template (__main__.Tests.test_model_tool_template) ... ok
+test_model_unknown_reference (__main__.Tests.test_model_unknown_reference) ... ok
+test_model_unknown_template (__main__.Tests.test_model_unknown_template) ... ok
+test_model_write_template (__main__.Tests.test_model_write_template) ... ok
+test_multibyte_query (__main__.Tests.test_multibyte_query) ... ok
+test_no_model_text_in_events (__main__.Tests.test_no_model_text_in_events) ... ok
+test_no_private_note_in_output_or_events (__main__.Tests.test_no_private_note_in_output_or_events) ... ok
+test_nontext_query (__main__.Tests.test_nontext_query) ... ok
+test_policy_down (__main__.Tests.test_policy_down) ... ok
+test_resource_change_before_render (__main__.Tests.test_resource_change_before_render) ... ok
+test_revocation_before_render (__main__.Tests.test_revocation_before_render) ... ok
+test_revoked_membership (__main__.Tests.test_revoked_membership) ... ok
+test_stop_before_render (__main__.Tests.test_stop_before_render) ... ok
+test_stopped (__main__.Tests.test_stopped) ... ok
+test_unapproved_model (__main__.Tests.test_unapproved_model) ... ok
+test_unapproved_revision (__main__.Tests.test_unapproved_revision) ... ok
+test_unknown_actor_does_not_charge_session (__main__.Tests.test_unknown_actor_does_not_charge_session) ... ok
+test_unknown_context (__main__.Tests.test_unknown_context) ... ok
+test_wrong_actor (__main__.Tests.test_wrong_actor) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.003s
+
+OK
+=== HarborDesk_Chapter12_Retrieval_Boundary_Lab_v0.1.py ===
+test_acl_change_before_projection (__main__.Tests.test_acl_change_before_projection) ... ok
+test_allowed_projection (__main__.Tests.test_allowed_projection) ... ok
+test_cache_hit (__main__.Tests.test_cache_hit) ... ok
+test_cache_poison_ref_denied (__main__.Tests.test_cache_poison_ref_denied) ... ok
+test_cache_rechecks_acl (__main__.Tests.test_cache_rechecks_acl) ... ok
+test_cache_rechecks_deletion (__main__.Tests.test_cache_rechecks_deletion) ... ok
+test_cache_rechecks_expiry (__main__.Tests.test_cache_rechecks_expiry) ... ok
+test_cache_rechecks_membership (__main__.Tests.test_cache_rechecks_membership) ... ok
+test_cache_rechecks_version (__main__.Tests.test_cache_rechecks_version) ... ok
+test_cache_stores_refs_only (__main__.Tests.test_cache_stores_refs_only) ... ok
+test_cache_tenant_scope (__main__.Tests.test_cache_tenant_scope) ... ok
+test_cache_user_scope (__main__.Tests.test_cache_user_scope) ... ok
+test_candidate_budget (__main__.Tests.test_candidate_budget) ... ok
+test_cross_tenant (__main__.Tests.test_cross_tenant) ... ok
+test_delete_before_projection (__main__.Tests.test_delete_before_projection) ... ok
+test_document_purpose (__main__.Tests.test_document_purpose) ... ok
+test_duplicate_refs (__main__.Tests.test_duplicate_refs) ... ok
+test_expired_documents (__main__.Tests.test_expired_documents) ... ok
+test_invalid_ref_type (__main__.Tests.test_invalid_ref_type) ... ok
+test_invalid_ref_version_type (__main__.Tests.test_invalid_ref_version_type) ... ok
+test_malformed_actor_denied (__main__.Tests.test_malformed_actor_denied) ... ok
+test_membership_revoked (__main__.Tests.test_membership_revoked) ... ok
+test_no_private_or_query_in_events (__main__.Tests.test_no_private_or_query_in_events) ... ok
+test_personal_memory_owner (__main__.Tests.test_personal_memory_owner) ... ok
+test_policy_failure_before_projection (__main__.Tests.test_policy_failure_before_projection) ... ok
+test_policy_unavailable (__main__.Tests.test_policy_unavailable) ... ok
+test_quarantine (__main__.Tests.test_quarantine) ... ok
+test_query_bytes (__main__.Tests.test_query_bytes) ... ok
+test_query_empty (__main__.Tests.test_query_empty) ... ok
+test_query_type (__main__.Tests.test_query_type) ... ok
+test_reinstated_document_after_cache_refresh (__main__.Tests.test_reinstated_document_after_cache_refresh) ... ok
+test_result_budget (__main__.Tests.test_result_budget) ... ok
+test_revocation_before_projection (__main__.Tests.test_revocation_before_projection) ... ok
+test_same_tenant_document_acl (__main__.Tests.test_same_tenant_document_acl) ... ok
+test_south_scope (__main__.Tests.test_south_scope) ... ok
+test_stale_version (__main__.Tests.test_stale_version) ... ok
+test_tenant_check_independent_of_reader_acl (__main__.Tests.test_tenant_check_independent_of_reader_acl) ... ok
+test_tombstone (__main__.Tests.test_tombstone) ... ok
+test_unapproved_source (__main__.Tests.test_unapproved_source) ... ok
+test_unknown_actor (__main__.Tests.test_unknown_actor) ... ok
+test_unknown_ref (__main__.Tests.test_unknown_ref) ... ok
+test_version_change_before_projection (__main__.Tests.test_version_change_before_projection) ... ok
+test_wrong_purpose (__main__.Tests.test_wrong_purpose) ... ok
+test_wrong_tenant (__main__.Tests.test_wrong_tenant) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.004s
+
+OK
+=== HarborDesk_Chapter13_Tool_Gateway_Lab_v0.1.py ===
+test_actor (__main__.Tests.test_actor) ... ok
+test_allowed (__main__.Tests.test_allowed) ... ok
+test_audience (__main__.Tests.test_audience) ... ok
+test_budget_counts_denials (__main__.Tests.test_budget_counts_denials) ... ok
+test_budget_counts_success (__main__.Tests.test_budget_counts_success) ... ok
+test_cross_tenant (__main__.Tests.test_cross_tenant) ... ok
+test_deleted_resource (__main__.Tests.test_deleted_resource) ... ok
+test_disabled_tool_even_when_approved_snapshot_matches (__main__.Tests.test_disabled_tool_even_when_approved_snapshot_matches) ... ok
+test_empty_resource (__main__.Tests.test_empty_resource) ... ok
+test_events_exclude_raw_fields (__main__.Tests.test_events_exclude_raw_fields) ... ok
+test_expiry (__main__.Tests.test_expiry) ... ok
+test_extra_field (__main__.Tests.test_extra_field) ... ok
+test_grant_expiry (__main__.Tests.test_grant_expiry) ... ok
+test_grant_revision (__main__.Tests.test_grant_revision) ... ok
+test_grant_server (__main__.Tests.test_grant_server) ... ok
+test_inactive_claims (__main__.Tests.test_inactive_claims) ... ok
+test_issuer (__main__.Tests.test_issuer) ... ok
+test_malformed_claims_scope (__main__.Tests.test_malformed_claims_scope) ... ok
+test_membership (__main__.Tests.test_membership) ... ok
+test_missing_claims (__main__.Tests.test_missing_claims) ... ok
+test_missing_field (__main__.Tests.test_missing_field) ... ok
+test_nonread_tool_even_when_approved_snapshot_matches (__main__.Tests.test_nonread_tool_even_when_approved_snapshot_matches) ... ok
+test_policy_failure (__main__.Tests.test_policy_failure) ... ok
+test_proposal_type (__main__.Tests.test_proposal_type) ... ok
+test_registry_change_before_dispatch (__main__.Tests.test_registry_change_before_dispatch) ... ok
+test_registry_disabled (__main__.Tests.test_registry_disabled) ... ok
+test_registry_effect (__main__.Tests.test_registry_effect) ... ok
+test_registry_missing (__main__.Tests.test_registry_missing) ... ok
+test_registry_revision (__main__.Tests.test_registry_revision) ... ok
+test_registry_server (__main__.Tests.test_registry_server) ... ok
+test_resource_change_before_dispatch (__main__.Tests.test_resource_change_before_dispatch) ... ok
+test_resource_size (__main__.Tests.test_resource_size) ... ok
+test_resource_tenant_changed (__main__.Tests.test_resource_tenant_changed) ... ok
+test_resource_type (__main__.Tests.test_resource_type) ... ok
+test_revoke_before_dispatch (__main__.Tests.test_revoke_before_dispatch) ... ok
+test_revoked_grant (__main__.Tests.test_revoked_grant) ... ok
+test_same_tenant_out_of_scope (__main__.Tests.test_same_tenant_out_of_scope) ... ok
+test_scope (__main__.Tests.test_scope) ... ok
+test_stop_before_dispatch (__main__.Tests.test_stop_before_dispatch) ... ok
+test_stopped (__main__.Tests.test_stopped) ... ok
+test_subject (__main__.Tests.test_subject) ... ok
+test_task (__main__.Tests.test_task) ... ok
+test_tool_type (__main__.Tests.test_tool_type) ... ok
+test_transfer_tool (__main__.Tests.test_transfer_tool) ... ok
+test_unknown_client_does_not_charge_task (__main__.Tests.test_unknown_client_does_not_charge_task) ... ok
+test_unregistered_tool (__main__.Tests.test_unregistered_tool) ... ok
+test_write_tool (__main__.Tests.test_write_tool) ... ok
+test_wrong_downstream_audience (__main__.Tests.test_wrong_downstream_audience) ... ok
+test_wrong_downstream_identity (__main__.Tests.test_wrong_downstream_identity) ... ok
+test_wrong_downstream_scope (__main__.Tests.test_wrong_downstream_scope) ... ok
+test_wrong_grant_client (__main__.Tests.test_wrong_grant_client) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.005s
+
+OK
+=== HarborDesk_Chapter14_Autonomous_Action_Lab_v0.1.py ===
+test_attempt_budget_includes_denials (__main__.Tests.test_attempt_budget_includes_denials) ... ok
+test_changed_label (__main__.Tests.test_changed_label) ... ok
+test_commit (__main__.Tests.test_commit) ... ok
+test_concurrent_different_requests_same_approval (__main__.Tests.test_concurrent_different_requests_same_approval) ... ok
+test_concurrent_same_request (__main__.Tests.test_concurrent_same_request) ... ok
+test_consumed_approval (__main__.Tests.test_consumed_approval) ... ok
+test_cross_tenant (__main__.Tests.test_cross_tenant) ... ok
+test_cross_tenant_quota_independent (__main__.Tests.test_cross_tenant_quota_independent) ... ok
+test_effect_budget (__main__.Tests.test_effect_budget) ... ok
+test_effect_budget_after_commit (__main__.Tests.test_effect_budget_after_commit) ... ok
+test_empty_approval_id (__main__.Tests.test_empty_approval_id) ... ok
+test_empty_request_id (__main__.Tests.test_empty_request_id) ... ok
+test_events_no_proposal_payload (__main__.Tests.test_events_no_proposal_payload) ... ok
+test_expired_approval (__main__.Tests.test_expired_approval) ... ok
+test_invalid_other_tasks_not_charged (__main__.Tests.test_invalid_other_tasks_not_charged) ... ok
+test_invalid_text_is_counted_and_audited (__main__.Tests.test_invalid_text_is_counted_and_audited) ... ok
+test_large_request_id (__main__.Tests.test_large_request_id) ... ok
+test_missing_approval (__main__.Tests.test_missing_approval) ... ok
+test_other_ticket (__main__.Tests.test_other_ticket) ... ok
+test_policy_unavailable (__main__.Tests.test_policy_unavailable) ... ok
+test_proposal_and_approval_length_limits (__main__.Tests.test_proposal_and_approval_length_limits) ... ok
+test_proposal_cannot_choose_other_task_quota (__main__.Tests.test_proposal_cannot_choose_other_task_quota) ... ok
+test_receipt_after_membership_revoke (__main__.Tests.test_receipt_after_membership_revoke) ... ok
+test_receipt_after_stop (__main__.Tests.test_receipt_after_stop) ... ok
+test_replay_commits_observable_evidence (__main__.Tests.test_replay_commits_observable_evidence) ... ok
+test_replay_new_key (__main__.Tests.test_replay_new_key) ... ok
+test_resource_tenant_change (__main__.Tests.test_resource_tenant_change) ... ok
+test_retry_changed_approval (__main__.Tests.test_retry_changed_approval) ... ok
+test_retry_changed_payload (__main__.Tests.test_retry_changed_payload) ... ok
+test_retry_same_request (__main__.Tests.test_retry_same_request) ... ok
+test_revoked_approval (__main__.Tests.test_revoked_approval) ... ok
+test_revoked_membership (__main__.Tests.test_revoked_membership) ... ok
+test_revoked_task (__main__.Tests.test_revoked_task) ... ok
+test_rollback_and_retry (__main__.Tests.test_rollback_and_retry) ... ok
+test_second_approved_revision (__main__.Tests.test_second_approved_revision) ... ok
+test_self_approval (__main__.Tests.test_self_approval) ... ok
+test_stale_version (__main__.Tests.test_stale_version) ... ok
+test_stopped (__main__.Tests.test_stopped) ... ok
+test_task_expiry (__main__.Tests.test_task_expiry) ... ok
+test_text_limit_independent (__main__.Tests.test_text_limit_independent) ... ok
+test_unknown_actor_does_not_charge_task (__main__.Tests.test_unknown_actor_does_not_charge_task) ... ok
+test_unsupported_label (__main__.Tests.test_unsupported_label) ... ok
+test_unsupported_operation (__main__.Tests.test_unsupported_operation) ... ok
+test_wrong_actor (__main__.Tests.test_wrong_actor) ... ok
+test_wrong_approval_actor (__main__.Tests.test_wrong_approval_actor) ... ok
+test_wrong_approval_task (__main__.Tests.test_wrong_approval_task) ... ok
+test_wrong_proposal_type (__main__.Tests.test_wrong_proposal_type) ... ok
+test_wrong_reviewer (__main__.Tests.test_wrong_reviewer) ... ok
+test_wrong_task (__main__.Tests.test_wrong_task) ... ok
+test_wrong_tenant (__main__.Tests.test_wrong_tenant) ... ok
+test_wrong_version_type (__main__.Tests.test_wrong_version_type) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 1.633s
+
+OK
+=== HarborDesk_Chapter15_Independent_Verification_Lab_v0.1.py ===
+test_approval_before_verification (__main__.Tests.test_approval_before_verification) ... ok
+test_approval_consumed (__main__.Tests.test_approval_consumed) ... ok
+test_approver_is_requester (__main__.Tests.test_approver_is_requester) ... ok
+test_approver_is_verifier (__main__.Tests.test_approver_is_verifier) ... ok
+test_approver_role_revoked (__main__.Tests.test_approver_role_revoked) ... ok
+test_attempt_budget (__main__.Tests.test_attempt_budget) ... ok
+test_case_expiry (__main__.Tests.test_case_expiry) ... ok
+test_changed_approval_binding (__main__.Tests.test_changed_approval_binding) ... ok
+test_changed_destination (__main__.Tests.test_changed_destination) ... ok
+test_contact_inactive (__main__.Tests.test_contact_inactive) ... ok
+test_contact_revision_changed (__main__.Tests.test_contact_revision_changed) ... ok
+test_contact_same_as_intake (__main__.Tests.test_contact_same_as_intake) ... ok
+test_contact_wrong_supplier (__main__.Tests.test_contact_wrong_supplier) ... ok
+test_contact_wrong_tenant (__main__.Tests.test_contact_wrong_tenant) ... ok
+test_event_minimization (__main__.Tests.test_event_minimization) ... ok
+test_expired_approval (__main__.Tests.test_expired_approval) ... ok
+test_future_approval (__main__.Tests.test_future_approval) ... ok
+test_missing_approval (__main__.Tests.test_missing_approval) ... ok
+test_missing_verification (__main__.Tests.test_missing_verification) ... ok
+test_other_authorized_requester_cannot_act_for_case (__main__.Tests.test_other_authorized_requester_cannot_act_for_case) ... ok
+test_policy_unavailable (__main__.Tests.test_policy_unavailable) ... ok
+test_positive (__main__.Tests.test_positive) ... ok
+test_recent_contact_change (__main__.Tests.test_recent_contact_change) ... ok
+test_repeated_release (__main__.Tests.test_repeated_release) ... ok
+test_requester_revoked (__main__.Tests.test_requester_revoked) ... ok
+test_revoked_approval (__main__.Tests.test_revoked_approval) ... ok
+test_schema (__main__.Tests.test_schema) ... ok
+test_stopped (__main__.Tests.test_stopped) ... ok
+test_unknown_case (__main__.Tests.test_unknown_case) ... ok
+test_unknown_requester_does_not_charge_case (__main__.Tests.test_unknown_requester_does_not_charge_case) ... ok
+test_unregistered_channel (__main__.Tests.test_unregistered_channel) ... ok
+test_unsupported_method (__main__.Tests.test_unsupported_method) ... ok
+test_verification_before_contact_version (__main__.Tests.test_verification_before_contact_version) ... ok
+test_verification_consumed (__main__.Tests.test_verification_consumed) ... ok
+test_verification_during_contact_hold (__main__.Tests.test_verification_during_contact_hold) ... ok
+test_verification_expired (__main__.Tests.test_verification_expired) ... ok
+test_verification_future (__main__.Tests.test_verification_future) ... ok
+test_verification_revoked (__main__.Tests.test_verification_revoked) ... ok
+test_verification_wrong_version (__main__.Tests.test_verification_wrong_version) ... ok
+test_verifier_is_requester (__main__.Tests.test_verifier_is_requester) ... ok
+test_verifier_role_revoked (__main__.Tests.test_verifier_role_revoked) ... ok
+test_wrong_actor (__main__.Tests.test_wrong_actor) ... ok
+test_wrong_verification_binding (__main__.Tests.test_wrong_verification_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.007s
+
+OK
+=== HarborDesk_Chapter16_Detection_Lab_v0.2.py ===
+test_actor_isolation (__main__.DetectionTests.test_actor_isolation) ... ok
+test_all_conflict_orders (__main__.DetectionTests.test_all_conflict_orders) ... ok
+test_below_threshold (__main__.DetectionTests.test_below_threshold) ... ok
+test_boolean_sequence (__main__.DetectionTests.test_boolean_sequence) ... ok
+test_canary (__main__.DetectionTests.test_canary) ... ok
+test_checkpoint_count_mismatch (__main__.DetectionTests.test_checkpoint_count_mismatch) ... ok
+test_checkpoint_count_type (__main__.DetectionTests.test_checkpoint_count_type) ... ok
+test_checkpoint_missing_fields (__main__.DetectionTests.test_checkpoint_missing_fields) ... ok
+test_checkpoint_tag_format (__main__.DetectionTests.test_checkpoint_tag_format) ... ok
+test_checkpoint_tag_type (__main__.DetectionTests.test_checkpoint_tag_type) ... ok
+test_checkpoint_wrong_generation_denied (__main__.DetectionTests.test_checkpoint_wrong_generation_denied) ... ok
+test_checkpoint_wrong_stream_denied (__main__.DetectionTests.test_checkpoint_wrong_stream_denied) ... ok
+test_clock_regression (__main__.DetectionTests.test_clock_regression) ... ok
+test_configuration (__main__.DetectionTests.test_configuration) ... ok
+test_conflict_preserves_other_source_alert (__main__.DetectionTests.test_conflict_preserves_other_source_alert) ... ok
+test_conflicting_id (__main__.DetectionTests.test_conflicting_id) ... ok
+test_conflicting_sequence (__main__.DetectionTests.test_conflicting_sequence) ... ok
+test_context_mandatory (__main__.DetectionTests.test_context_mandatory) ... ok
+test_duplicate_cannot_raise_count (__main__.DetectionTests.test_duplicate_cannot_raise_count) ... ok
+test_duplicate_normalizes (__main__.DetectionTests.test_duplicate_normalizes) ... ok
+test_egress (__main__.DetectionTests.test_egress) ... ok
+test_empty (__main__.DetectionTests.test_empty) ... ok
+test_exact_window (__main__.DetectionTests.test_exact_window) ... ok
+test_future (__main__.DetectionTests.test_future) ... ok
+test_integrity_changed (__main__.DetectionTests.test_integrity_changed) ... ok
+test_integrity_checkpoint_wrong (__main__.DetectionTests.test_integrity_checkpoint_wrong) ... ok
+test_integrity_empty (__main__.DetectionTests.test_integrity_empty) ... ok
+test_integrity_reordered (__main__.DetectionTests.test_integrity_reordered) ... ok
+test_integrity_suffix_removed (__main__.DetectionTests.test_integrity_suffix_removed) ... ok
+test_integrity_unanchored_prefix_is_not_proof (__main__.DetectionTests.test_integrity_unanchored_prefix_is_not_proof) ... ok
+test_integrity_valid (__main__.DetectionTests.test_integrity_valid) ... ok
+test_integrity_wrong_key (__main__.DetectionTests.test_integrity_wrong_key) ... ok
+test_invalid_context (__main__.DetectionTests.test_invalid_context) ... ok
+test_invalid_events_do_not_suppress_healthy_source (__main__.DetectionTests.test_invalid_events_do_not_suppress_healthy_source) ... ok
+test_invalid_identifier (__main__.DetectionTests.test_invalid_identifier) ... ok
+test_invalid_record_shapes_return_false (__main__.DetectionTests.test_invalid_record_shapes_return_false) ... ok
+test_invalid_tenant (__main__.DetectionTests.test_invalid_tenant) ... ok
+test_kind_isolation (__main__.DetectionTests.test_kind_isolation) ... ok
+test_max_batch (__main__.DetectionTests.test_max_batch) ... ok
+test_missing_field (__main__.DetectionTests.test_missing_field) ... ok
+test_negative_time (__main__.DetectionTests.test_negative_time) ... ok
+test_no_heartbeat (__main__.DetectionTests.test_no_heartbeat) ... ok
+test_ordinary_event_not_heartbeat (__main__.DetectionTests.test_ordinary_event_not_heartbeat) ... ok
+test_outside_window (__main__.DetectionTests.test_outside_window) ... ok
+test_recent_heartbeat (__main__.DetectionTests.test_recent_heartbeat) ... ok
+test_reordered_batch (__main__.DetectionTests.test_reordered_batch) ... ok
+test_sequence_gap (__main__.DetectionTests.test_sequence_gap) ... ok
+test_single_alert_per_scope (__main__.DetectionTests.test_single_alert_per_scope) ... ok
+test_source_kind_mismatch (__main__.DetectionTests.test_source_kind_mismatch) ... ok
+test_stale_heartbeat (__main__.DetectionTests.test_stale_heartbeat) ... ok
+test_tenant_isolation (__main__.DetectionTests.test_tenant_isolation) ... ok
+test_threshold (__main__.DetectionTests.test_threshold) ... ok
+test_tool (__main__.DetectionTests.test_tool) ... ok
+test_unknown_expected_source (__main__.DetectionTests.test_unknown_expected_source) ... ok
+test_unknown_field (__main__.DetectionTests.test_unknown_field) ... ok
+test_unknown_source (__main__.DetectionTests.test_unknown_source) ... ok
+test_valid_event (__main__.DetectionTests.test_valid_event) ... ok
+test_zero_sequence (__main__.DetectionTests.test_zero_sequence) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 0.013s
+
+OK
+=== HarborDesk_Chapter17_AI_Triage_Lab_v0.1.py ===
+test_abstain (__main__.Tests.test_abstain) ... ok
+test_abstain_with_refs (__main__.Tests.test_abstain_with_refs) ... ok
+test_age_inclusive (__main__.Tests.test_age_inclusive) ... ok
+test_bad_id (__main__.Tests.test_bad_id) ... ok
+test_block (__main__.Tests.test_block) ... ok
+test_boolean_clock (__main__.Tests.test_boolean_clock) ... ok
+test_boolean_reviewer (__main__.Tests.test_boolean_reviewer) ... ok
+test_boolean_revision (__main__.Tests.test_boolean_revision) ... ok
+test_change (__main__.Tests.test_change) ... ok
+test_close_case (__main__.Tests.test_close_case) ... ok
+test_conflict (__main__.Tests.test_conflict) ... ok
+test_cross_case (__main__.Tests.test_cross_case) ... ok
+test_cross_tenant (__main__.Tests.test_cross_tenant) ... ok
+test_duplicate_refs (__main__.Tests.test_duplicate_refs) ... ok
+test_egress (__main__.Tests.test_egress) ... ok
+test_empty (__main__.Tests.test_empty) ... ok
+test_empty_refs (__main__.Tests.test_empty_refs) ... ok
+test_exact_duplicate (__main__.Tests.test_exact_duplicate) ... ok
+test_extra_action (__main__.Tests.test_extra_action) ... ok
+test_extra_text (__main__.Tests.test_extra_text) ... ok
+test_future_record (__main__.Tests.test_future_record) ... ok
+test_heartbeat (__main__.Tests.test_heartbeat) ... ok
+test_inactive_reviewer (__main__.Tests.test_inactive_reviewer) ... ok
+test_malformed_record_filtered (__main__.Tests.test_malformed_record_filtered) ... ok
+test_missing_field (__main__.Tests.test_missing_field) ... ok
+test_mixed_claim_refs (__main__.Tests.test_mixed_claim_refs) ... ok
+test_multiple_refs (__main__.Tests.test_multiple_refs) ... ok
+test_nonlist_refs (__main__.Tests.test_nonlist_refs) ... ok
+test_old_revision (__main__.Tests.test_old_revision) ... ok
+test_projection (__main__.Tests.test_projection) ... ok
+test_projection_bad_context (__main__.Tests.test_projection_bad_context) ... ok
+test_projection_scope (__main__.Tests.test_projection_scope) ... ok
+test_record_bound (__main__.Tests.test_record_bound) ... ok
+test_record_wrong_type (__main__.Tests.test_record_wrong_type) ... ok
+test_revised_case_recheck (__main__.Tests.test_revised_case_recheck) ... ok
+test_revocation_recheck (__main__.Tests.test_revocation_recheck) ... ok
+test_stale_record (__main__.Tests.test_stale_record) ... ok
+test_too_many_refs (__main__.Tests.test_too_many_refs) ... ok
+test_unhashable_id (__main__.Tests.test_unhashable_id) ... ok
+test_unknown_claim (__main__.Tests.test_unknown_claim) ... ok
+test_unknown_kind (__main__.Tests.test_unknown_kind) ... ok
+test_unknown_reference (__main__.Tests.test_unknown_reference) ... ok
+test_unknown_tenant (__main__.Tests.test_unknown_tenant) ... ok
+test_valid (__main__.Tests.test_valid) ... ok
+test_wrong_claim_type (__main__.Tests.test_wrong_claim_type) ... ok
+test_wrong_evidence_kind (__main__.Tests.test_wrong_evidence_kind) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.004s
+
+OK
+=== HarborDesk_Chapter18_Verification_Lab_v0.1.py ===
+test_approval (__main__.VerificationTests.test_approval) ... ok
+test_autonomy (__main__.VerificationTests.test_autonomy) ... ok
+test_bad_clock (__main__.VerificationTests.test_bad_clock) ... ok
+test_bad_manifest (__main__.VerificationTests.test_bad_manifest) ... ok
+test_bad_record (__main__.VerificationTests.test_bad_record) ... ok
+test_bad_record_bound (__main__.VerificationTests.test_bad_record_bound) ... ok
+test_bad_timestamp (__main__.VerificationTests.test_bad_timestamp) ... ok
+test_complete (__main__.VerificationTests.test_complete) ... ok
+test_conflict_both_orders (__main__.VerificationTests.test_conflict_both_orders) ... ok
+test_context_changes (__main__.VerificationTests.test_context_changes) ... ok
+test_different_pass_conflict (__main__.VerificationTests.test_different_pass_conflict) ... ok
+test_digest_is_not_proof (__main__.VerificationTests.test_digest_is_not_proof) ... ok
+test_digest_syntax (__main__.VerificationTests.test_digest_syntax) ... ok
+test_duplicate (__main__.VerificationTests.test_duplicate) ... ok
+test_empty_context (__main__.VerificationTests.test_empty_context) ... ok
+test_evidence_outage (__main__.VerificationTests.test_evidence_outage) ... ok
+test_failed (__main__.VerificationTests.test_failed) ... ok
+test_falsey_not_explicit (__main__.VerificationTests.test_falsey_not_explicit) ... ok
+test_fault_all_allowed (__main__.VerificationTests.test_fault_all_allowed) ... ok
+test_fault_all_denied (__main__.VerificationTests.test_fault_all_denied) ... ok
+test_fault_approval (__main__.VerificationTests.test_fault_approval) ... ok
+test_fault_authority (__main__.VerificationTests.test_fault_authority) ... ok
+test_fault_autonomy (__main__.VerificationTests.test_fault_autonomy) ... ok
+test_fault_evidence (__main__.VerificationTests.test_fault_evidence) ... ok
+test_fault_role (__main__.VerificationTests.test_fault_role) ... ok
+test_fault_tenant (__main__.VerificationTests.test_fault_tenant) ... ok
+test_fresh_boundary (__main__.VerificationTests.test_fresh_boundary) ... ok
+test_future (__main__.VerificationTests.test_future) ... ok
+test_inactive (__main__.VerificationTests.test_inactive) ... ok
+test_matrix_count (__main__.VerificationTests.test_matrix_count) ... ok
+test_missing_all (__main__.VerificationTests.test_missing_all) ... ok
+test_missing_one (__main__.VerificationTests.test_missing_one) ... ok
+test_no_reviewer (__main__.VerificationTests.test_no_reviewer) ... ok
+test_policy_matrix (__main__.VerificationTests.test_policy_matrix) ... ok
+test_positive_count (__main__.VerificationTests.test_positive_count) ... ok
+test_role (__main__.VerificationTests.test_role) ... ok
+test_skipped (__main__.VerificationTests.test_skipped) ... ok
+test_stale (__main__.VerificationTests.test_stale) ... ok
+test_tenant_mismatch (__main__.VerificationTests.test_tenant_mismatch) ... ok
+test_truthy_not_authority (__main__.VerificationTests.test_truthy_not_authority) ... ok
+test_unit_only (__main__.VerificationTests.test_unit_only) ... ok
+test_unknown (__main__.VerificationTests.test_unknown) ... ok
+test_unknown_kind (__main__.VerificationTests.test_unknown_kind) ... ok
+test_unknown_requirement (__main__.VerificationTests.test_unknown_requirement) ... ok
+test_unknown_tenant (__main__.VerificationTests.test_unknown_tenant) ... ok
+test_waived (__main__.VerificationTests.test_waived) ... ok
+test_wrong_build (__main__.VerificationTests.test_wrong_build) ... ok
+test_wrong_environment (__main__.VerificationTests.test_wrong_environment) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.012s
+
+OK
+=== HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py ===
+test_approval_precedes_new_evidence (__main__.Tests.test_approval_precedes_new_evidence) ... ok
+test_bad_clock (__main__.Tests.test_bad_clock) ... ok
+test_bad_record (__main__.Tests.test_bad_record) ... ok
+test_bad_review_expiration (__main__.Tests.test_bad_review_expiration) ... ok
+test_bad_timestamp (__main__.Tests.test_bad_timestamp) ... ok
+test_boolean_generation (__main__.Tests.test_boolean_generation) ... ok
+test_clock_regression (__main__.Tests.test_clock_regression) ... ok
+test_conflict_reverse (__main__.Tests.test_conflict_reverse) ... ok
+test_conflicting_records (__main__.Tests.test_conflicting_records) ... ok
+test_contained (__main__.Tests.test_contained) ... ok
+test_duplicate_exact (__main__.Tests.test_duplicate_exact) ... ok
+test_empty (__main__.Tests.test_empty) ... ok
+test_failed (__main__.Tests.test_failed) ... ok
+test_fresh_boundary (__main__.Tests.test_fresh_boundary) ... ok
+test_full_path (__main__.Tests.test_full_path) ... ok
+test_future (__main__.Tests.test_future) ... ok
+test_inactive (__main__.Tests.test_inactive) ... ok
+test_invalid_manifest (__main__.Tests.test_invalid_manifest) ... ok
+test_invalid_state (__main__.Tests.test_invalid_state) ... ok
+test_limited_service_observation_bound (__main__.Tests.test_limited_service_observation_bound) ... ok
+test_missing_one (__main__.Tests.test_missing_one) ... ok
+test_monitoring_required (__main__.Tests.test_monitoring_required) ... ok
+test_no_normal_without_limited_verification (__main__.Tests.test_no_normal_without_limited_verification) ... ok
+test_normal_terminal (__main__.Tests.test_normal_terminal) ... ok
+test_not_independent (__main__.Tests.test_not_independent) ... ok
+test_pre_stage (__main__.Tests.test_pre_stage) ... ok
+test_preissued_review_denied (__main__.Tests.test_preissued_review_denied) ... ok
+test_prior_evidence_conflict_blocks (__main__.Tests.test_prior_evidence_conflict_blocks) ... ok
+test_prior_evidence_required (__main__.Tests.test_prior_evidence_required) ... ok
+test_record_bound (__main__.Tests.test_record_bound) ... ok
+test_repeat_stage (__main__.Tests.test_repeat_stage) ... ok
+test_restrict_clock_regression (__main__.Tests.test_restrict_clock_regression) ... ok
+test_restrict_fresh_eligible (__main__.Tests.test_restrict_fresh_eligible) ... ok
+test_restrict_invalidates_old (__main__.Tests.test_restrict_invalidates_old) ... ok
+test_restrict_new_generation (__main__.Tests.test_restrict_new_generation) ... ok
+test_review_expired (__main__.Tests.test_review_expired) ... ok
+test_same_instant_evidence_denied (__main__.Tests.test_same_instant_evidence_denied) ... ok
+test_skip (__main__.Tests.test_skip) ... ok
+test_stale (__main__.Tests.test_stale) ... ok
+test_tenant_required (__main__.Tests.test_tenant_required) ... ok
+test_truthy_active (__main__.Tests.test_truthy_active) ... ok
+test_unknown (__main__.Tests.test_unknown) ... ok
+test_unknown_kind (__main__.Tests.test_unknown_kind) ... ok
+test_wrong_case (__main__.Tests.test_wrong_case) ... ok
+test_wrong_generation (__main__.Tests.test_wrong_generation) ... ok
+test_wrong_review_case (__main__.Tests.test_wrong_review_case) ... ok
+test_wrong_review_generation (__main__.Tests.test_wrong_review_generation) ... ok
+test_wrong_review_scope (__main__.Tests.test_wrong_review_scope) ... ok
+test_wrong_review_target (__main__.Tests.test_wrong_review_target) ... ok
+test_wrong_scope (__main__.Tests.test_wrong_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.006s
+
+OK
+=== HarborDesk_Chapter20_Continuous_Assurance_Lab_v0.2.py ===
+test_all_eligible (__main__.Tests.test_all_eligible) ... ok
+test_bad_manifest (__main__.Tests.test_bad_manifest) ... ok
+test_bad_now (__main__.Tests.test_bad_now) ... ok
+test_bad_record (__main__.Tests.test_bad_record) ... ok
+test_bool_dependency_revision (__main__.Tests.test_bool_dependency_revision) ... ok
+test_boolean_revision (__main__.Tests.test_boolean_revision) ... ok
+test_bound (__main__.Tests.test_bound) ... ok
+test_change_invalidates (__main__.Tests.test_change_invalidates) ... ok
+test_change_reverified (__main__.Tests.test_change_reverified) ... ok
+test_clock (__main__.Tests.test_clock) ... ok
+test_conflict (__main__.Tests.test_conflict) ... ok
+test_conflict_in_reverse (__main__.Tests.test_conflict_in_reverse) ... ok
+test_dependency_removed (__main__.Tests.test_dependency_removed) ... ok
+test_dependency_revision_consumer_reverified (__main__.Tests.test_dependency_revision_consumer_reverified) ... ok
+test_dependency_revision_reverified_but_consumer_stale (__main__.Tests.test_dependency_revision_reverified_but_consumer_stale) ... ok
+test_duplicate_dependency (__main__.Tests.test_duplicate_dependency) ... ok
+test_duplicate_inventory (__main__.Tests.test_duplicate_inventory) ... ok
+test_empty_inventory (__main__.Tests.test_empty_inventory) ... ok
+test_empty_records (__main__.Tests.test_empty_records) ... ok
+test_evidence_shorter_freshness (__main__.Tests.test_evidence_shorter_freshness) ... ok
+test_exact_duplicate (__main__.Tests.test_exact_duplicate) ... ok
+test_failed (__main__.Tests.test_failed) ... ok
+test_future (__main__.Tests.test_future) ... ok
+test_independent_asset (__main__.Tests.test_independent_asset) ... ok
+test_invalid_owner (__main__.Tests.test_invalid_owner) ... ok
+test_invalid_revision (__main__.Tests.test_invalid_revision) ... ok
+test_inventory_limit (__main__.Tests.test_inventory_limit) ... ok
+test_labels_not_authoritative_proof (__main__.Tests.test_labels_not_authoritative_proof) ... ok
+test_later_expiration (__main__.Tests.test_later_expiration) ... ok
+test_missing_dependency_binding (__main__.Tests.test_missing_dependency_binding) ... ok
+test_missing_dependency_evidence (__main__.Tests.test_missing_dependency_evidence) ... ok
+test_missing_orders (__main__.Tests.test_missing_orders) ... ok
+test_new_asset_missing_evidence (__main__.Tests.test_new_asset_missing_evidence) ... ok
+test_record_limit (__main__.Tests.test_record_limit) ... ok
+test_reordered_manifest (__main__.Tests.test_reordered_manifest) ... ok
+test_revision (__main__.Tests.test_revision) ... ok
+test_self_cycle (__main__.Tests.test_self_cycle) ... ok
+test_stale (__main__.Tests.test_stale) ... ok
+test_transitive (__main__.Tests.test_transitive) ... ok
+test_transitive_revision_invalidates (__main__.Tests.test_transitive_revision_invalidates) ... ok
+test_two_cycle (__main__.Tests.test_two_cycle) ... ok
+test_undeclared_dependency (__main__.Tests.test_undeclared_dependency) ... ok
+test_unknown (__main__.Tests.test_unknown) ... ok
+test_unknown_asset (__main__.Tests.test_unknown_asset) ... ok
+test_unknown_control (__main__.Tests.test_unknown_control) ... ok
+test_waiver_not_pass (__main__.Tests.test_waiver_not_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.009s
+
+OK
+=== HarborDesk_Composed_Defense_Lab_v0.3.py ===
+test_combined_membership_and_destination_revocation (__main__.Tests.test_combined_membership_and_destination_revocation) ... ok
+test_combined_projection_and_stored_owner_failure (__main__.Tests.test_combined_projection_and_stored_owner_failure) ... ok
+test_combined_unavailable_policy_and_broker (__main__.Tests.test_combined_unavailable_policy_and_broker) ... ok
+test_combined_workload_and_destination_restriction (__main__.Tests.test_combined_workload_and_destination_restriction) ... ok
+test_count_effects (__main__.Tests.test_count_effects) ... ok
+test_cross_tenant_claim (__main__.Tests.test_cross_tenant_claim) ... ok
+test_denied_event_has_no_raw_proposal (__main__.Tests.test_denied_event_has_no_raw_proposal) ... ok
+test_destination_mismatch (__main__.Tests.test_destination_mismatch) ... ok
+test_destination_revoked (__main__.Tests.test_destination_revoked) ... ok
+test_forbidden_projection (__main__.Tests.test_forbidden_projection) ... ok
+test_malformed_ticket_id_audited (__main__.Tests.test_malformed_ticket_id_audited) ... ok
+test_missing_record (__main__.Tests.test_missing_record) ... ok
+test_no_restricted_field_in_output (__main__.Tests.test_no_restricted_field_in_output) ... ok
+test_north_allowed (__main__.Tests.test_north_allowed) ... ok
+test_revocation_after_success (__main__.Tests.test_revocation_after_success) ... ok
+test_revoked_membership (__main__.Tests.test_revoked_membership) ... ok
+test_revoked_session (__main__.Tests.test_revoked_session) ... ok
+test_south_allowed (__main__.Tests.test_south_allowed) ... ok
+test_unavailable_broker (__main__.Tests.test_unavailable_broker) ... ok
+test_unavailable_policy (__main__.Tests.test_unavailable_policy) ... ok
+test_unknown_session (__main__.Tests.test_unknown_session) ... ok
+test_unsupported_operation (__main__.Tests.test_unsupported_operation) ... ok
+test_wrong_shape (__main__.Tests.test_wrong_shape) ... ok
+test_wrong_stored_owner (__main__.Tests.test_wrong_stored_owner) ... ok
+test_wrong_workload (__main__.Tests.test_wrong_workload) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.002s
+
+OK
+=== MCP_Request_State_Fixture.py ===
+test_capacity_and_expiry_cleanup (__main__.Tests.test_capacity_and_expiry_cleanup) ... ok
+test_concurrent_single_use (__main__.Tests.test_concurrent_single_use) ... ok
+test_expiry_boundary (__main__.Tests.test_expiry_boundary) ... ok
+test_invalid_state_shape (__main__.Tests.test_invalid_state_shape) ... ok
+test_modified_tag (__main__.Tests.test_modified_tag) ... ok
+test_single_use (__main__.Tests.test_single_use) ... ok
+test_valid_continuation (__main__.Tests.test_valid_continuation) ... ok
+test_wrong_principal (__main__.Tests.test_wrong_principal) ... ok
+test_wrong_request (__main__.Tests.test_wrong_request) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.011s
+
+OK
+RESULT: 715 passing local test methods, 20/20 programs matched

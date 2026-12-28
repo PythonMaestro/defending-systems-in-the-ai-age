@@ -1,0 +1,2 @@
+# Teaching fixture dependency; recorded reference version, not a security endorsement.
+cryptography==50.0.0

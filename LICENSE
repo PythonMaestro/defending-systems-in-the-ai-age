@@ -1,0 +1,47 @@
+MIT License
+
+Copyright (c) 2026 Ajeet Kumar Chakrawarty
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+SCOPE OF THIS LICENSE
+
+This MIT license applies ONLY to the companion source code and supporting
+scripts in this repository: the contents of labs/, postgresql/, scripts/,
+run_python_labs.py, and the GitHub Actions workflow configuration.
+
+It does NOT apply to the book "Defending Systems in the AI Age: Engineering
+Secure Applications, Cloud Infrastructure, and Autonomous AI Systems Against
+Modern Cyber Threats", nor to its manuscript, prose, artwork, diagrams, cover,
+or any other part of the published work. Those remain:
+
+  Copyright (c) Ajeet Kumar Chakrawarty. All rights reserved.
+
+They are NOT licensed under an open-source license, and no right to reproduce,
+distribute or create derivative works from them is granted here.
+
+The documentation in this repository (README.md, SECURITY.md, CONTRIBUTING.md,
+CHANGELOG.md and the contents of docs/), and the assessment, evidence and plan
+data (assessments/, evidence/, plans/), are provided for reader use alongside
+the book and are likewise not placed under an open-source license by this file.
+
+Third-party license notices, where present in this repository, are preserved
+and continue to apply to their respective components.

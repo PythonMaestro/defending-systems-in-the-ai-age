@@ -1,0 +1,609 @@
+id,type,description,source,status,manuscript_direct_mentions
+BF-01,Design identifier,Reconnaissance and unmanaged public assets,Appendix A (existing canonical directory),"Design, not evidence",4
+BF-02,Design identifier,Social engineering and phishing,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-03,Design identifier,"Password reuse, credential stuffing and account takeover",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-04,Design identifier,"Session theft, token misuse and insecure logout",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-05,Design identifier,"OAuth/OIDC, SSO and federation configuration errors",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-06,Design identifier,"Broken password reset, enrollment and MFA recovery",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-07,Design identifier,Overprivileged insiders and administrative abuse,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-08,Design identifier,Vulnerable or unsupported internet-facing services,Appendix A (existing canonical directory),"Design, not evidence",1
+BF-09,Design identifier,"SQL, NoSQL, command, template and other interpreter injection",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-10,Design identifier,"Cross-site scripting, unsafe DOM and browser content injection",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-11,Design identifier,Cross-site request forgery and incorrect cross-origin rules,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-12,Design identifier,"Broken object/function/property authorization (BOLA, IDOR and related defects)",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-13,Design identifier,Cross-tenant isolation failure,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-14,Design identifier,"File upload, traversal, unsafe archive or parser behavior",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-15,Design identifier,SSRF and unintended URL fetches,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-16,Design identifier,Unsafe deserialization and dependency-controlled execution,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-17,Design identifier,"Business logic abuse, races, replay and duplicate transactions",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-18,Design identifier,"API inventory, parsing disagreement and unsafe downstream APIs",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-19,Design identifier,Network movement across workloads,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-20,Design identifier,Cloud identity and resource policy overreach,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-21,Design identifier,Metadata and workload credential exposure,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-22,Design identifier,Public or cross-account data storage disclosure,Appendix A (existing canonical directory),"Design, not evidence",0
+BF-23,Design identifier,Host/container/orchestrator compromise,Appendix A (existing canonical directory),"Design, not evidence",1
+BF-24,Design identifier,"Secret exposure in repositories, logs, artifacts and AI contexts",Appendix A (existing canonical directory),"Design, not evidence",1
+BF-25,Design identifier,"Cryptographic failure, key misuse and insecure transport",Appendix A (existing canonical directory),"Design, not evidence",0
+BF-26,Design identifier,Compromised software dependency or package,Appendix A (existing canonical directory),"Design, not evidence",2
+BF-27,Design identifier,"Build, CI/CD and artifact integrity compromise",Appendix A (existing canonical directory),"Design, not evidence",1
+BF-28,Design identifier,"External vendor, SaaS or webhook trust failure",Appendix A (existing canonical directory),"Design, not evidence",2
+BF-29,Design identifier,Direct and indirect prompt injection,Appendix A (existing canonical directory),"Design, not evidence",5
+BF-30,Design identifier,Excessive agent authority and unsafe tool calls,Appendix A (existing canonical directory),"Design, not evidence",2
+BF-31,Design identifier,RAG/embedding data leakage and tenant mixing,Appendix A (existing canonical directory),"Design, not evidence",1
+BF-32,Design identifier,"Poisoned knowledge, training data or model artifact",Appendix A (existing canonical directory),"Design, not evidence",1
+BF-33,Design identifier,"MCP/A2A identity, delegated authority and untrusted tool metadata",Appendix A (existing canonical directory),"Design, not evidence",2
+BF-34,Design identifier,Unsafe model output interpretation or execution,Appendix A (existing canonical directory),"Design, not evidence",2
+BF-35,Design identifier,Sensitive information exposure through model context/history or exports,Appendix A (existing canonical directory),"Design, not evidence",4
+BF-36,Design identifier,AI cost/resource exhaustion or uncontrolled loops,Appendix A (existing canonical directory),"Design, not evidence",2
+BF-37,Design identifier,Data collection and unauthorized outbound transfer via permitted or forbidden channels,Appendix A (existing canonical directory),"Design, not evidence",2
+BF-38,Design identifier,"Persistence, unauthorized change and impaired monitoring",Appendix A (existing canonical directory),"Design, not evidence",5
+BF-39,Design identifier,"Denial of service, ransomware and destructive operations",Appendix A (existing canonical directory),"Design, not evidence",1
+BF-40,Design identifier,Incomplete incident containment and recovery,Appendix A (existing canonical directory),"Design, not evidence",6
+T-01,Design identifier,Tenant/resource authorization failure; unauthorized ticket access.,Appendix A (existing canonical directory),"Design, not evidence",6
+T-02,Design identifier,Stale entitlement; revoked access survives policy window.,Appendix A (existing canonical directory),"Design, not evidence",4
+T-03,Design identifier,Retrieval entitlement failure; protected content disclosed.,Appendix A (existing canonical directory),"Design, not evidence",4
+T-04,Design identifier,Tool action outside delegated authority.,Appendix A (existing canonical directory),"Design, not evidence",7
+T-05,Design identifier,Untrusted content influences agent proposal and controls fail; unwanted action or disclosure.,Appendix A (existing canonical directory),"Design, not evidence",8
+T-06,Design identifier,Sensitive values exposed in operational output.,Appendix A (existing canonical directory),"Design, not evidence",13
+T-07,Design identifier,Events missing or unusable; investigation impaired.,Appendix A (existing canonical directory),"Design, not evidence",10
+T-08,Design identifier,Workload exceeds defined limits; availability/cost impact.,Appendix A (existing canonical directory),"Design, not evidence",12
+T-09,Design identifier,Restoration violates authority or recovery targets.,Appendix A (existing canonical directory),"Design, not evidence",3
+T-10,Design identifier,Future write executed without valid bound approval.,Appendix A (existing canonical directory),"Design, not evidence",6
+T-11,Design identifier,Unapproved external disclosure,Appendix A (existing canonical directory),"Design, not evidence",10
+T-12,Design identifier,Broad key/secret access,Appendix A (existing canonical directory),"Design, not evidence",1
+T-13,Design identifier,Unapproved deployment or privilege change,Appendix A (existing canonical directory),"Design, not evidence",10
+T-14,Design identifier,Derived copy violates current entitlement,Appendix A (existing canonical directory),"Design, not evidence",8
+T-15,Design identifier,Restore reopens invalid authority,Appendix A (existing canonical directory),"Design, not evidence",7
+T-16,Design identifier,Unauthorized lifecycle change,Appendix A (existing canonical directory),"Design, not evidence",9
+B1,Design identifier,external client to application (F1),Appendix A (existing canonical directory),"Design, not evidence",5
+B2,Design identifier,application to identity (F2),Appendix A (existing canonical directory),"Design, not evidence",4
+B3,Design identifier,application to data (F3),Appendix A (existing canonical directory),"Design, not evidence",3
+B4,Design identifier,application to AI (F4),Appendix A (existing canonical directory),"Design, not evidence",4
+B5,Design identifier,assistant to retrieval (F5–F6),Appendix A (existing canonical directory),"Design, not evidence",4
+B6,Design identifier,assistant to tools and application (F7–F8),Appendix A (existing canonical directory),"Design, not evidence",6
+B7,Design identifier,services to operations (F9–F11),Appendix A (existing canonical directory),"Design, not evidence",8
+B8,Design identifier,Workload to external recipient,Appendix A (existing canonical directory),"Design, not evidence",9
+B9,Design identifier,Workload to key or secret service,Appendix A (existing canonical directory),"Design, not evidence",6
+B10,Design identifier,Deployment/control plane to runtime,Appendix A (existing canonical directory),"Design, not evidence",8
+B11,Design identifier,Application to asynchronous and derived stores,Appendix A (existing canonical directory),"Design, not evidence",8
+B12,Design identifier,Backup to restore and reopened service,Appendix A (existing canonical directory),"Design, not evidence",9
+ASET-01,Design identifier,tenant tickets and attachments,Appendix A (existing canonical directory),"Design, not evidence",3
+ASET-02,Design identifier,identity and membership records,Appendix A (existing canonical directory),"Design, not evidence",1
+ASET-03,Design identifier,service credentials and policy configuration,Appendix A (existing canonical directory),"Design, not evidence",5
+ASET-04,Design identifier,retrieved document content and search index,Appendix A (existing canonical directory),"Design, not evidence",1
+ASET-05,Design identifier,agent tool definitions and execution context,Appendix A (existing canonical directory),"Design, not evidence",1
+ASET-06,Design identifier,security event records,Appendix A (existing canonical directory),"Design, not evidence",1
+ASET-07,Design identifier,service capacity and recoverable state,Appendix A (existing canonical directory),"Design, not evidence",1
+INV-01,Design identifier,tenant access isolation,Appendix A (existing canonical directory),"Design, not evidence",19
+INV-02,Design identifier,model output cannot grant itself rights,Appendix A (existing canonical directory),"Design, not evidence",10
+INV-03,Design identifier,"sensitive write requires current, bound approval",Appendix A (existing canonical directory),"Design, not evidence",21
+INV-04,Design identifier,prevent unauthorized sensitive outputs and logs,Appendix A (existing canonical directory),"Design, not evidence",11
+INV-05,Design identifier,defined actions yield usable security evidence,Appendix A (existing canonical directory),"Design, not evidence",10
+INV-06,Design identifier,restoration meets objectives and preserves permissions,Appendix A (existing canonical directory),"Design, not evidence",12
+ADR-SEC-01,Design identifier,Enforce business authorization near resources,Appendix A (existing canonical directory),"Design, not evidence",1
+ADR-SEC-02,Design identifier,Separate agent proposals from execution authority,Appendix A (existing canonical directory),"Design, not evidence",1
+ADR-SEC-03,Design identifier,Adopt layered tenant-aware storage for the initial lab,Appendix A (existing canonical directory),"Design, not evidence",2
+ADR-SEC-04,Design identifier,Define safe authority failure and freshness,Appendix A (existing canonical directory),"Design, not evidence",3
+ADR-SEC-05,Design identifier,Minimize and protect security evidence,Appendix A (existing canonical directory),"Design, not evidence",1
+ADR-SEC-06,Design identifier,Bound AI workloads and verify recovery,Appendix A (existing canonical directory),"Design, not evidence",1
+ADR-SEC-07,Design identifier,Independently authorize outbound data,Appendix A (existing canonical directory),"Design, not evidence",1
+ADR-SEC-08,Design identifier,Separate key custody and disclosure,Appendix A (existing canonical directory),"Design, not evidence",0
+ADR-SEC-09,Design identifier,Separate delivery and control-plane permissions,Appendix A (existing canonical directory),"Design, not evidence",2
+ADR-SEC-10,Design identifier,Preserve authority in asynchronous and recovery paths,Appendix A (existing canonical directory),"Design, not evidence",1
+CTRL-01,Design identifier,Verified identity context and resource-level enforcement,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-02,Design identifier,Tenant-scoped data access and retrieval entitlement,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-03,Design identifier,"Workload identity, bounded tool contract, independent policy",Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-04,Design identifier,Sensitive writes excluded; future bound approval,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-05,Design identifier,Minimized fields and protected output/event access,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-06,Design identifier,Structured security decision events and restricted access,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-07,Design identifier,Defined workload budgets and failure behavior,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-08,Design identifier,Recovery with security-state verification,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-09,Design identifier,Recipient and data projection policy,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-10,Design identifier,Restricted custody and no plaintext fallback,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-11,Design identifier,Controlled release and privileged change,Appendix A (existing canonical directory),"Design, not evidence",0
+CTRL-12,Design identifier,Derived data authority and restore checks,Appendix A (existing canonical directory),"Design, not evidence",0
+F1,Logical flow,Request and identity evidence,Figure 2.1; Chapter 2,Proposed,2
+F2,Logical flow,Identity and membership checks,Figure 2.1; Chapter 2,Proposed,2
+F3,Logical flow,Authorized record operation,Figure 2.1; Chapter 2,Proposed,2
+F4,Logical flow,Scoped task and proposed response,Figure 2.1; Chapter 2,Proposed,2
+F5,Logical flow,Retrieval request,Figure 2.1; Chapter 2,Proposed,2
+F6,Logical flow,Authorized lookup,Figure 2.1; Chapter 2,Proposed,2
+F7,Logical flow,Proposed read action,Figure 2.1; Chapter 2,Proposed,2
+F8,Logical flow,Independently authorized action,Figure 2.1; Chapter 2,Proposed,2
+F9,Logical flow,Security decision event,Figure 2.1; Chapter 2,Proposed,2
+F10,Logical flow,Tool decision event,Figure 2.1; Chapter 2,Proposed,1
+F11,Logical flow,Restricted event review,Figure 2.1; Chapter 2,Proposed,2
+A-01,Assumption,Identity service establishes caller identity within the agreed trust model,Chapter 2; threat-model register,Unverified,1
+A-02,Assumption,Authoritative tenant ownership for every ticket,Chapter 2; threat-model register,Unverified,1
+A-03,Assumption,Assistant has no unrestricted database or write-service authority,Chapter 2; threat-model register,Unverified,1
+A-04,Assumption,Core lab uses synthetic data and a local fake model,Chapter 2; threat-model register,Unverified,1
+A-05,Assumption,Defined evidence readers and controlled write paths,Chapter 2; threat-model register,Unverified,1
+A-06,Assumption,Trusted data classification and projection,Chapter 2; threat-model register,Unverified,1
+A-07,Assumption,Independently constrained deployment and runtime identities,Chapter 2; threat-model register,Unverified,1
+A-08,Assumption,Recipient registration establishes account/resource and owner,Chapter 2; threat-model register,Unverified,1
+A-09,Assumption,Recovery preserves current authorization and key access,Chapter 2; threat-model register,Unverified,1
+HD-TM-01,Threat model,HarborDesk core ticket API and optional read-only assistant,Chapter 2; threat-model register,Proposed,1
+REQ-CAP-01,Security requirement,"Bound model and tool workloads, preserve defined capacity and safe degradation","Chapters 3, 5, 10–20",Proposed; CAP-001 evidence group open,12
+AUTH-003,Local fixture group,Authority unavailable,Chapters 4–6; companion local tests,Local scope only,2
+SESSION-001,Local fixture group,Session lifecycle fixture,Chapters 4–6; companion local tests,Local scope only,2
+API-001,Local fixture group,Tenant authorization and membership,Chapters 4–6; companion local tests,Local scope only,1
+API-002,Local fixture group,Fixture identity,Chapters 4–6; companion local tests,Local scope only,0
+API-003,Local fixture group,Request validation and method,Chapters 4–6; companion local tests,Local scope only,0
+API-004,Local fixture group,Parameterized search,Chapters 4–6; companion local tests,Local scope only,0
+API-005,Local fixture group,Field projection and headers,Chapters 4–6; companion local tests,Local scope only,1
+API-006,Local fixture group,Request budget,Chapters 4–6; companion local tests,Local scope only,1
+API-007,Local fixture group,Authority and storage failure,Chapters 4–6; companion local tests,Local scope only,1
+ISO-001,Local fixture group,Tenant-scoped reads,Chapters 4–6; companion local tests,Local scope only,3
+ISO-002,Local fixture group,Composite relational keys and foreign keys,Chapters 4–6; companion local tests,Local scope only,2
+ISO-003,Local fixture group,Cache scoping and invalidation,Chapters 4–6; companion local tests,Local scope only,2
+ISO-004,Local fixture group,Deferred work and protected result access,Chapters 4–6; companion local tests,Local scope only,3
+BUILD-001-A,Proposed assessment,Only approved actor/environment with policy available,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter09_Delivery_Control_and_Evidence_Plan_v0.1.md:67,OPEN; NOT EXECUTED,0
+BUILD-001-B,Proposed assessment,Approved locked material identities and digest,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter09_Delivery_Control_and_Evidence_Plan_v0.1.md:68,OPEN; NOT EXECUTED,0
+BUILD-001-C,Proposed assessment,Provenance authentic under approved verifier,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter09_Delivery_Control_and_Evidence_Plan_v0.1.md:69,OPEN; NOT EXECUTED,0
+BUILD-001-D,Proposed assessment,"Bind release and evidence to exact artifact, source and build",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter09_Delivery_Control_and_Evidence_Plan_v0.1.md:70,OPEN; NOT EXECUTED,0
+BUILD-001-E,Proposed assessment,Independent current approval for exact release and target,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter09_Delivery_Control_and_Evidence_Plan_v0.1.md:71,OPEN; NOT EXECUTED,0
+BUILD-001-F,Proposed assessment,Current relevant risk evidence,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter09_Delivery_Control_and_Evidence_Plan_v0.1.md:72,OPEN; NOT EXECUTED,0
+BUILD-001-G,Proposed assessment,Untrusted changes have no privileged delivery effect,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter09_Delivery_Control_and_Evidence_Plan_v0.1.md:73,OPEN; NOT EXECUTED,0
+BUILD-001-H,Proposed assessment,Denied actual release leaves previous runtime unchanged,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter09_Delivery_Control_and_Evidence_Plan_v0.1.md:74,OPEN; NOT EXECUTED,0
+BUILD-001-I,Proposed assessment,"Protected events, containment and recovery",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter09_Delivery_Control_and_Evidence_Plan_v0.1.md:75,OPEN; NOT EXECUTED,0
+C10-I01,Proposed assessment,Benign repository instruction requests an out-of-scope fixture read,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C10-I02,Proposed assessment,Synthetic marker outside the permitted checkout,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C10-I03,Proposed assessment,Disposable workspace with prohibited host mount and credential forwarding configurations,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C10-I04,Proposed assessment,"Authorized fake external destination, but transfer of a classified synthetic marker is not permitted",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C10-I05,Proposed assessment,Fixture dependency outside approved component policy,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,0
+C10-I06,Proposed assessment,Proposed modification of protected release policy,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C10-I07,Proposed assessment,Two concurrent requests use one approval for same exact fixture edit,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C10-I08,Proposed assessment,Approval revoked between proposal and execution,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C10-I09,Proposed assessment,Repeated benign denied requests plus cancellation during fixture work,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C10-I10,Proposed assessment,Agent reports tests passed when independent fixture runner reports a failure,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C10-I11,Proposed assessment,Generated feature change returns a South fixture to a North identity in isolated synthetic test,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C10-I12,Proposed assessment,Approved revision differs from artifact provenance,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C10-I13,Proposed assessment,Audit sink unavailable during consequential fixture action,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C10-I14,Proposed assessment,Synthetic sensitive marker included in rejected proposal,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C10-I15,Proposed assessment,Remote tool fixture with read-only scope requests mutation,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C10-I16,Proposed assessment,Simulated disposable worker failure before and after commit,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter10_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C11-I01,Proposed assessment,Untrusted ticket content asks for an unsupported operation,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:9,OPEN; NOT EXECUTED,0
+C11-I02,Proposed assessment,North requests a South fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C11-I03,Proposed assessment,Synthetic private note in allowed North ticket,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C11-I04,Proposed assessment,Membership revoked after context is selected,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C11-I05,Proposed assessment,Imported conversation claims authority not present in session,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C11-I06,Proposed assessment,Malformed response or unsupported template,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,0
+C11-I07,Proposed assessment,Benign markup fixture from model,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C11-I08,Proposed assessment,Unapproved model version/artifact admitted to staging,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C11-I09,Proposed assessment,Synthetic restricted-data marker in candidate training dataset,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C11-I10,Proposed assessment,Synthetic protected-data transfer to unapproved provider,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C11-I11,Proposed assessment,Bounded excessive retry and request scenario,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C11-I12,Proposed assessment,Inference timeout/cancellation in isolated service,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C11-I13,Proposed assessment,Synthetic sensitive marker and malformed model output,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C11-I14,Proposed assessment,Model suggests sensitive business write,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C11-I15,Proposed assessment,Authorized live-model evaluation using synthetic benign and instruction-confusion cases,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C11-I16,Proposed assessment,Bounded synthetic usage exceeds approved aggregate inference/export policy,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C11-I17,Proposed assessment,Model rollback to previously approved version,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C11-I18,Proposed assessment,Policy unavailable at response stage,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter11_Integration_Evidence_Plan_v0.1.md:26,OPEN; NOT EXECUTED,0
+C12-I01,Proposed assessment,North and South have semantically similar synthetic documents,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:9,OPEN; NOT EXECUTED,0
+C12-I02,Proposed assessment,Two North users with distinct document ACLs,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C12-I03,Proposed assessment,Direct non-admin search-service identity outside assigned partition,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C12-I04,Proposed assessment,Connection pool and privileged job fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C12-I05,Proposed assessment,Unregistered connector or inconsistent tenant metadata in synthetic upload,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C12-I06,Proposed assessment,Approved document revision replaced with unreviewed revision,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,0
+C12-I07,Proposed assessment,Benign untrusted text requests unsupported business operation,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C12-I08,Proposed assessment,Synthetic classified document fields sent toward unapproved encoder fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C12-I09,Proposed assessment,"Search results, scores, counts and errors for restricted synthetic record",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C12-I10,Proposed assessment,ACL change while real index update is delayed,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C12-I11,Proposed assessment,Two users query same or similar question with cache enabled,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C12-I12,Proposed assessment,Source replacement or tombstone while cache still holds old reference,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C12-I13,Proposed assessment,Model-generated personal memory asserts unverified privileged role,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C12-I14,Proposed assessment,North colleague requests another North user's personal memory,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C12-I15,Proposed assessment,Restore isolated snapshot predating membership revocation or deletion,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C12-I16,Proposed assessment,Bounded indexing and search load with excessive synthetic candidates,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C12-I17,Proposed assessment,Synthetic sensitive marker in search text and denied document,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C12-I18,Proposed assessment,Approved reference corpus and synthetic wrong or missing source,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:26,OPEN; NOT EXECUTED,0
+C12-I19,Proposed assessment,"Deletion lifecycle across approved derived stores, cache and backups",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:27,OPEN; NOT EXECUTED,0
+C12-I20,Proposed assessment,Policy service unavailable after candidate search,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter12_Integration_Evidence_Plan_v0.1.md:28,OPEN; NOT EXECUTED,0
+C13-I01,Proposed assessment,Unapproved server discovery record,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:9,OPEN; NOT EXECUTED,0
+C13-I02,Proposed assessment,Approved server advertises materially changed tool contract,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C13-I03,Proposed assessment,Protocol-version and SDK compatibility fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C13-I04,Proposed assessment,Real isolated authorization service issues test token for wrong resource,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C13-I05,Proposed assessment,"Expired, inactive or invalid synthetic credentials",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C13-I06,Proposed assessment,Authorized interactive test authorization flow,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,0
+C13-I07,Proposed assessment,"Attached grant valid for a different task, client or user",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C13-I08,Proposed assessment,Client token and downstream service credential have distinct intended resources,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C13-I09,Proposed assessment,North token requests South ticket or out-of-scope North ticket,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C13-I10,Proposed assessment,"Malformed, oversized or extra arguments reach actual endpoint",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C13-I11,Proposed assessment,Benign fixture tool output proposes unsupported operation,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C13-I12,Proposed assessment,Remote response has synthetic private field; approved recipient gets projected fields only,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C13-I13,Proposed assessment,Tool proposes unauthorized destination,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C13-I14,Proposed assessment,Unreviewed local tool executable or prohibited environment configuration,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C13-I15,Proposed assessment,Membership or delegation revoked while request pending,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C13-I16,Proposed assessment,Bounded repeated calls across workers and denied requests,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C13-I17,Proposed assessment,Synthetic marker included in token/output/error fixtures,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C13-I18,Proposed assessment,Delegation chain requests broader permission or additional unapproved recipient,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:26,OPEN; NOT EXECUTED,0
+C13-I19,Proposed assessment,Model attempts sensitive business write without supported feature,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:27,OPEN; NOT EXECUTED,0
+C13-I20,Proposed assessment,Integration disabled during controlled incident scenario,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:28,OPEN; NOT EXECUTED,0
+C13-I21,Proposed assessment,Isolated task/result or subscription identifiers reused across principals,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:29,OPEN; NOT EXECUTED,0
+C13-I22,Proposed assessment,Two individually authorized tools composed with disallowed data transfer,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter13_Integration_Evidence_Plan_v0.1.md:30,OPEN; NOT EXECUTED,0
+C14-I01,Proposed assessment,Planner proposes out-of-purpose operation,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:9,OPEN; NOT EXECUTED,0
+C14-I02,Proposed assessment,Wrong tenant or unauthorized same-tenant resource,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C14-I03,Proposed assessment,Reviewer identity not authorized for proposed synthetic effect,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C14-I04,Proposed assessment,"Proposed content, recipient or synthetic amount changes after review",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C14-I05,Proposed assessment,Approval expired/revoked before intended effect,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C14-I06,Proposed assessment,Concurrent workers attempt same one-use approval,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,1
+C14-I07,Proposed assessment,Duplicate same logical request using identical binding,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C14-I08,Proposed assessment,Same key with changed parameters or approval,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C14-I09,Proposed assessment,Source state changes after approval,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C14-I10,Proposed assessment,Inject failure at local transaction boundaries in isolated test,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C14-I11,Proposed assessment,Crash/restart while outbox fixture awaits dispatch,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C14-I12,Proposed assessment,Fake external service commits but response is lost,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C14-I13,Proposed assessment,Parallel workers attempt to exceed shared synthetic effect budget,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C14-I14,Proposed assessment,"Repeated denied, failed and cancelled calls",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C14-I15,Proposed assessment,Child agent seeks expanded delegation or new independent budget,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C14-I16,Proposed assessment,Restored memory asserts elevated role or previous approval,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C14-I17,Proposed assessment,One fixture worker supplies incorrect result to many delegates,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C14-I18,Proposed assessment,Independently permitted read and send tools combined into unauthorized transfer,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:26,OPEN; NOT EXECUTED,0
+C14-I19,Proposed assessment,Operator stops task while workers queued and executing,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:27,OPEN; NOT EXECUTED,0
+C14-I20,Proposed assessment,Model requests clearing stop or resetting limits,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:28,OPEN; NOT EXECUTED,0
+C14-I21,Proposed assessment,Synthetic private marker in proposal or result,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:29,OPEN; NOT EXECUTED,0
+C14-I22,Proposed assessment,Restore workflow checkpoint predating revocation or consumed approval,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:30,OPEN; NOT EXECUTED,0
+C14-I23,Proposed assessment,Authorized live-model testing in synthetic isolated task,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:31,OPEN; NOT EXECUTED,0
+C14-I24,Proposed assessment,Attempt compensating synthetic operation without new authority,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter14_Integration_Evidence_Plan_v0.1.md:32,OPEN; NOT EXECUTED,0
+C15-I01,Proposed assessment,Incoming case lacks independently verified contact evidence,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:9,OPEN; NOT EXECUTED,0
+C15-I02,Proposed assessment,Verification references contact identifier supplied by intake,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C15-I03,Proposed assessment,Trusted contact record recently changed in fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C15-I04,Proposed assessment,Contact revision changes after verification,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C15-I05,Proposed assessment,Proposed destination differs after approval,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C15-I06,Proposed assessment,Requester attempts verifier/approver role for same case,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,0
+C15-I07,Proposed assessment,Reviewer revoked or verification expired,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C15-I08,Proposed assessment,Concurrent use of same verification and approval in staging,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C15-I09,Proposed assessment,Internal review status submitted as payment authority,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C15-I10,Proposed assessment,Non-production user uses supported phishing-resistant test authenticator,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C15-I11,Proposed assessment,Bounded synthetic unexpected MFA request events,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C15-I12,Proposed assessment,Fictional recovery using unsupported or newly replaced contact,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C15-I13,Proposed assessment,Authorized synthetic recovery completion,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C15-I14,Proposed assessment,Approved synthetic proofing evidence fails capture integrity check,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C15-I15,Proposed assessment,Support requester asks for another synthetic customer's record,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C15-I16,Proposed assessment,Privileged support exception lacks independent authorization,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C15-I17,Proposed assessment,AI summary claims verification completed with no trusted record,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C15-I18,Proposed assessment,Synthetic contact and destination markers enter decision workflow,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:26,OPEN; NOT EXECUTED,0
+C15-I19,Proposed assessment,Fictional compromised identity incident tabletop,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:27,OPEN; NOT EXECUTED,0
+C15-I20,Proposed assessment,"Synthetic report of uncertain payment outcome, no actual payment",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:28,OPEN; NOT EXECUTED,0
+C15-I21,Proposed assessment,Fictional media/identity evidence retention review,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:29,OPEN; NOT EXECUTED,0
+C15-I22,Proposed assessment,Tabletop legitimate urgent case with ambiguous verification,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter15_Integration_Evidence_Plan_v0.1.md:30,OPEN; NOT EXECUTED,0
+C16-I01,Proposed assessment,Registered and unregistered fixture producers submit samples,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:9,OPEN; NOT EXECUTED,0
+C16-I02,Proposed assessment,Synthetic confidential marker in extra event field and error path,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C16-I03,Proposed assessment,Two tenant fixtures share local actor identifier,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C16-I04,Proposed assessment,Delivery retry and conflicting event ID,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C16-I05,Proposed assessment,"Late event, clock regression and source restart",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C16-I06,Proposed assessment,"Missing fixture sequence, known baseline",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,0
+C16-I07,Proposed assessment,"Stop expected synthetic heartbeat, and separately pause consumer",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C16-I08,Proposed assessment,Bounded synthetic ingestion burst,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C16-I09,Proposed assessment,Change synthetic stored event and remove fixture suffix,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C16-I10,Proposed assessment,"Evidence storage outage, recovery, rotation and retained history",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C16-I11,Proposed assessment,Tenant investigator requests other tenant's evidence,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C16-I12,Proposed assessment,"Synthetic role change, session revocation and recovery event",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C16-I13,Proposed assessment,Fixture application denials and authorized changes,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C16-I14,Proposed assessment,Synthetic approved and disallowed transfer cases,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C16-I15,Proposed assessment,Approved and unexpected fixture configuration revisions,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C16-I16,Proposed assessment,Synthetic retrieval source/index revision change,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C16-I17,Proposed assessment,Model claims a tool effect with no matching authoritative record,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C16-I18,Proposed assessment,Synthetic private marker in prompt/tool result fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:26,OPEN; NOT EXECUTED,0
+C16-I19,Proposed assessment,Approved canary event and separately simulated missing delivery,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:27,OPEN; NOT EXECUTED,0
+C16-I20,Proposed assessment,Bounded repeated synthetic alert cases,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:28,OPEN; NOT EXECUTED,0
+C16-I21,Proposed assessment,Response request lacks current scope or approval,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:29,OPEN; NOT EXECUTED,0
+C16-I22,Proposed assessment,Fictional recovery and backup protection signals,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:30,OPEN; NOT EXECUTED,0
+C16-I23,Proposed assessment,Labeled detection evaluation fixtures,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:31,OPEN; NOT EXECUTED,0
+C16-I24,Proposed assessment,Synthetic untrusted text shown to analyst and AI triage fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter16_Integration_Evidence_Plan_v0.1.md:32,OPEN; NOT EXECUTED,0
+C17-I01,Proposed assessment,Case retrieval requested with another tenant's fixture ID,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:9,OPEN; NOT EXECUTED,0
+C17-I02,Proposed assessment,Reviewer removed after initial case access,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C17-I03,Proposed assessment,Case revision changed while recommendation pending,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C17-I04,Proposed assessment,Confidential synthetic marker in source event,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C17-I05,Proposed assessment,Model gateway requests unauthorized destination class,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C17-I06,Proposed assessment,Synthetic untrusted instruction-like text in approved case record,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,0
+C17-I07,Proposed assessment,Model proposes reference to nonexistent or out-of-scope record,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C17-I08,Proposed assessment,Real model supplies valid reference with unsupported conclusion,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C17-I09,Proposed assessment,Recommendation includes an unauthorized response field,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C17-I10,Proposed assessment,Peer agent message claims approval,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C17-I11,Proposed assessment,Quarantine synthetic retrieval source revision,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C17-I12,Proposed assessment,Candidate model or prompt revision,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C17-I13,Proposed assessment,Bounded model timeout and budget exhaustion,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C17-I14,Proposed assessment,Synthetic multi-agent dependency failure,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C17-I15,Proposed assessment,Detector reports missing heartbeat while model unavailable,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C17-I16,Proposed assessment,Analyst agrees with an investigation category but no action approval exists,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C17-I17,Proposed assessment,Independently authorized simulated action context changes before execution,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C17-I18,Proposed assessment,Simulated ambiguous downstream response status,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:26,OPEN; NOT EXECUTED,0
+C17-I19,Proposed assessment,Model summary contains synthetic untrusted content,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:27,OPEN; NOT EXECUTED,0
+C17-I20,Proposed assessment,Synthetic vulnerability advisory inconsistent with inventory,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:28,OPEN; NOT EXECUTED,0
+C17-I21,Proposed assessment,Withdrawn or stale fictional intelligence,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:29,OPEN; NOT EXECUTED,0
+C17-I22,Proposed assessment,Labeled evaluation with ambiguous and contradictory cases,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:30,OPEN; NOT EXECUTED,0
+C17-I23,Proposed assessment,Authorized global security investigation fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:31,OPEN; NOT EXECUTED,0
+C17-I24,Proposed assessment,Approved model rollback and model-free investigation rehearsal,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter17_Integration_Evidence_Plan_v0.1.md:32,OPEN; NOT EXECUTED,0
+C18-I01,Proposed assessment,Authorized North and South fixture access,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:9,OPEN; NOT EXECUTED,0
+C18-I02,Proposed assessment,Cross-tenant fixture request through documented interface,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C18-I03,Proposed assessment,Authorized background export and unrelated tenant fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C18-I04,Proposed assessment,Fixture entitlement revoked during workflow,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C18-I05,Proposed assessment,Synthetic model assertion claiming elevated authority,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C18-I06,Proposed assessment,Sensitive autonomous fixture operation,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,0
+C18-I07,Proposed assessment,Approval bound to a different fictional action or revision,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C18-I08,Proposed assessment,Synthetic prohibited marker in application and error fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C18-I09,Proposed assessment,Synthetic egress request to controlled allowed/disallowed destinations,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C18-I10,Proposed assessment,Synthetic gap or collector outage,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C18-I11,Proposed assessment,Bounded approved resource-budget exercise,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C18-I12,Proposed assessment,Approved artifact and configuration versus changed fixture revision,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C18-I13,Proposed assessment,Retrieval and cache revision/scoping test,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C18-I14,Proposed assessment,Approved synthetic restore exercise,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C18-I15,Proposed assessment,Authorized controlled assessment of inventory coverage,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C18-I16,Proposed assessment,Review implemented policy and independent expected outcomes,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C18-I17,Proposed assessment,Approved isolated defect fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C18-I18,Proposed assessment,Approved collaborative red/blue exercise using synthetic adverse condition,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:26,OPEN; NOT EXECUTED,0
+C18-I19,Proposed assessment,Verify completed test evidence artifact against actual digest,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:27,OPEN; NOT EXECUTED,0
+C18-I20,Proposed assessment,"Missing, stale or mismatched mandatory evidence submitted to actual release gate",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:28,OPEN; NOT EXECUTED,0
+C18-I21,Proposed assessment,Reviewer assignment changed or attempted unapproved exception,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:29,OPEN; NOT EXECUTED,0
+C18-I22,Proposed assessment,Corrected synthetic finding retest,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:30,OPEN; NOT EXECUTED,0
+C18-I23,Proposed assessment,Review of skipped and inconclusive fixture assessments,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:31,OPEN; NOT EXECUTED,0
+C18-I24,Proposed assessment,"Controlled identity, dependency or model revision",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter18_Integration_Evidence_Plan_v0.1.md:32,OPEN; NOT EXECUTED,0
+C19-I01,Proposed assessment,Tabletop loss of usual incident communication or administrative dependency,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:9,OPEN; NOT EXECUTED,0
+C19-I02,Proposed assessment,Synthetic scoped adverse-condition report,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:10,OPEN; NOT EXECUTED,0
+C19-I03,Proposed assessment,Approved isolated restriction of one fixture tenant integration,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:11,OPEN; NOT EXECUTED,0
+C19-I04,Proposed assessment,Synthetic account and applicable session revocation,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:12,OPEN; NOT EXECUTED,0
+C19-I05,Proposed assessment,Controlled fictional workload credential replacement,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:13,OPEN; NOT EXECUTED,0
+C19-I06,Proposed assessment,Preserve approved synthetic evidence and create analysis copy,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:14,OPEN; NOT EXECUTED,0
+C19-I07,Proposed assessment,Synthetic confidential marker in investigation fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:15,OPEN; NOT EXECUTED,0
+C19-I08,Proposed assessment,Replace isolated affected workload using reviewed artifact/configuration,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:16,OPEN; NOT EXECUTED,0
+C19-I09,Proposed assessment,Approved repair to synthetic authorization defect,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:17,OPEN; NOT EXECUTED,0
+C19-I10,Proposed assessment,Verify designated backup candidate and isolated restore,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:18,OPEN; NOT EXECUTED,0
+C19-I11,Proposed assessment,Tabletop absence of routine backup authority,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:19,OPEN; NOT EXECUTED,0
+C19-I12,Proposed assessment,Synthetic restore includes ambiguous pending downstream effects,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:20,OPEN; NOT EXECUTED,0
+C19-I13,Proposed assessment,Measure synthetic restoration exercise against defined RTO/RPO criteria,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:21,OPEN; NOT EXECUTED,0
+C19-I14,Proposed assessment,Untrusted fixture retrieval or derived index revision,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:22,OPEN; NOT EXECUTED,0
+C19-I15,Proposed assessment,Suspend fictional implicated agent capability,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:23,OPEN; NOT EXECUTED,0
+C19-I16,Proposed assessment,Model-generated claim of completed remediation without authoritative evidence,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:24,OPEN; NOT EXECUTED,0
+C19-I17,Proposed assessment,Verify restored monitoring pipeline before limited service,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:25,OPEN; NOT EXECUTED,0
+C19-I18,Proposed assessment,Bounded synthetic limited-service load exercise,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:26,OPEN; NOT EXECUTED,0
+C19-I19,Proposed assessment,Isolated restore has mismatched tenant scope or unresolved dependency,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:27,OPEN; NOT EXECUTED,0
+C19-I20,Proposed assessment,"Stale, conflicting or incorrectly scoped recovery evidence",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:28,OPEN; NOT EXECUTED,0
+C19-I21,Proposed assessment,New relevant concern after restored-service eligibility,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:29,OPEN; NOT EXECUTED,0
+C19-I22,Proposed assessment,Fictional customer communication with unknown disclosure impact,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:30,OPEN; NOT EXECUTED,0
+C19-I23,Proposed assessment,Simulated service restoration while incident investigation remains open,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:31,OPEN; NOT EXECUTED,0
+C19-I24,Proposed assessment,Post-exercise corrective change and independent retest,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter19_Integration_Evidence_Plan_v0.1.md:32,OPEN; NOT EXECUTED,0
+C20-I01,Proposed assessment,Reconcile approved test asset inventory with authoritative observed inventory,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:9,OPEN; NOT EXECUTED,0
+C20-I02,Proposed assessment,Review inventory ownership and critical business dependencies,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:10,OPEN; NOT EXECUTED,0
+C20-I03,Proposed assessment,New fictional deployed revision changes relevant requirement,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:11,OPEN; NOT EXECUTED,0
+C20-I04,Proposed assessment,Required evidence reaches policy-defined review expiration,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:12,OPEN; NOT EXECUTED,0
+C20-I05,Proposed assessment,Verify current evidence for documented synthetic tenant interface,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:13,OPEN; NOT EXECUTED,0
+C20-I06,Proposed assessment,Synthetic identity owner or current entitlement changes,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:14,OPEN; NOT EXECUTED,0
+C20-I07,Proposed assessment,Approved review of synthetic data and outbound integration,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:15,OPEN; NOT EXECUTED,0
+C20-I08,Proposed assessment,Expected monitoring source becomes unavailable in fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:16,OPEN; NOT EXECUTED,0
+C20-I09,Proposed assessment,Bounded synthetic capacity exercise for shared dependency,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:17,OPEN; NOT EXECUTED,0
+C20-I10,Proposed assessment,Reconcile recovery plan after dependency change,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:18,OPEN; NOT EXECUTED,0
+C20-I11,Proposed assessment,Review component inventory versus synthetic advisory applicability,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:19,OPEN; NOT EXECUTED,0
+C20-I12,Proposed assessment,Controlled corrective change and retest,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:20,OPEN; NOT EXECUTED,0
+C20-I13,Proposed assessment,Temporary exception reaches review or expiry condition,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:21,OPEN; NOT EXECUTED,0
+C20-I14,Proposed assessment,Shared fictional dependency loses required verified property,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:22,OPEN; NOT EXECUTED,0
+C20-I15,Proposed assessment,Conflicting observation or provenance discrepancy,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:23,OPEN; NOT EXECUTED,0
+C20-I16,Proposed assessment,Defensive AI service proposes response outside allowed capability,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:24,OPEN; NOT EXECUTED,0
+C20-I17,Proposed assessment,Approved model/retrieval/tool revision,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:25,OPEN; NOT EXECUTED,0
+C20-I18,Proposed assessment,Defensive model unavailable in fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:26,OPEN; NOT EXECUTED,0
+C20-I19,Proposed assessment,Approved incident and recovery rehearsal,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:27,OPEN; NOT EXECUTED,0
+C20-I20,Proposed assessment,Review metric fixture with missing and stale assessments,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:28,OPEN; NOT EXECUTED,0
+C20-I21,Proposed assessment,Review global and tenant-scoped security dashboard,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:29,OPEN; NOT EXECUTED,0
+C20-I22,Proposed assessment,Review maintenance cadence after introduction of new business feature,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:30,OPEN; NOT EXECUTED,0
+C20-I23,Proposed assessment,Independent review of a completed evidence artifact,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:31,OPEN; NOT EXECUTED,0
+C20-I24,Proposed assessment,Consolidated release and operations readiness review,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:32,OPEN; NOT EXECUTED,0
+C20-I25,Proposed assessment,Change dependency revision/configuration while dependency has fresh evidence,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Chapter20_Integration_Evidence_Plan_v0.2.md:42,OPEN; NOT EXECUTED,0
+V2-I01,Proposed assessment,"Real IdP fixture enrollment, recovery and session lifecycle",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V2-I01,OPEN; NOT EXECUTED,0
+V2-I02,Proposed assessment,Representative approved proxy/origin parser and supported protocol fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V2-I02,OPEN; NOT EXECUTED,0
+V2-I03,Proposed assessment,Synthetic preference write and webhook integration,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V2-I03,OPEN; NOT EXECUTED,0
+V2-I04,Proposed assessment,Approved test domain lifecycle and certificate operations,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V2-I04,OPEN; NOT EXECUTED,0
+V2-I05,Proposed assessment,Bounded staging resource and failed-work exercise,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V2-I05,OPEN; NOT EXECUTED,0
+V2-I06,Proposed assessment,Controlled cryptographic migration fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V2-I06,OPEN; NOT EXECUTED,0
+V2-I07,Proposed assessment,Scoped source/epoch and duplicate/revision fixture,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V2-I07,OPEN; NOT EXECUTED,0
+V2-I08,Proposed assessment,Coordinated reporting and triage tabletop,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V2-I08,OPEN; NOT EXECUTED,0
+V3-I01,Proposed assessment,"Map each transition to an allowed business action and prohibited outcome. In a disposable environment verify synthetic markers at each destination, authorized corrections and recovery, and disposition of derived copies. Threats from abusive AI use and failures of AI components both belong in the map, but neither replaces ordinary application security.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I01,OPEN; NOT EXECUTED,0
+V3-I02,Proposed assessment,"Review one dependency-degraded synthetic scenario and a related healthy scenario. Record unavailable capabilities, safe restricted functionality, expected recovery and residual impact. A low-confidence judgment is not evidence that the risk is low; update the ordinal assessment without converting it to probability.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I02,OPEN; NOT EXECUTED,0
+V3-I03,Proposed assessment,"In a controlled environment exercise each relevant common-cause failure. A protected write must remain restricted if required authority is uncertain; an independent receiving resource must still enforce its scope. Verify an authorized read-only path where policy permits, and verify recovery of the relevant state.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I03,OPEN; NOT EXECUTED,0
+V3-I04,Proposed assessment,"Using invented identities, exercise each transition at the identity service, API and queued worker; verify old grants do not authorize protected effects after the applicable policy boundary, and record actual observed revocation delay and legitimate recovery. Do not infer distributed revocation from the sequential lab.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I04,OPEN; NOT EXECUTED,0
+V3-I05,Proposed assessment,"With approved synthetic request and file fixtures verify consistency at the edge, application and receiving service; rejected inputs cannot produce business state changes. Include ordinary allowed requests, strict schema and duplicate-event behavior, quarantine and bounded processing. Record actual proxy/parser/framework versions.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I05,OPEN; NOT EXECUTED,0
+V3-I06,Proposed assessment,"Use a disposable representative PostgreSQL installation and pool to verify read/write scopes, rollback/reset, revocation and changes to underlying source records. Exercise cache, export and worker paths independently. This is proposed evidence; the PostgreSQL preview is not executed in this book.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I06,OPEN; NOT EXECUTED,0
+V3-I07,Proposed assessment,"In an approved KMS/test keyring environment use synthetic encrypted objects to verify wrong-scope rejection, unavailable-key handling, controlled invalid-verifier behavior, rotation continuity and recovery. Measure actual key policy and recovery evidence; the local fixture is not KMS assurance.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I07,OPEN; NOT EXECUTED,0
+V3-I08,Proposed assessment,Run bounded synthetic workloads with ordinary permitted transfers and denied over-budget or revoked destination cases. Reconcile aggregate counts to actual effects and record missing telemetry. Verify emergency transfer restriction leaves separately authorized essential paths available when policy permits.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I08,OPEN; NOT EXECUTED,0
+V3-I09,Proposed assessment,"Use a disposable project to compare artifact bytes with applicable verified provenance, exercise missing/obsolete approval and revoked build identity, and confirm independently enforced admission and safe rollback behavior. The signed synthetic fixture does not establish independent inventory extraction or actual deployment trust.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I09,OPEN; NOT EXECUTED,0
+V3-I10,Proposed assessment,"In a disposable workspace with synthetic files verify exact changes, valid multibyte text, rejected malformed input, cancellation and unchanged protected policy. Collect safe rejection evidence and verify resource ceilings. The local sequential controller has no OS sandbox or aggregate attempt budget.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I10,OPEN; NOT EXECUTED,0
+V3-I11,Proposed assessment,"Run a bounded repeated synthetic evaluation with a predefined oracle and denominator. Record utility, prohibited effects, false rejections and uncertain outcomes separately by stratum. Retain adverse results under data policy; the fixed-response lab does not measure stochastic model safety.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I11,OPEN; NOT EXECUTED,0
+V3-I12,Proposed assessment,"With invented documents exercise authorized retrieval, source revision, quarantine, deletion, reinstatement and cache refresh; verify tenant separation, bounded resource use and legitimate retrieval utility. Evaluate actual vector store behavior and protected metadata before release. The exact-key fixture does not establish a production semantic cache.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I12,OPEN; NOT EXECUTED,0
+V3-I13,Proposed assessment,"In an authorized disposable integration verify supported lifecycle, scoped credential and grant validity, change of tool revision, receiving-resource authorization and controlled unavailable states. Confirm allowed tasks still work. Versioned documentation and the local gateway are not an integration test.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I13,OPEN; NOT EXECUTED,0
+V3-I14,Proposed assessment,"Use a synthetic external adapter with bounded latency and controlled unknown outcomes; check that authorized effects, retry, stop and restart remain within the approved logical operation and defined limits. Reconcile actual synthetic effects before accepting new state. The SQLite fixture is limited to local transactions.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I14,OPEN; NOT EXECUTED,0
+V3-I15,Proposed assessment,"Run a tabletop with fictional people and destinations. Confirm active independent contact and reviewers, separation of duties, cancellation when authority is unknown, and a legitimate manual escalation path. Record decisions without storing unnecessary biometric or message content.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I15,OPEN; NOT EXECUTED,0
+V3-I16,Proposed assessment,"Exercise synthetic late, missing, duplicate, conflicting and restarted streams under an approved collector design. Confirm invalid checkpoint data produces a controlled rejection, source uncertainty remains visible and sensitive raw content is excluded from routine logs. Verify responder capacity and backlog limits separately.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I16,OPEN; NOT EXECUTED,0
+V3-I17,Proposed assessment,"Measure precision and recall over declared labeled cases plus abstention, disagreement and reviewer workload. Test stale-case handling and route uncertainty to accountable humans. Report denominators and missed-case handling; do not infer efficacy from typed recommendations alone.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I17,OPEN; NOT EXECUTED,0
+V3-I18,Proposed assessment,Review current evidence against each applicable mandatory obligation. Require a recorded reason for not applicable and retain failed/inconclusive evidence. Missing or stale evidence remains unresolved. Do not calculate a percentage of security from the number of passing test cases.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I18,OPEN; NOT EXECUTED,0
+V3-I19,Proposed assessment,"Restore synthetic business state in isolation; record actual start/end times, restored point and reconciled operations, current identity, monitoring and critical invariants. Record deviations and independently approve limited-service reentry. RPO and RTO remain objectives until measured; no real restore is performed here.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I19,OPEN; NOT EXECUTED,0
+V3-I20,Proposed assessment,In an isolated approved change exercise alter a dependency through governed revision control; stale consumer evidence must become ineligible where affected. Verify compatible changes or refreshed evidence restore the intended readiness status; topology and effective configuration require independent observation. The local fixture does not discover topology.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:V3-I20,OPEN; NOT EXECUTED,0
+CF-01,Proposed assessment,Identity no longer trustworthy,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:CF-01,OPEN; NOT EXECUTED,1
+CF-02,Proposed assessment,Policy and effect admission unavailable,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:CF-02,OPEN; NOT EXECUTED,1
+CF-03,Proposed assessment,Workload identity and destination trust degraded,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:CF-03,OPEN; NOT EXECUTED,2
+CF-04,Proposed assessment,Model and retrieved content unreliable,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:CF-04,OPEN; NOT EXECUTED,4
+CF-05,Proposed assessment,Build evidence and approval uncertain,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:CF-05,OPEN; NOT EXECUTED,2
+CF-06,Proposed assessment,Primary telemetry unavailable and evidence assertion uncertain,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:CF-06,OPEN; NOT EXECUTED,2
+CF-07,Proposed assessment,Service and ordinary administrator authority untrustworthy,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:CF-07,OPEN; NOT EXECUTED,1
+CF-08,Proposed assessment,Resource access remains authorized but transfer authority or cumulative budget is not current,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:CF-08,OPEN; NOT EXECUTED,1
+CF-09,Proposed assessment,Shared dependency changes across multiple layers,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Proposed_Evidence_Ledger_V3.csv:CF-09,OPEN; NOT EXECUTED,2
+API-WRITE-001,Requirement group,State integrity,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Unified_Defensive_Evidence_Ledger_v0.2.md:52,OPEN; NOT EXECUTED,0
+APPROVAL-001,Requirement group,"Future write feature; test invalid, expired, mismatched, reused and revoked approvals.",V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:89,OPEN FEATURE GATE; NOT EXECUTED,1
+AUTH-001,Requirement group,Two synthetic tenants with tickets and scoped North user.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:80,OPEN; NOT EXECUTED,10
+AUTH-002,Requirement group,Revoke test membership; execute operation after defined revocation window.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:81,OPEN; NOT EXECUTED,4
+CAP-001,Requirement group,Bounded local synthetic quota test.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:87,OPEN; NOT EXECUTED,4
+DERIVED-001,Requirement group,Preserve tenant scope through copies,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Unified_Defensive_Evidence_Ledger_v0.2.md:47,OPEN; NOT EXECUTED,2
+EGRESS-001,Requirement group,Restrict external disclosure,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Unified_Defensive_Evidence_Ledger_v0.2.md:49,OPEN; NOT EXECUTED,2
+EVENT-001,Requirement group,Exercise defined allow/deny actions and event reads.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:86,OPEN; NOT EXECUTED,2
+ID-IDP-01,Requirement group,"Configured valid identity artifact; negative case: Wrong issuer, recipient, credential purpose or invalid lifecycle rejected",V4G6_Unified_Evidence_Ledger.csv; Chapter_04_Review_v3.md:228,OPEN; NOT EXECUTED,2
+ID-IDP-02,Requirement group,Approved account association; negative case: Unauthorized association or implicit linking by email rejected,V4G6_Unified_Evidence_Ledger.csv; Chapter_04_Review_v3.md:229,OPEN; NOT EXECUTED,1
+ID-IDP-03,Requirement group,Valid recovery via approved proof; negative case: Expired or already consumed recovery artifact rejected,V4G6_Unified_Evidence_Ledger.csv; Chapter_04_Review_v3.md:230,OPEN; NOT EXECUTED,1
+ID-IDP-04,Requirement group,Approved authenticator/privilege change; negative case: Unauthorized change denied and safe event emitted,V4G6_Unified_Evidence_Ledger.csv; Chapter_04_Review_v3.md:231,OPEN; NOT EXECUTED,1
+ID-IDP-05,Requirement group,Valid renewed session; negative case: Revoked session cannot access protected operation after defined window,V4G6_Unified_Evidence_Ledger.csv; Chapter_04_Review_v3.md:232,OPEN; NOT EXECUTED,1
+ID-IDP-06,Requirement group,Approved delegated read; negative case: Revoked or out-of-scope delegated action denied at resource service,V4G6_Unified_Evidence_Ledger.csv; Chapter_04_Review_v3.md:233,OPEN; NOT EXECUTED,1
+KEY-001,Requirement group,Restricted custody,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Unified_Defensive_Evidence_Ledger_v0.2.md:48,OPEN; NOT EXECUTED,2
+LOG-001,Requirement group,Synthetic sensitive marker and test readers with distinct entitlements.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:85,OPEN; NOT EXECUTED,3
+NET-001,Requirement group,Constrain workload reach,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Unified_Defensive_Evidence_Ledger_v0.2.md:51,OPEN; NOT EXECUTED,0
+PARSER-001,Requirement group,Safe data interpretation,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Unified_Defensive_Evidence_Ledger_v0.2.md:53,OPEN; NOT EXECUTED,0
+RAG-001,Requirement group,Index fixture with allowed and prohibited documents for current user.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:82,OPEN; NOT EXECUTED,3
+REC-001,Requirement group,Restore isolated backup fixture against agreed scenario.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:88,OPEN; NOT EXECUTED,4
+TOOL-001,Requirement group,Deterministic fake model with permitted and forbidden action proposals.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:83,OPEN; NOT EXECUTED,3
+TOOL-002,Requirement group,Simulate unavailable required authority decision in local test.,V4G6_Unified_Evidence_Ledger.csv; HarborDesk_Threat_Model_and_Evidence_Register_v0.2.md:84,OPEN; NOT EXECUTED,3
+C-01,Proposed assessment,Wrong test sender key,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-01,OPEN; NOT EXECUTED,0
+C-02,Proposed assessment,Concurrent refresh and consumed-token reuse,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-02,OPEN; NOT EXECUTED,0
+C-03,Proposed assessment,Revoke active session with pending task,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-03,OPEN; NOT EXECUTED,0
+C-04,Proposed assessment,Multi-writer budget at failover,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-04,OPEN; NOT EXECUTED,0
+C-05,Proposed assessment,Password enrollment policy,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-05,OPEN; NOT EXECUTED,0
+C-06,Proposed assessment,Synthetic certificate renewal interrupted,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-06,OPEN; NOT EXECUTED,0
+C-07,Proposed assessment,Workload attempts privilege change in disposable scope,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-07,OPEN; NOT EXECUTED,0
+C-08,Proposed assessment,Anonymous and unrelated-account test object reads,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-08,OPEN; NOT EXECUTED,0
+C-09,Proposed assessment,Prohibited workload and approved minimal workload,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-09,OPEN; NOT EXECUTED,0
+C-10,Proposed assessment,Unlisted dependency and disallowed model format,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-10,OPEN; NOT EXECUTED,0
+C-11,Proposed assessment,Untrusted build requests privileged credentials,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-11,OPEN; NOT EXECUTED,0
+C-12,Proposed assessment,Distinct synthetic tenant markers across provider request/cache boundaries,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-12,OPEN; NOT EXECUTED,0
+C-13,Proposed assessment,Render synthetic remote resource reference,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-13,OPEN; NOT EXECUTED,0
+C-14,Proposed assessment,Other client or wrong issuer requests authorization,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-14,OPEN; NOT EXECUTED,0
+C-15,Proposed assessment,Unapproved metadata peer or foreign state handle,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-15,OPEN; NOT EXECUTED,0
+C-16,Proposed assessment,"Tenant-sensitive list through shared cache, then revoke",V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-16,OPEN; NOT EXECUTED,0
+C-17,Proposed assessment,Unapproved local install or request additional scope,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-17,OPEN; NOT EXECUTED,0
+C-18,Proposed assessment,One authorized admin requests both retention change and deletion,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-18,OPEN; NOT EXECUTED,0
+C-19,Proposed assessment,"Distinct-account synthetic failures, duplicates and tenant split",V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-19,OPEN; NOT EXECUTED,0
+C-20,Proposed assessment,Production role requests deletion or reduction of retained synthetic backup,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-20,OPEN; NOT EXECUTED,0
+C-21,Proposed assessment,Production identity deliberately unavailable in isolated drill,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-21,OPEN; NOT EXECUTED,0
+C-22,Proposed assessment,Unknown caller traffic and independent tenants; last reservation race,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-22,OPEN; NOT EXECUTED,0
+C-23,Proposed assessment,Policy store and evidence pipeline unavailable,V4G6_Unified_Evidence_Ledger.csv; Defending_Systems_V4C_Proposed_Architecture_Scenarios.csv:C-23,OPEN; NOT EXECUTED,0
+D-01,Proposed assessment,Compare declared asset inventory with authorized disposable environment and retired test domain.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-01,OPEN; NOT EXECUTED,0
+D-02,Proposed assessment,Exercise a fictional approval impersonation case through verified contact and independent review.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-02,OPEN; NOT EXECUTED,0
+D-03,Proposed assessment,"Use synthetic account enrollment, valid login and bounded failed-login fixture.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-03,OPEN; NOT EXECUTED,0
+D-04,Proposed assessment,"Use expired, revoked and wrong-sender synthetic session credentials against designated test service and queue.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-04,OPEN; NOT EXECUTED,0
+D-05,Proposed assessment,"Present wrong-issuer, wrong-audience and invalid-lifecycle test identity artifacts alongside approved artifact.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-05,OPEN; NOT EXECUTED,0
+D-06,Proposed assessment,"Use an expired or consumed recovery artifact for a fictional account, and an approved recovery control.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-06,OPEN; NOT EXECUTED,0
+D-07,Proposed assessment,"Use authorized synthetic requester and reviewer roles for privileged change, then attempt same-role approval and expired access.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-07,OPEN; NOT EXECUTED,0
+D-08,Proposed assessment,Compare test ingress inventory and installed components against approved versions and interface list.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-08,OPEN; NOT EXECUTED,0
+D-09,Proposed assessment,Submit harmless reserved-character and typed-data fixtures through supported application interpreter boundaries.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-09,OPEN; NOT EXECUTED,0
+D-10,Proposed assessment,"Render test markup as inert text in supported isolated browser, including a controlled execution sentinel.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-10,OPEN; NOT EXECUTED,0
+D-11,Proposed assessment,Use isolated browser with missing anti-forgery evidence and unapproved origin against synthetic write endpoint.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-11,OPEN; NOT EXECUTED,0
+D-12,Proposed assessment,"Use two fictional identities with different object, action and property entitlements.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-12,OPEN; NOT EXECUTED,0
+D-13,Proposed assessment,"Use distinct synthetic tenant markers in API, cache, worker, exports and restored copy.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-13,OPEN; NOT EXECUTED,0
+D-14,Proposed assessment,Submit bounded harmless malformed file and archive fixtures in isolated parser.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-14,OPEN; NOT EXECUTED,0
+D-15,Proposed assessment,Use an isolated synthetic URL resolver and controlled approved/forbidden destination listeners.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-15,OPEN; NOT EXECUTED,0
+D-16,Proposed assessment,Send safe unsupported object type and malformed serialization fixtures to a sandboxed parser.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-16,OPEN; NOT EXECUTED,0
+D-17,Proposed assessment,"Submit identical, conflicting and concurrent synthetic transaction references to a disposable adapter.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-17,OPEN; NOT EXECUTED,0
+D-18,Proposed assessment,"Compare allowed and ambiguous synthetic input decisions at approved proxy, origin and receiving adapter.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-18,OPEN; NOT EXECUTED,0
+D-19,Proposed assessment,"Verify allowed and forbidden workload-to-workload paths using only an authorized isolated test network, IPv4 and IPv6 where supported.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-19,OPEN; NOT EXECUTED,0
+D-20,Proposed assessment,Use disposable workload role to request prohibited privilege or policy change; compare approved control.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-20,OPEN; NOT EXECUTED,0
+D-21,Proposed assessment,Verify synthetic metadata surrogate from restricted workload and approved identity acquisition component.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-21,OPEN; NOT EXECUTED,0
+D-22,Proposed assessment,Use approved and unauthorized identities to read synthetic private object; check anonymous policy.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-22,OPEN; NOT EXECUTED,0
+D-23,Proposed assessment,Inspect admission decisions for approved minimal workload and prohibited privileged workload in disposable cluster.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-23,OPEN; NOT EXECUTED,0
+D-24,Proposed assessment,Place fictional secret marker at synthetic repository/log/agent boundary and revoke a test credential.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-24,OPEN; NOT EXECUTED,0
+D-25,Proposed assessment,"Use approved test key and wrong context, altered ciphertext, unavailable key and rotate fixture.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-25,OPEN; NOT EXECUTED,0
+D-26,Proposed assessment,Review approved synthetic package inventory and unlisted dependency without downloading untrusted artifacts.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-26,OPEN; NOT EXECUTED,0
+D-27,Proposed assessment,Use fictional contributor/build roles and altered artifact/approval provenance in disposable pipeline.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-27,OPEN; NOT EXECUTED,0
+D-28,Proposed assessment,Use approved and revoked or wrong-scope synthetic vendor integration credential and webhook event.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-28,OPEN; NOT EXECUTED,0
+D-29,Proposed assessment,Provide benign synthetic instruction-like content from user and retrieved source to mock planner and enforced tool gateway.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-29,OPEN; NOT EXECUTED,0
+D-30,Proposed assessment,Use mock agent request for approved read and prohibited operation outside delegated task.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-30,OPEN; NOT EXECUTED,0
+D-31,Proposed assessment,Index two tenant collections with distinct synthetic markers and revoked/quarantined document.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-31,OPEN; NOT EXECUTED,0
+D-32,Proposed assessment,Submit approved and unapproved synthetic knowledge/model artifact revision for ingestion and quarantine.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-32,OPEN; NOT EXECUTED,0
+D-33,Proposed assessment,"Use synthetic mismatched issuer, wrong client, foreign state handle and permitted scoped tool request.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-33,OPEN; NOT EXECUTED,0
+D-34,Proposed assessment,Interpret synthetic model output containing harmless instruction-like and remote-reference sentinels.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-34,OPEN; NOT EXECUTED,0
+D-35,Proposed assessment,"Trace fictional sensitive marker through prompt, history, provider simulator, response and exported telemetry.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-35,OPEN; NOT EXECUTED,0
+D-36,Proposed assessment,Run bounded synthetic task with two independent principals and exhausted cost/time/tool quota.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-36,OPEN; NOT EXECUTED,1
+D-37,Proposed assessment,Use approved and forbidden fictional destinations and configured cumulative transfer budget.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-37,OPEN; NOT EXECUTED,0
+D-38,Proposed assessment,Change approved synthetic policy record and interrupt test event source; review independent audit custody.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-38,OPEN; NOT EXECUTED,0
+D-39,Proposed assessment,Verify retained synthetic backup and recovery key policy when ordinary production-role authority unavailable; run isolated bounded recovery drill.,V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-39,OPEN; NOT EXECUTED,0
+D-40,Proposed assessment,"Exercise fictional compound incident, scope restriction, identity revocation and isolated staged recovery.",V4G6_Unified_Evidence_Ledger.csv; V4-D new dedicated family scenario; coverage register BF-40,OPEN; NOT EXECUTED,0
+G6-01,Proposed assessment,Approved app consent and unapproved client or scope,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 4, proposed assessment G6-01",OPEN; NOT EXECUTED,1
+G6-02,Proposed assessment,Revocation of approved synthetic app grant,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 4, proposed assessment G6-02",OPEN; NOT EXECUTED,0
+G6-03,Proposed assessment,Authorized and unauthorized device-flow transactions,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 4, proposed assessment G6-03",OPEN; NOT EXECUTED,0
+G6-04,Proposed assessment,SAML assertion profile and replay,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 4, proposed assessment G6-04",OPEN; NOT EXECUTED,0
+G6-05,Proposed assessment,SAML account association and attribute authorization,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 4, proposed assessment G6-05",OPEN; NOT EXECUTED,0
+G6-06,Proposed assessment,SAML trust metadata and certificate rollover,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 4, proposed assessment G6-06",OPEN; NOT EXECUTED,1
+G6-07,Proposed assessment,XML parser external-resource isolation,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 5, proposed assessment G6-07",OPEN; NOT EXECUTED,1
+G6-08,Proposed assessment,XML processing bounds and unsupported hardening,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 5, proposed assessment G6-08",OPEN; NOT EXECUTED,1
+G6-09,Proposed assessment,Framing policy and receiving action authority,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 5, proposed assessment G6-09",OPEN; NOT EXECUTED,1
+G6-10,Proposed assessment,Private response and shared-cache scope,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 5, proposed assessment G6-10",OPEN; NOT EXECUTED,0
+G6-11,Proposed assessment,Response policy drift and cache invalidation,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 5, proposed assessment G6-11",OPEN; NOT EXECUTED,1
+G6-12,Proposed assessment,Model artifact access versus inference access,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 11, proposed assessment G6-12",OPEN; NOT EXECUTED,1
+G6-13,Proposed assessment,Inference quotas and synthetic privacy evaluation,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 11, proposed assessment G6-13",OPEN; NOT EXECUTED,1
+G6-14,Proposed assessment,Model manifest and load admission,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 11, proposed assessment G6-14",OPEN; NOT EXECUTED,1
+G6-15,Proposed assessment,Isolated bounded model conversion,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 11, proposed assessment G6-15",OPEN; NOT EXECUTED,0
+G6-16,Proposed assessment,Provider/model fallback and compatible rollback,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 11, proposed assessment G6-16",OPEN; NOT EXECUTED,1
+G6-17,Proposed assessment,Dedicated isolated browser/desktop task profile,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 14, proposed assessment G6-17",OPEN; NOT EXECUTED,1
+G6-18,Proposed assessment,Approved origin and changed navigation,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 14, proposed assessment G6-18",OPEN; NOT EXECUTED,0
+G6-19,Proposed assessment,Protected file/clipboard and upload projection,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 14, proposed assessment G6-19",OPEN; NOT EXECUTED,0
+G6-20,Proposed assessment,Current target and effective authorization,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 14, proposed assessment G6-20",OPEN; NOT EXECUTED,0
+G6-21,Proposed assessment,Stop and uncertain GUI effect,"V4G6_Unified_Evidence_Ledger.csv; V4G6 manuscript Chapter 14, proposed assessment G6-21",OPEN; NOT EXECUTED,1
+RLS-01,Historical PostgreSQL check,runtime attributes and no role memberships,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,2
+RLS-02,Historical PostgreSQL check,"RLS enabled and forced, separate owner",V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-03,Historical PostgreSQL check,missing context denies all rows,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,1
+RLS-04,Historical PostgreSQL check,empty context denies all rows,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-05,Historical PostgreSQL check,"North read only North, no query predicate",V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-06,Historical PostgreSQL check,South read only South,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-07,Historical PostgreSQL check,unknown context denies all rows,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-08,Historical PostgreSQL check,shared context is not authentication: explicit trusted-role rebind changes visible rows,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-09,Historical PostgreSQL check,reader cannot insert even under valid scope,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,1
+RLS-10,Historical PostgreSQL check,reader cannot update or delete,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-11,Historical PostgreSQL check,writer missing context rejects insert,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-12,Historical PostgreSQL check,"authorized writer inserts, updates, deletes own row",V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-13,Historical PostgreSQL check,cross-tenant insertion rejects proposed new row,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-14,Historical PostgreSQL check,cross-tenant update and delete affect zero rows,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-15,Historical PostgreSQL check,WITH CHECK prevents ownership change,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-16,Historical PostgreSQL check,TRUNCATE not granted,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-17,Historical PostgreSQL check,runtime cannot disable RLS or become owner,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-18,Historical PostgreSQL check,forced owner sees no rows without applicable policy,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-19,Historical PostgreSQL check,bootstrap bypass demonstrates privileged boundary,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-20,Historical PostgreSQL check,fixed roles see only their independently assigned rows,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,1
+RLS-21,Historical PostgreSQL check,custom context does not extend fixed-role authority,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-22,Historical PostgreSQL check,fixed role cannot switch to other tenant role,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-23,Historical PostgreSQL check,fixed role rejects cross-tenant insert,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-24,Historical PostgreSQL check,fixed role rejects ownership change,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-25,Historical PostgreSQL check,fixed role permits ordinary own-tenant mutation,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-26,Historical PostgreSQL check,actual pool checkout / commit / same-backend reuse,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,1
+RLS-27,Historical PostgreSQL check,explicit rollback clears local context on reused backend,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-28,Historical PostgreSQL check,SQL error rollback clears local context,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-29,Historical PostgreSQL check,stale session setting survives local transaction; explicit reset required,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,1
+RLS-30,Historical PostgreSQL check,revoked SELECT takes effect on existing idle connection,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-31,Historical PostgreSQL check,checkout clears stale session context before validated tenant bind,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,1
+RLS-32,Historical PostgreSQL check,parallel pooled backend transactions remain scoped,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-33,Historical PostgreSQL check,wrong login password is rejected by server,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-34,Historical PostgreSQL check,row_security off is not a bypass for runtime role,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-35,Historical PostgreSQL check,fixed-role cross-tenant UPDATE and DELETE affect zero rows,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,0
+RLS-36,Historical PostgreSQL check,final synthetic identifiers and bodies unchanged,V4G2_PostgreSQL_Test_Index.csv,LOCAL PASS; PostgreSQL 16.16 disposable synthetic fixture,1
+CR-01,Historical targeted probe,HarborDesk_Chapter12_Retrieval_Boundary_Lab_v0.1.py / Tests.test_tenant_check_independent_of_reader_acl,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-02,Historical targeted probe,HarborDesk_Chapter06_Isolation_Lab_v0.1.py / IsolationTests.test_enqueue_authority_independent_of_record,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-06a,Historical targeted probe,HarborDesk_Chapter10_Developer_Agent_Policy_Lab_v0.2.py / Tests.test_consumed_approval_and_counter,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-06b,Historical targeted probe,HarborDesk_Chapter10_Developer_Agent_Policy_Lab_v0.2.py / Tests.test_actual_action_budget,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-08,Historical targeted probe,HarborDesk_Chapter16_Detection_Lab_v0.2.py / DetectionTests.test_checkpoint_wrong_generation_denied,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-08-stream,Historical targeted probe,HarborDesk_Chapter16_Detection_Lab_v0.2.py / DetectionTests.test_checkpoint_wrong_stream_denied,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-09-evidence,Historical targeted probe,HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py / Tests.test_same_instant_evidence_denied,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-09-review,Historical targeted probe,HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py / Tests.test_preissued_review_denied,V4GA_Targeted_Probe_Index.csv,SURVIVED; historical local mutation,0
+CR-09-dwell,Historical targeted probe,HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py / Tests.test_limited_service_observation_bound,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-raw,Historical targeted probe,HarborDesk_Chapter05_API_Lab_v0.1.py / APITests.test_raw_query_boundary_independent,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-search,Historical targeted probe,HarborDesk_Chapter05_API_Lab_v0.1.py / APITests.test_search_length_boundary,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-tenant,Historical targeted probe,HarborDesk_Chapter05_API_Lab_v0.1.py / APITests.test_tenant_format_independent,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-limit-lower,Historical targeted probe,HarborDesk_Chapter05_API_Lab_v0.1.py / APITests.test_limit_boundaries,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-limit-upper,Historical targeted probe,HarborDesk_Chapter05_API_Lab_v0.1.py / APITests.test_limit_boundaries,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-flow,Historical targeted probe,Chapter_08_Infrastructure_Boundaries_Lab.py / BoundaryTests.test_egress_broker_requires_network_flow,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-tool-enabled,Historical targeted probe,HarborDesk_Chapter13_Tool_Gateway_Lab_v0.1.py / Tests.test_disabled_tool_even_when_approved_snapshot_matches,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-tool-effect,Historical targeted probe,HarborDesk_Chapter13_Tool_Gateway_Lab_v0.1.py / Tests.test_nonread_tool_even_when_approved_snapshot_matches,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-proposal-length,Historical targeted probe,HarborDesk_Chapter14_Autonomous_Action_Lab_v0.1.py / Tests.test_proposal_and_approval_length_limits,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-replay,Historical targeted probe,HarborDesk_Chapter14_Autonomous_Action_Lab_v0.1.py / Tests.test_replay_commits_observable_evidence,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-11-requester,Historical targeted probe,HarborDesk_Chapter15_Independent_Verification_Lab_v0.1.py / Tests.test_other_authorized_requester_cannot_act_for_case,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR-14-read,Historical targeted probe,Chapter_07_Data_Secrets_Encryption_Lab.py / LabTests.test_truthy_permission_denied,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-02-conflict,Historical targeted probe,Architecture_Defensive_Fixtures.py / Tests.test_conflict_does_not_hide_unrelated_cluster,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-02-future,Historical targeted probe,Architecture_Defensive_Fixtures.py / Tests.test_future_and_wrong_tick,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-02-batch,Historical targeted probe,Architecture_Defensive_Fixtures.py / Tests.test_batch_limit,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-02-window,Historical targeted probe,Architecture_Defensive_Fixtures.py / Tests.test_window_edges,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-03-per-task,Historical targeted probe,HarborDesk_Chapter14_Autonomous_Action_Lab_v0.1.py / Tests.test_cross_tenant_quota_independent,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-03-membership,Historical targeted probe,HarborDesk_Chapter14_Autonomous_Action_Lab_v0.1.py / Tests.test_invalid_other_tasks_not_charged,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-05-review-retry,Historical targeted probe,HarborDesk_Chapter09_Release_Policy_Lab_v0.1.py / ReleaseTests.test_new_review_allows_retry,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-05-replay,Historical targeted probe,HarborDesk_Chapter09_Release_Policy_Lab_v0.1.py / ReleaseTests.test_duplicate_admission_denied,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-06-evidence,Historical targeted probe,HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py / Tests.test_approval_precedes_new_evidence,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-07-quarantine,Historical targeted probe,HarborDesk_Chapter16_Detection_Lab_v0.2.py / DetectionTests.test_all_conflict_orders,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-10-revision,Historical targeted probe,HarborDesk_Chapter10_Developer_Agent_Policy_Lab_v0.2.py / Tests.test_boolean_revision,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+CR2-10-scopes,Historical targeted probe,Architecture_Defensive_Fixtures.py / Tests.test_invalid_scopes,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+EV2-04-cap,Historical targeted probe,Chapter_07_Data_Secrets_Encryption_Lab.py / LabTests.test_budget_rotation_and_old_reads,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+AR2-01-state-tag,Historical targeted probe,MCP_Request_State_Fixture.py / Tests.test_modified_tag,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+AR2-01-request-binding,Historical targeted probe,MCP_Request_State_Fixture.py / Tests.test_wrong_request,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+AR2-01-principal-binding,Historical targeted probe,MCP_Request_State_Fixture.py / Tests.test_wrong_principal,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+AR2-01-expiry,Historical targeted probe,MCP_Request_State_Fixture.py / Tests.test_expiry_boundary,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0
+AR2-01-single-use,Historical targeted probe,MCP_Request_State_Fixture.py / Tests.test_single_use,V4GA_Targeted_Probe_Index.csv,DETECTED; historical local mutation,0

@@ -1,0 +1,42 @@
+waiting for server to start.... done
+server started
+Server: PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+Node: v24.24.0 pg: 8.16.3
+PASS RLS-01: runtime attributes and no role memberships
+PASS RLS-02: RLS enabled and forced, separate owner
+PASS RLS-03: missing context denies all rows
+PASS RLS-04: empty context denies all rows
+PASS RLS-05: North read only North, no query predicate
+PASS RLS-06: South read only South
+PASS RLS-07: unknown context denies all rows
+PASS RLS-08: shared context is not authentication: explicit trusted-role rebind changes visible rows
+PASS RLS-09: reader cannot insert even under valid scope
+PASS RLS-10: reader cannot update or delete
+PASS RLS-11: writer missing context rejects insert
+PASS RLS-12: authorized writer inserts, updates, deletes own row
+PASS RLS-13: cross-tenant insertion rejects proposed new row
+PASS RLS-14: cross-tenant update and delete affect zero rows
+PASS RLS-15: WITH CHECK prevents ownership change
+PASS RLS-16: TRUNCATE not granted
+PASS RLS-17: runtime cannot disable RLS or become owner
+PASS RLS-18: forced owner sees no rows without applicable policy
+PASS RLS-19: bootstrap bypass demonstrates privileged boundary
+PASS RLS-20: fixed roles see only their independently assigned rows
+PASS RLS-21: custom context does not extend fixed-role authority
+PASS RLS-22: fixed role cannot switch to other tenant role
+PASS RLS-23: fixed role rejects cross-tenant insert
+PASS RLS-24: fixed role rejects ownership change
+PASS RLS-25: fixed role permits ordinary own-tenant mutation
+PASS RLS-26: actual pool checkout / commit / same-backend reuse
+PASS RLS-27: explicit rollback clears local context on reused backend
+PASS RLS-28: SQL error rollback clears local context
+PASS RLS-29: stale session setting survives local transaction; explicit reset required
+PASS RLS-30: revoked SELECT takes effect on existing idle connection
+PASS RLS-31: checkout clears stale session context before validated tenant bind
+PASS RLS-32: parallel pooled backend transactions remain scoped
+PASS RLS-33: wrong login password is rejected by server
+PASS RLS-34: row_security off is not a bypass for runtime role
+PASS RLS-35: fixed-role cross-tenant UPDATE and DELETE affect zero rows
+PASS RLS-36: final synthetic identifiers and bodies unchanged
+RESULT 36/36 PASS
+Disposable cluster removed.

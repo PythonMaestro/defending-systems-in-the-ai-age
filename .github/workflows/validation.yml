@@ -1,0 +1,397 @@
+name: validation
+
+# Reader-companion validation. Read-only by default; no deployment, no secrets,
+# no production credentials. Third-party actions are pinned to full commit SHAs.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  python-labs:
+    name: Python compilation and offline test suite
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          enable-cache: true
+
+      - name: Create environment and install pinned dependencies
+        run: |
+          uv venv --python "$PYTHON_VERSION"
+          uv pip install -r requirements.txt
+
+      - name: Record resolved environment
+        run: |
+          .venv/bin/python - <<'PY'
+          import sqlite3, sys
+          import cryptography
+          print("python      ", sys.version.split()[0])
+          print("sqlite      ", sqlite3.sqlite_version)
+          print("cryptography", cryptography.__version__)
+          PY
+
+      - name: Compile every Python source file
+        run: .venv/bin/python -m compileall -q labs scripts run_python_labs.py postgresql/mutation_check.py
+
+      - name: Verify pinned dependency versions
+        run: |
+          # requirements.txt must stay fully pinned with ==; a loose pin is a failure.
+          if grep -vE '^\s*(#|$)' requirements.txt | grep -qvE '=='; then
+            echo "::error::requirements.txt contains an unpinned dependency"
+            grep -vE '^\s*(#|$)' requirements.txt
+            exit 1
+          fi
+          .venv/bin/python -m pip --version >/dev/null 2>&1 || true
+          uv pip list
+
+      - name: Run the offline test suite
+        run: |
+          .venv/bin/python run_python_labs.py | tee python-run.log
+          grep -q 'RESULT: 715 passing local test methods, 20/20 programs matched' python-run.log \
+            || { echo "::error::expected 715 passing tests across 20/20 programs"; exit 1; }
+
+      - name: Upload Python transcript
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: python-run-log
+          path: python-run.log
+          retention-days: 14
+
+  integrity-and-data:
+    name: Manifest integrity, baselines and data structure
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Verify payload against the original V4G12 manifest
+        run: bash scripts/verify_source_integrity.sh
+
+      - name: Verify repository manifest
+        run: sha256sum -c SHA256SUMS.txt
+
+      - name: Verify documented baselines
+        run: python scripts/check_counts.py
+
+      - name: Validate JSON structure
+        run: |
+          status=0
+          while IFS= read -r f; do
+            python -c "import json,sys; json.load(open(sys.argv[1]))" "$f" \
+              || { echo "::error file=$f::invalid JSON"; status=1; }
+          done < <(git ls-files '*.json')
+          exit $status
+
+      - name: Validate CSV structure
+        run: |
+          python - <<'PY'
+          import csv, subprocess, sys
+          files = subprocess.run(["git", "ls-files", "*.csv"], capture_output=True, text=True,
+                                 check=True).stdout.split()
+          bad = []
+          for path in files:
+              with open(path, newline="", encoding="utf-8") as handle:
+                  reader = csv.reader(handle)
+                  try:
+                      header = next(reader)
+                  except StopIteration:
+                      bad.append(f"{path}: empty"); continue
+                  if len(set(header)) != len(header):
+                      bad.append(f"{path}: duplicate column names")
+                  rows = 0
+                  for n, row in enumerate(reader, start=2):
+                      rows += 1
+                      if len(row) != len(header):
+                          bad.append(f"{path}:{n}: {len(row)} fields, header has {len(header)}")
+                  if rows == 0:
+                      bad.append(f"{path}: header only, no data rows")
+              print(f"ok {path}: {rows} rows x {len(header)} columns")
+          if bad:
+              print("::error::CSV structural problems")
+              print("\n".join(bad)); sys.exit(1)
+          PY
+
+      - name: Check assessment identifier consistency
+        run: |
+          python - <<'PY'
+          import csv, sys
+
+          def rows(path):
+              with open(path, newline="", encoding="utf-8") as handle:
+                  return list(csv.DictReader(handle))
+
+          criteria = rows("assessments/V4G6_Assessment_Criteria.csv")
+          template = rows("assessments/V4G6_Assessment_Run_Record_Template.csv")
+          ledger = rows("assessments/V4G6_Unified_Evidence_Ledger.csv")
+          groups = rows("assessments/V4G6_Requirement_Group_Crosswalk.csv")
+          index = rows("assessments/V4G7_Identifier_Index.csv")
+
+          problems = []
+
+          criteria_ids = [r["id"] for r in criteria]
+          if len(set(criteria_ids)) != len(criteria_ids):
+              problems.append("duplicate scenario ids in V4G6_Assessment_Criteria.csv")
+
+          group_ids = [r["requirement_id"] for r in groups]
+          if len(set(group_ids)) != len(group_ids):
+              problems.append("duplicate requirement ids in V4G6_Requirement_Group_Crosswalk.csv")
+
+          # Every scenario must have exactly one run-record row.
+          template_ids = {r["scenario_id"] for r in template}
+          missing = set(criteria_ids) - template_ids
+          extra = template_ids - set(criteria_ids)
+          if missing:
+              problems.append(f"{len(missing)} scenarios without a run record, e.g. {sorted(missing)[:5]}")
+          if extra:
+              problems.append(f"{len(extra)} run records without a scenario, e.g. {sorted(extra)[:5]}")
+
+          # The ledger must cover scenarios and requirement groups.
+          ledger_ids = {r["id"] for r in ledger}
+          not_in_ledger = (set(criteria_ids) | set(group_ids)) - ledger_ids
+          if not_in_ledger:
+              problems.append(
+                  f"{len(not_in_ledger)} ids absent from the ledger, e.g. {sorted(not_in_ledger)[:5]}"
+              )
+
+          # Every scenario and group must appear in the identifier index.
+          indexed = {r["id"] for r in index}
+          unindexed = (set(criteria_ids) | set(group_ids)) - indexed
+          if unindexed:
+              problems.append(
+                  f"{len(unindexed)} ids absent from the identifier index, e.g. {sorted(unindexed)[:5]}"
+              )
+
+          # No row may claim completion.
+          for name, data, column in (
+              ("scenario", criteria, "status"),
+              ("requirement group", groups, "status"),
+          ):
+              claimed = {r[column].strip().upper() for r in data} - {"OPEN", "OPEN FEATURE GATE"}
+              if claimed:
+                  problems.append(f"{name} status claims completion: {sorted(claimed)}")
+
+          print(f"scenarios {len(criteria_ids)}, requirement groups {len(group_ids)}, "
+                f"ledger {len(ledger_ids)}, indexed identifiers {len(indexed)}")
+          if problems:
+              print("::error::assessment identifier inconsistency")
+              print("\n".join(problems)); sys.exit(1)
+          print("Identifier consistency OK; all statuses remain OPEN.")
+          PY
+
+  documentation:
+    name: Documentation and link checks
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Required documents present
+        run: |
+          status=0
+          for f in README.md SECURITY.md CONTRIBUTING.md CHANGELOG.md .gitignore SHA256SUMS.txt \
+                   docs/getting-started.md docs/lab-guide.md docs/security-assessment-guide.md \
+                   docs/reproducibility.md docs/compatibility-mapping.md; do
+            [[ -f $f ]] || { echo "::error::missing required document: $f"; status=1; }
+          done
+          exit $status
+
+      - name: Check relative links resolve
+        run: |
+          python - <<'PY'
+          import os, re, subprocess, sys
+          from urllib.parse import unquote
+
+          files = subprocess.run(["git", "ls-files", "*.md"], capture_output=True, text=True,
+                                 check=True).stdout.split()
+          pattern = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+          broken = []
+          for path in files:
+              base = os.path.dirname(path)
+              for target in pattern.findall(open(path, encoding="utf-8").read()):
+                  target = target.split()[0]
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  resolved = os.path.normpath(os.path.join(base, unquote(target.split("#")[0])))
+                  if resolved and not os.path.exists(resolved):
+                      broken.append(f"{path} -> {target}")
+          if broken:
+              print("::error::broken relative links")
+              print("\n".join(broken)); sys.exit(1)
+          print(f"All relative links resolve across {len(files)} markdown files.")
+          PY
+
+      - name: Reject unverified publication claims
+        run: |
+          # The companion must not assert retail availability or an ISBN.
+          if git ls-files '*.md' | xargs grep -nEi 'amazon\.[a-z.]+/|amzn\.to|\bISBN[- ]?(1[03])?[: ]*[0-9]' ; then
+            echo "::error::documentation asserts a retail link or ISBN that has not been confirmed"
+            exit 1
+          fi
+          echo "No retail or ISBN claims found."
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Scan tracked files for credential material
+        run: |
+          patterns='AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJhbGciOi[A-Za-z0-9_-]{10,}'
+          if git ls-files -z | xargs -0 grep -nIE "$patterns"; then
+            echo "::error::possible credential material in tracked files"
+            exit 1
+          fi
+          echo "No credential patterns in tracked files."
+
+      - name: Scan commit history for credential material
+        run: |
+          patterns='AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+          if git log -p --all | grep -nE "$patterns"; then
+            echo "::error::possible credential material in commit history"
+            exit 1
+          fi
+          echo "No credential patterns in commit history."
+
+      - name: Reject private author material and env files
+        run: |
+          status=0
+          if git ls-files | grep -nEi '(^|/)\.env|\.(pem|key|p12|pfx)$|(^|/)id_rsa|Manuscript|Editorial_Disposition|Independent_Review|Review_Pack|(^|/)\.claude/'; then
+            echo "::error::private or sensitive path is tracked"
+            status=1
+          fi
+          # Known private artefacts must never appear anywhere in history.
+          if git log --all --name-only --pretty=format: \
+             | grep -nEi 'Manuscript_V|Editorial_Disposition|Claude_Independent_Review|\.env$'; then
+            echo "::error::private artefact present in commit history"
+            status=1
+          fi
+          [[ $status -eq 0 ]] && echo "No private author material tracked."
+          exit $status
+
+  postgresql-lab:
+    name: Disposable PostgreSQL RLS lab
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24"
+
+      - name: Set up Python
+        # run_lab.sh invokes `python`; setup-python provides it on PATH.
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Locate PostgreSQL server tools
+        id: pg
+        run: |
+          # Runner-provided PostgreSQL; no service container, no external host.
+          bindir=""
+          for candidate in /usr/lib/postgresql/*/bin; do
+            [[ -x $candidate/initdb ]] && bindir=$candidate
+          done
+          if [[ -z $bindir ]]; then
+            echo "::warning::No PostgreSQL server tools on this runner; skipping the database lab."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "available=true" >> "$GITHUB_OUTPUT"
+          echo "bindir=$bindir" >> "$GITHUB_OUTPUT"
+          "$bindir/postgres" --version
+
+      - name: Install locked driver
+        if: steps.pg.outputs.available == 'true'
+        working-directory: postgresql
+        run: npm ci --ignore-scripts
+
+      - name: Run the RLS lab
+        if: steps.pg.outputs.available == 'true'
+        working-directory: postgresql
+        env:
+          PG_BIN: ${{ steps.pg.outputs.bindir }}
+        run: |
+          bash run_lab.sh | tee pg-lab.log
+          grep -q 'RESULT 36/36 PASS' pg-lab.log \
+            || { echo "::error::expected 36/36 PostgreSQL checks to pass"; exit 1; }
+
+      - name: Run the policy mutation check
+        if: steps.pg.outputs.available == 'true'
+        working-directory: postgresql
+        env:
+          PG_BIN: ${{ steps.pg.outputs.bindir }}
+        run: |
+          python mutation_check.py | tee pg-mutation.log
+          grep -q 'RESULT 5/5 targeted policy mutations detected' pg-mutation.log \
+            || { echo "::error::expected all 5 policy mutations to be detected"; exit 1; }
+
+      - name: Report skip
+        if: steps.pg.outputs.available != 'true'
+        run: echo "PostgreSQL server tools unavailable - database lab NOT EXECUTED on this runner."
+
+      - name: Upload PostgreSQL transcripts
+        if: always() && steps.pg.outputs.available == 'true'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: postgresql-logs
+          path: postgresql/pg-*.log
+          retention-days: 14

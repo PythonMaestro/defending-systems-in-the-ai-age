@@ -1,0 +1,6 @@
+force_rls: DETECTED, expected first failed check RLS-02, observed RLS-02, exit=1
+shared_read: DETECTED, expected first failed check RLS-03, observed RLS-03, exit=1
+reader_privilege: DETECTED, expected first failed check RLS-09, observed RLS-09, exit=1
+shared_insert_check: DETECTED, expected first failed check RLS-11, observed RLS-11, exit=1
+fixed_north: DETECTED, expected first failed check RLS-20, observed RLS-20, exit=1
+RESULT 5/5 targeted policy mutations detected

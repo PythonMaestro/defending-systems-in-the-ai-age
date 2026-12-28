@@ -1,0 +1,23 @@
+{
+  "package": "@embedded-postgres/linux-x64@16.16.0-beta.19",
+  "registry_integrity": "sha512-99xFwRl+/dokUUBDjUC42CKUrWU+o9iJlbk4U7/S0RJ3fN3I2g3Dmcj1SBgKllrgvFXPRboqMB+SsApm6/W9EQ==",
+  "archive_sha256": "33382bdef1076290dd1213b7b66711c9dddb7ccaba5ed78eead0a967e9dd43d1",
+  "registry_integrity_matched": true,
+  "postgres_observed": "16.16",
+  "pg_driver": "8.16.3",
+  "node": "24.24.0",
+  "local_checks_passed": 36,
+  "targeted_mutations_detected": 5,
+  "targeted_mutations_total": 5,
+  "production_assessments_executed": 0,
+  "notes": "Native third-party package, no publisher/source audit; manually created three bundled ICU soname symlinks. Private loopback SCRAM authentication; no Unix sockets. Server and temp data removed after run.",
+  "lab_source_sha256": {
+    "package-lock.json": "09a39f4a115b1297fd7fa21cb872ce56534210bb5eaebdc63adc113170c03002",
+    "mutation_check.py": "80d6c9bbb569851e4b4eec84852287341c35a967fd596b80609615fb134eabe4",
+    "package.json": "98ab3ae283353fcbf3728330e0dbb6ed39ac3c10a02038763ce1cb4eb38ab159",
+    "lab.mjs": "83c6673e9ba70a17768a52113f83f60194187c321d4a91b2f2f7e1f9ee4a54f2",
+    "setup.sql": "8701cb810c133b75e7e5efb8ba4b8d81278a48ee18a58b429c571c0e65f3c346",
+    "run_lab.sh": "2c33ac71549cbf980f00c6aebf7528b5783c410c8ea32bdf1a5675927acef70c",
+    "README.md": "478e0ca6b968358124bf531f96c0607fb134ab13fd3090c1e2111c664a9ac4a9"
+  }
+}
