@@ -4,10 +4,10 @@ All notable changes to this reader companion repository are recorded here. This 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Published tags are never moved or overwritten.
 
-## [Unreleased]
+## [1.0.0-rc.2] — 2026-12-28
 
 Post-`rc.1` review findings. The published `v1.0.0-rc.1` tag and its assets are
-unchanged; these corrections will ship in the next tag.
+unchanged and were never moved; these corrections ship in this tag.
 
 > **Reading the evidence in this repository.** Two distinct states are recorded
 > here and must not be conflated:
@@ -133,11 +133,14 @@ unchanged; these corrections will ship in the next tag.
 
   `scripts/verify_release.sh` no longer delegates. It parses the checksum file
   itself, requires **exactly one** record naming the requested archive (matched on
-  basename), computes that archive's digest in-script, and compares. It now refuses
-  missing checksum files, malformed digests, non-canonical formats such as BSD
-  `SHA256 (f) = d`, empty or record-free files, duplicate or conflicting records,
-  and files that record only unrelated paths. Extraction runs only after the
-  requested archive has itself passed.
+  basename), computes that archive's digest in-script, and compares. Verification
+  fails if no valid matching record exists, if more than one does, or if the
+  computed digest differs. It refuses missing checksum files, empty or record-free
+  files, and checksum files whose records are all unusable — including non-canonical
+  formats such as BSD `SHA256 (f) = d`. A malformed line unrelated to the requested
+  archive may be ignored with a diagnostic message rather than failing the run.
+  Extraction begins only after the requested archive has itself passed; if
+  extraction fails after that point, partial files may remain.
 
   Reader instructions carried the same defect and are corrected: README §18 now
   leads with the helper and, for the manual fallback, has readers compare digests
@@ -203,5 +206,5 @@ Environment: macOS 26.5.1 x86-64, Python 3.12.13, SQLite 3.50.4, `cryptography` 
 - `cryptography==50.0.0` publishes arm64-only macOS wheels; on x86-64 macOS it builds from source and requires rustc ≥ 1.83 and OpenSSL 3.
 - The book's publication status, retail links and ISBN are not asserted.
 
-[Unreleased]: https://github.com/PythonMaestro/defending-systems-in-the-ai-age/compare/v1.0.0-rc.1...HEAD
+[1.0.0-rc.2]: https://github.com/PythonMaestro/defending-systems-in-the-ai-age/releases/tag/v1.0.0-rc.2
 [1.0.0-rc.1]: https://github.com/PythonMaestro/defending-systems-in-the-ai-age/releases/tag/v1.0.0-rc.1

@@ -75,10 +75,21 @@ bash scripts/verify_release.sh defending-systems-in-the-ai-age-companion-v1.0.0-
 ```
 
 Exit codes: `0` verified, `1` digest mismatch, `2` cannot verify (usage error,
-missing archive or `.sha256`, malformed record, ambiguous duplicate records, no
-record for the requested archive, or refusal to overwrite an existing directory),
-`3` no SHA-256 utility available. A non-zero exit means **do not use the archive** —
-see `README.md` §18.
+missing archive or `.sha256`, no valid record for the requested archive, more than
+one such record, a checksum file with no usable record at all, or refusal to
+overwrite an existing directory), `3` no SHA-256 utility available. A non-zero exit
+means **do not use the archive** — see `README.md` §18.
+
+The verifier requires exactly one valid checksum record matching the requested
+archive. It independently computes and compares the archive's SHA-256 digest.
+Verification fails if no valid matching record exists, multiple valid matching
+records exist, or the computed digest differs. Malformed unrelated records may be
+ignored with a diagnostic message.
+
+Extraction begins only after successful checksum verification. The helper refuses
+extraction when the expected destination directory already exists. If extraction
+itself fails after verification, partial files may remain. Do not use a partially
+extracted directory; remove it safely and repeat the verified extraction procedure.
 
 Its behaviour is pinned by `scripts/verify_release_tests.sh`, 22 regression cases
 built from synthetic local archives, run in CI.

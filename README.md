@@ -281,9 +281,16 @@ defending-systems-in-the-ai-age-companion-v1.0.0-rc.1.zip: OK (3f2a…)
 Verification passed.
 ```
 
+The verifier requires exactly one valid checksum record matching the requested
+archive. It independently computes and compares the archive's SHA-256 digest.
+Verification fails if no valid matching record exists, multiple valid matching
+records exist, or the computed digest differs. Malformed unrelated records may be
+ignored with a diagnostic message.
+
 It exits `0` only when the requested archive verified: `1` on digest mismatch, `2`
-when the archive or its `.sha256` is missing, unreadable, malformed, ambiguous, or
-contains no record for your archive, and `3` when no SHA-256 utility is available.
+when the archive or its `.sha256` is missing or unreadable, when no valid record
+names your archive, or when more than one does, and `3` when no SHA-256 utility is
+available.
 
 If it reports anything other than a pass, **stop — do not extract the archive.**
 Delete it and download again. Cross-check the digest against the one published in the
@@ -327,8 +334,10 @@ itself verified:
 bash scripts/verify_release.sh "$ARCHIVE" --extract
 ```
 
-It refuses to overwrite an existing directory, and in every non-zero case nothing is
-extracted.
+Extraction begins only after successful checksum verification. The helper refuses
+extraction when the expected destination directory already exists. If extraction
+itself fails after verification, partial files may remain. Do not use a partially
+extracted directory; remove it safely and repeat the verified extraction procedure.
 
 If you verified by hand instead, extract only after you have confirmed the two
 digests match, and only then:

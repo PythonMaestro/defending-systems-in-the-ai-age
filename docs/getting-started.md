@@ -28,9 +28,18 @@ bash scripts/verify_release.sh "$ARCHIVE" --extract
 
 That helper selects whichever checksum utility this system provides, locates the
 single checksum record naming **the archive you asked about**, computes that
-archive's digest itself, and **extracts only if that archive verified**. It refuses
-a checksum file that is missing, malformed, ambiguous, or that records only other
-files. A non-zero exit means nothing was extracted; do not use the archive.
+archive's digest itself, and **extracts only if that archive verified**.
+
+The verifier requires exactly one valid checksum record matching the requested
+archive. It independently computes and compares the archive's SHA-256 digest.
+Verification fails if no valid matching record exists, multiple valid matching
+records exist, or the computed digest differs. Malformed unrelated records may be
+ignored with a diagnostic message.
+
+Extraction begins only after successful checksum verification. The helper refuses
+extraction when the expected destination directory already exists. If extraction
+itself fails after verification, partial files may remain. Do not use a partially
+extracted directory; remove it safely and repeat the verified extraction procedure.
 
 Run it from a clone of this repository. The copy inside the archive is only
 reachable after extraction, which is too late to gate on. See `README.md` §18 for a
