@@ -59,7 +59,8 @@ fi
 
 (cd "$outdir" && zip -qr "$name.zip" "$name")
 
-if command -v sha256sum >/dev/null 2>&1; then sha256sum "$outdir/$name.zip" > "$outdir/$name.zip.sha256"
+# Record the bare filename so readers can verify in their download directory.
+if command -v sha256sum >/dev/null 2>&1; then (cd "$outdir" && sha256sum "$name.zip" > "$name.zip.sha256")
 else (cd "$outdir" && shasum -a 256 "$name.zip" > "$name.zip.sha256"); fi
 
 echo "Built $outdir/$name.zip"
