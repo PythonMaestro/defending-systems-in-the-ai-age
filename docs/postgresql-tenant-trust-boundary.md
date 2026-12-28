@@ -180,10 +180,11 @@ Scope bounds for every claim above.
 
 - **Environment:** a single disposable PostgreSQL **18.4** (Homebrew) cluster on
   macOS, loopback only, one table, five application roles, three synthetic rows.
-  CI runs the original 36-check lab and the five mutations on `ubuntu-24.04` against
-  whichever PostgreSQL server tools that runner image provides — the workflow probes
-  `/usr/lib/postgresql/*/bin` and prints the version into the job log rather than
-  pinning one. The historical 16.16 recording in `docs/reproducibility.md` used a
+  CI runs the original 36-check lab, the five mutations and these ten checks on
+  `ubuntu-24.04` against whichever PostgreSQL server tools that runner image provides
+  — the workflow probes `/usr/lib/postgresql/*/bin` and prints the version into the
+  job log rather than pinning one; **16.16 was observed** on the run for commit
+  `4db97cf`. The historical 16.16 recording in `docs/reproducibility.md` used a
   pinned embedded distribution and is a separate environment from both. No other
   version, platform or configuration was tested.
 - **Tested:** L1, L3 (TB-02b), L4 (TB-05), L5 (TB-04), fail-closed defaults (TB-01/01b),
