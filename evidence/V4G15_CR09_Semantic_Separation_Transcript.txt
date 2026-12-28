@@ -1,0 +1,90 @@
+V4G15 - CR-09-review semantic separation evidence
+=================================================
+Purpose: IR-04. Demonstrate that the reason-code assertions distinguish the
+historical CR-09-review mutant INDEPENDENTLY of fixture digest verification,
+and report integrity and semantic failures separately.
+
+Historical evidence files are NOT edited. This is a new file.
+This transcript corrects the failure count recorded in
+evidence/V4G14_CR09_Mutation_Investigation_Transcript.txt (3) to the observed
+value (4 = 1 integrity + 3 semantic). The historical file is preserved as-is.
+
+Method: the committed tree was exported with `git archive HEAD` into two
+disposable directories outside the repository. The shipped lab was never
+edited in place. The mutation was applied only to the disposable copy.
+
+`semantic_only.py` is a throwaway harness written for this investigation. It
+loads ONLY ReviewIssuanceLowerBound and NeighbouringBoundsStayCovered, so
+FixtureIntegrity never runs and no digest is checked. It is not shipped in the
+repository; a copy is included in the V4G15 evidence package.
+
+Source commit: e1344af725b0afb6e0166b8af6c71fe230b659b0
+Date (UTC)   : 2026-12-28T10:39:21Z
+Python       : Python 3.13.5
+Platform     : Darwin 25.5.0 x86_64
+
+--- 1. Fixture digests ---------------------------------------------------
+shipped fixture : 322a04810d4e3ec5a6714b70f6b7b0651a5f05ba1e28530b7228652933e930e4
+CR-09 mutant    : 694e2a17515928e8524c62d3c62bab91afd104f93a71c5344a8d2e5f3d29ead0
+Mutation applied to line 121 of
+labs/HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py:
+  -   or not s.entered <  approval.issued <= now
+  +   or not s.entered <= approval.issued <= now
+
+--- 2. Full regression suite (9 tests, digest check INCLUDED) ------------
+$ python3 -I run_regression_tests.py   # shipped fixture
+
+OK
+RESULT 9/9 PASS regression assertions
+exit=0
+
+$ python3 -I run_regression_tests.py   # CR-09-review mutant
+FAIL: test_lab_matches_the_recorded_manifest_hash (test_recovery_gate_reason_codes.FixtureIntegrity.test_lab_matches_the_recorded_manifest_hash)
+FAIL: test_denial_at_the_boundary_is_over_determined (test_recovery_gate_reason_codes.ReviewIssuanceLowerBound.test_denial_at_the_boundary_is_over_determined)
+FAIL: test_isolated_boundary_reason_set_is_exact (test_recovery_gate_reason_codes.ReviewIssuanceLowerBound.test_isolated_boundary_reason_set_is_exact)
+FAIL: test_review_issued_at_stage_entry_is_rejected_by_name (test_recovery_gate_reason_codes.ReviewIssuanceLowerBound.test_review_issued_at_stage_entry_is_rejected_by_name)
+
+Ran 9 tests in 0.006s
+FAILED (failures=4)
+RESULT: regression suite FAILED - 4 failures, 0 errors, 0 unexpected successes
+exit=1
+
+Observed failures, by kind:
+  INTEGRITY (1):
+    FixtureIntegrity.test_lab_matches_the_recorded_manifest_hash
+  SEMANTIC (3):
+    ReviewIssuanceLowerBound.test_denial_at_the_boundary_is_over_determined
+    ReviewIssuanceLowerBound.test_isolated_boundary_reason_set_is_exact
+    ReviewIssuanceLowerBound.test_review_issued_at_stage_entry_is_rejected_by_name
+
+--- 3. Semantic-only suite (8 tests, digest check EXCLUDED) --------------
+FixtureIntegrity is not loaded at all, so NO digest is verified in this run.
+$ python3 -I semantic_only.py   # shipped fixture
+semantic tests collected: 8 (FixtureIntegrity excluded)
+Ran 8 tests in 0.001s
+SEMANTIC-ONLY RESULT: 0 failures, 0 errors
+exit=0
+
+$ python3 -I semantic_only.py   # CR-09-review mutant
+semantic tests collected: 8 (FixtureIntegrity excluded)
+Ran 8 tests in 0.003s
+SEMANTIC-ONLY RESULT: 3 failures, 0 errors
+exit=1
+
+--- 4. Observed assertion messages (verbatim) ----------------------------
+AssertionError: 'review_required' not found in ('review_precedes_evidence',)
+AssertionError: Tuples differ: ('pre[15 chars]preserved', 'prestage:restriction_verified') != ('pre[15 chars]preserved', 'prestage:restriction_verified', 'review_required')
+AssertionError: 'review_required' not found in ('review_precedes_evidence',)
+
+--- 5. Conclusion --------------------------------------------------------
+The semantic assertions alone separate the two implementations:
+  shipped fixture -> 8/8 pass, exit 0
+  CR-09 mutant    -> 3 failures, exit 1
+Fixture-digest verification is therefore NOT required to detect this
+mutation. It is defence in depth against fixture drift, reported separately.
+
+--- 6. Scope limits ------------------------------------------------------
+Only CR-09-review was re-executed. The other 38 selected probes and the full
+historical 918-mutant campaign were NOT re-executed. The historical outcome
+remains 38 of 39 detected, one survived. Detecting one probe is not evidence
+that other mutations would be detected, nor that the gate is correct.

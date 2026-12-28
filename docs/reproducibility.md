@@ -77,7 +77,8 @@ uv pip install -r requirements.txt
 bash scripts/verify_source_integrity.sh               # 49 payload files vs original manifest
 .venv/bin/python scripts/check_counts.py              # documented baselines vs shipped data
 .venv/bin/python scripts/check_payload_breakdown.py   # documented payload breakdown adds up
-shasum -a 256 -c SHA256SUMS.txt                       # repository tree integrity
+# Select one utility; see README section 18 for the portable form.
+sha256sum -c SHA256SUMS.txt || shasum -a 256 -c SHA256SUMS.txt   # repository tree integrity
 
 cd postgresql
 npm ci --ignore-scripts

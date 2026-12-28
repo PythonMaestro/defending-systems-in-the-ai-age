@@ -22,11 +22,27 @@ cd defending-systems-in-the-ai-age
 …or download the companion archive from the repository's **Releases** page and verify it before unpacking:
 
 ```sh
-shasum -a 256 -c SHA256SUMS.txt      # macOS
-sha256sum -c SHA256SUMS.txt          # GNU coreutils
+ARCHIVE="defending-systems-in-the-ai-age-companion-v1.0.0-rc.1.zip"
+bash scripts/verify_release.sh "$ARCHIVE" --extract
 ```
 
-Compare the printed digest against the one in the release notes. If they differ, stop and do not use the archive.
+That helper selects whichever checksum utility this system provides, verifies the
+archive against its detached `.sha256` file, and **extracts only if verification
+passed**. A non-zero exit means nothing was extracted; do not use the archive.
+
+To check the extracted tree afterwards:
+
+```sh
+# Select exactly one checksum utility for this system. Do not run both.
+if command -v sha256sum >/dev/null 2>&1; then SHACHECK=(sha256sum -c --)
+elif command -v shasum  >/dev/null 2>&1; then SHACHECK=(shasum -a 256 -c --)
+else echo "No SHA-256 utility found - cannot verify; stop here."; SHACHECK=(false)
+fi
+
+"${SHACHECK[@]}" SHA256SUMS.txt
+```
+
+If any line reads `FAILED`, stop and do not use the archive.
 
 ## 3. Create the environment
 

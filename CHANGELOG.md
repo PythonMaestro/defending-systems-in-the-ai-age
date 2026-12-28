@@ -44,6 +44,14 @@ unchanged; these corrections will ship in the next tag.
 
 ### Changed
 
+- **`scripts/build_release.sh` builds from committed content, not the working
+  tree.** It previously copied files from disk after listing tracked *paths* with
+  `git ls-files`, so uncommitted working-tree edits could enter a release archive.
+  It now reads content with `git show <commit>:<path>` and refuses to build from a
+  dirty tree unless `ALLOW_DIRTY=1` is set explicitly. It also reports the source
+  commit and the manifest hash as the stable build identity. `SHA256SUMS.txt` is
+  copied from the commit and deliberately **not** regenerated at build time, so the
+  committed manifest remains an independent check on the build. *(IR-06)*
 - **The PostgreSQL lab is now a required release validation.** The job declares
   `PG_REQUIRED: "true"` and **fails** when a runner cannot execute the lab,
   instead of warning and continuing. It still prints a distinct
@@ -75,6 +83,44 @@ unchanged; these corrections will ship in the next tag.
   byte for byte, and the new tests import it and pin its SHA-256.
 - The release allowlist now includes `tests/` and `run_regression_tests.py`, so
   a reader's archive can run the same regression gate CI runs.
+
+#### Independent review remediation (IR-01 … IR-10)
+
+- **`docs/assurance-and-limitations.md`** — states what each reported number
+  means and does not mean, bounds the secret scan to the credential patterns it
+  actually matches, and lists what has **not** been done (no audit, no signing,
+  no provenance attestation, no SLSA claim). Test counts, mutation detection and
+  a green CI run are explicitly **not** proof of security. *(IR-07, IR-10)*
+- **`docs/postgresql-tenant-trust-boundary.md`** — distinguishes mutable session
+  context from authenticated tenant authority, documents nine limits of
+  session-variable RLS (pooling, application-role compromise, `BYPASSRLS`, table
+  ownership, referential-integrity side channels, operations outside policy
+  evaluation), and sets out production tenant-binding architecture. Session-
+  variable RLS is no longer described as unconditional isolation. *(IR-01)*
+- **`postgresql/trust_boundary_check.sh`** — ten defensive checks on a disposable
+  synthetic cluster, now a required CI step. TB-02b and TB-05 deliberately assert
+  the *limits* of the pattern. The original lab is unchanged. *(IR-01)*
+- **`docs/artifact-authenticity.md`** — separates integrity, publisher
+  authentication, signatures, provenance and reproducible builds. No SLSA or
+  certification claim is made. Records that the payload is **content-reproducible**
+  but the ZIP archive is **not bit-reproducible**, because ZIP entries embed
+  modification times; the payload manifest is the stable build identity. *(IR-06, IR-08)*
+- **`docs/cr09-mutation-classification.md`** — states the explicit preconditions
+  (P1–P6) behind the `CR-09-review` eligibility-equivalence claim, separates the
+  structural argument from the bounded empirical searches (9,792 differential and
+  722,600 boundary configurations), and **withdraws** the earlier claim that the
+  new assertion removes over-determination — it documents it instead. The
+  historical 38/39 outcome is unchanged. *(IR-03, IR-04)*
+- **`evidence/V4G15_CR09_Semantic_Separation_Transcript.txt`** — new evidence file
+  showing the reason-code assertions kill the mutant **without** fixture-digest
+  verification (semantic-only: 8/8 pass vs. 3 failures), and reporting integrity
+  and semantic failures separately. Corrects the failure count from 3 to the
+  observed **4** (1 integrity + 3 semantic). Historical evidence files are
+  unedited. *(IR-04)*
+- **`scripts/verify_release.sh`** — selects exactly one checksum utility instead of
+  running both platform alternatives, fails closed, and cannot extract an archive
+  that did not verify. README §11/§18, `docs/getting-started.md` and
+  `docs/reproducibility.md` updated to match. *(IR-02)*
 
 ## [1.0.0-rc.1] — 2026-12-28
 

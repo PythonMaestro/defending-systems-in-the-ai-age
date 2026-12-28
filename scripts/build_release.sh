@@ -8,6 +8,23 @@ version="${1:-v1.0.0-rc.1}"
 outdir="release"
 name="defending-systems-in-the-ai-age-companion-${version}"
 
+# Build from a committed tree, never from working-tree content. `git ls-files`
+# lists tracked PATHS but says nothing about whether the file on disk still
+# matches the commit, so content is read with `git show <commit>:<path>`.
+commit="$(git rev-parse HEAD)"
+if [[ -n "$(git status --porcelain)" ]]; then
+  if [[ "${ALLOW_DIRTY:-0}" == "1" ]]; then
+    echo "WARNING: working tree is dirty; building from commit $commit anyway." >&2
+    echo "         Uncommitted changes will NOT be included." >&2
+  else
+    echo "Refusing to build: working tree is not clean." >&2
+    git status --short >&2
+    echo "Commit or stash the changes, or set ALLOW_DIRTY=1 to build from $commit." >&2
+    exit 1
+  fi
+fi
+echo "Building $version from commit $commit"
+
 # Explicit allowlist of reader-facing files and directories.
 ALLOW=(
   README.md
@@ -42,13 +59,14 @@ for path in "${ALLOW[@]}"; do
   [[ -e $path ]] || { echo "Allowlisted path missing: $path" >&2; exit 1; }
   if [[ -d $path ]]; then
     mkdir -p "$outdir/$name/$path"
-    # Copy only files git tracks, so ignored artefacts can never leak in.
+    # Read committed content for every tracked file, so neither ignored
+    # artefacts nor uncommitted working-tree edits can leak in.
     while IFS= read -r f; do
       mkdir -p "$outdir/$name/$(dirname "$f")"
-      cp "$f" "$outdir/$name/$f"
+      git show "$commit:$f" > "$outdir/$name/$f"
     done < <(git ls-files "$path")
   else
-    cp "$path" "$outdir/$name/$path"
+    git show "$commit:$path" > "$outdir/$name/$path"
   fi
 done
 
@@ -66,5 +84,16 @@ if command -v sha256sum >/dev/null 2>&1; then (cd "$outdir" && sha256sum "$name.
 else (cd "$outdir" && shasum -a 256 "$name.zip" > "$name.zip.sha256"); fi
 
 echo "Built $outdir/$name.zip"
+echo "Source commit: $commit"
 echo "Files: $(cd "$outdir/$name" && find . -type f | wc -l | tr -d ' ')"
 cat "$outdir/$name.zip.sha256"
+
+# The ZIP container embeds per-entry modification times, so its hash is NOT
+# stable across builds. The payload manifest IS stable and is therefore the
+# reproducible build identity. See docs/artifact-authenticity.md.
+if command -v sha256sum >/dev/null 2>&1; then
+  manifest_hash=$(sha256sum "$outdir/$name/SHA256SUMS.txt" | cut -d' ' -f1)
+else
+  manifest_hash=$(shasum -a 256 "$outdir/$name/SHA256SUMS.txt" | cut -d' ' -f1)
+fi
+echo "Manifest SHA-256 (stable build identity): $manifest_hash"

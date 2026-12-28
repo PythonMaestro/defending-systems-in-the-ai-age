@@ -75,10 +75,26 @@ Chapters 1–3 are conceptual and ship no executable fixture. Full defensive cov
 | [`assessments/`](assessments/) | 40 threat-family mappings, 373 proposed scenarios, 22 requirement groups, criteria, run-record template, identifier index. |
 | [`evidence/`](evidence/) | Original V4G2/V4G3/V4G12 transcripts and indexes, plus `v4g13-local-rerun/` containing newly generated results kept separate from the originals. |
 | [`plans/`](plans/) | Chapter 9 delivery-control and evidence plan referenced by the book. |
-| [`docs/`](docs/) | Getting started, lab guide, assessment guide, reproducibility notes, and the compatibility mapping. |
+| [`docs/`](docs/) | Getting started, lab guide, assessment guide, reproducibility notes, the compatibility mapping, and the scope-and-limitations documents listed in §5.1. |
 | [`scripts/`](scripts/) | Integrity verification, baseline and payload-breakdown checks, manifest generation, and release packaging. |
 | [`SHA256SUMS.txt`](SHA256SUMS.txt) | Integrity manifest for the repository tree. |
 | [`evidence/V4G12_Source_SHA256SUMS.txt`](evidence/V4G12_Source_SHA256SUMS.txt) | The original, unmodified V4G12 package manifest, retained for provenance. |
+
+### 5.1 Scope and limitations
+
+Read these before quoting any result from this repository. Each states what the
+corresponding evidence does **and does not** establish.
+
+| Document | Covers |
+|---|---|
+| [`docs/assurance-and-limitations.md`](docs/assurance-and-limitations.md) | What the test counts, mutation results, CI status and secret scan actually mean; what has **not** been done |
+| [`docs/postgresql-tenant-trust-boundary.md`](docs/postgresql-tenant-trust-boundary.md) | Mutable session context vs. authenticated tenant authority; nine documented limits of session-variable RLS; production tenant-binding architecture |
+| [`docs/artifact-authenticity.md`](docs/artifact-authenticity.md) | Checksums vs. publisher authentication, signatures, provenance and reproducible builds |
+| [`docs/cr09-mutation-classification.md`](docs/cr09-mutation-classification.md) | Why the `CR-09-review` probe survived, the preconditions behind its eligibility-equivalence, and what the regression suite proves |
+
+Summarised in one line: **a result is a statement about the conditions that were
+tested.** Passing tests, detected mutations, a matching checksum and a green CI run
+are not proof of security.
 
 ## 6. Installation requirements
 
@@ -153,10 +169,13 @@ RESULT: 715 passing local test methods, 20/20 programs matched
 Repository tree:
 
 ```sh
-# macOS
-shasum -a 256 -c SHA256SUMS.txt
-# GNU coreutils
-sha256sum -c SHA256SUMS.txt
+# Select exactly one checksum utility for this system. Do not run both.
+if command -v sha256sum >/dev/null 2>&1; then SHACHECK=(sha256sum -c --)
+elif command -v shasum  >/dev/null 2>&1; then SHACHECK=(shasum -a 256 -c --)
+else echo "No SHA-256 utility found - cannot verify; stop here."; SHACHECK=(false)
+fi
+
+"${SHACHECK[@]}" SHA256SUMS.txt
 ```
 
 To confirm the companion payload is byte-for-byte identical to the original V4G12 package:
@@ -246,8 +265,14 @@ Run this in the directory you downloaded into, with both files side by side. Set
 VERSION="v1.0.0-rc.1"
 ARCHIVE="defending-systems-in-the-ai-age-companion-$VERSION.zip"
 
-shasum -a 256 -c "$ARCHIVE.sha256"   # macOS
-sha256sum -c "$ARCHIVE.sha256"       # GNU coreutils
+# Select exactly one checksum utility for this system. Do not run both:
+# on macOS `sha256sum` is usually absent, on many Linux images `shasum` is.
+if command -v sha256sum >/dev/null 2>&1; then SHACHECK=(sha256sum -c --)
+elif command -v shasum  >/dev/null 2>&1; then SHACHECK=(shasum -a 256 -c --)
+else echo "No SHA-256 utility found - cannot verify; stop here."; SHACHECK=(false)
+fi
+
+"${SHACHECK[@]}" "$ARCHIVE.sha256"
 ```
 
 Expect exactly one line, ending in `: OK`:
@@ -260,19 +285,35 @@ If it prints `FAILED`, or the file cannot be read, **stop — do not extract the
 
 ### Step 2 — extract only after Step 1 passes
 
+Chain extraction to the check with `&&` so that it **cannot run** if verification
+fails. Do not paste the `unzip` line on its own.
+
 ```sh
-unzip "$ARCHIVE"
-cd "${ARCHIVE%.zip}"
+"${SHACHECK[@]}" "$ARCHIVE.sha256" && unzip "$ARCHIVE" && cd "${ARCHIVE%.zip}"
 ```
+
+Or run the helper shipped in the archive's `scripts/` directory, which selects the
+utility, fails closed, and refuses to overwrite an existing directory:
+
+```sh
+bash scripts/verify_release.sh "$ARCHIVE" --extract
+```
+
+It exits `0` only when verification passed: `1` on checksum mismatch, `2` when the
+archive or its `.sha256` is missing or the target already exists, `3` when no
+SHA-256 utility is available. In every non-zero case nothing is extracted.
 
 ### Step 3 — verify the extracted tree
 
 ```sh
-shasum -a 256 -c SHA256SUMS.txt      # macOS
-sha256sum -c SHA256SUMS.txt          # GNU coreutils
+"${SHACHECK[@]}" SHA256SUMS.txt
 ```
 
 Every line must read `OK`, with no `FAILED` line and no warning about unreadable files.
+
+`SHA256SUMS.txt` covers the other files in the archive but, necessarily, not itself:
+a manifest cannot contain its own hash. Step 1 is what establishes the integrity of
+the manifest, which is why it must not be skipped.
 
 ### Step 4 — verify provenance against the original package
 

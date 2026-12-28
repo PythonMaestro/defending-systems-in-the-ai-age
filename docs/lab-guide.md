@@ -62,6 +62,36 @@ Keep `npm ci` with the committed `package-lock.json` — the pinned `pg@8.16.3` 
 
 Two RLS models (runtime context and fixed roles), distinct login authentication, selected writes and role privileges, `WITH CHECK` on ownership change, same-backend pool reuse, separate concurrent backends, explicit and error-driven rollback, stale custom settings, grant withdrawal on an idle connection, and final synthetic-data integrity.
 
+### What RLS here does *not* prove
+
+`setup.sql` implements **two different** tenancy models, and the difference between
+them is the point of the exercise:
+
+- **Shared role + session variable** reads the tenant from
+  `current_setting('harbordesk.tenant_id', true)` — a **mutable session value**. Any
+  session that can run SQL can re-set it and select another tenant. This is a guardrail
+  against a forgotten `WHERE` clause, **not** an authenticated tenant boundary.
+- **Role-bound tenancy** (`fixed_north`, `fixed_south`) derives the tenant from the
+  authenticated role, and a hostile `SET` has no effect on it at all.
+
+Run the added defensive verification to see both behaviours, including the cases where
+session-variable RLS does **not** hold:
+
+```sh
+PG_BIN="$(pg_config --bindir)" bash trust_boundary_check.sh
+```
+
+Ten checks on a disposable synthetic cluster. Two of them — a session re-selecting
+another tenant, and a `BYPASSRLS` role reading every tenant — **pass by asserting a
+weakness**, because the pattern behaves exactly as designed and the design has limits.
+
+Do not read either model as unconditional tenant isolation. Connection pooling,
+application-role compromise, privileged roles, table ownership, referential-integrity
+side channels and operations outside policy evaluation (`COPY`, replication, backups,
+`SECURITY DEFINER` functions) are **not** contained by row-level security. Those limits,
+the evidence for each, and production-grade tenant-binding architecture are documented in
+[`postgresql-tenant-trust-boundary.md`](postgresql-tenant-trust-boundary.md).
+
 ### Proving the checks have teeth
 
 ```sh

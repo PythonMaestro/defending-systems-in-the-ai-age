@@ -413,6 +413,19 @@ jobs:
           grep -q 'RESULT 5/5 targeted policy mutations detected' pg-mutation.log \
             || { echo "::error::expected all 5 policy mutations to be detected"; exit 1; }
 
+      - name: Run the tenant trust boundary check
+        if: steps.pg.outputs.available == 'true'
+        working-directory: postgresql
+        env:
+          PG_BIN: ${{ steps.pg.outputs.bindir }}
+        run: |
+          # IR-01 defensive verification. TB-02b and TB-05 assert the LIMITS of
+          # session-variable RLS, so a pass here records that the documented
+          # weaknesses still behave as documented.
+          bash trust_boundary_check.sh | tee pg-trust-boundary.log
+          grep -q 'RESULT: trust boundary check - 10 passed, 0 failed' pg-trust-boundary.log \
+            || { echo "::error::expected 10/10 trust boundary checks to pass"; exit 1; }
+
       - name: Confirm the database lab actually executed
         if: steps.pg.outputs.available == 'true'
         working-directory: postgresql
@@ -425,8 +438,12 @@ jobs:
             || { echo "::error::pg-lab.log does not record 36/36 PASS"; exit 1; }
           grep -q 'RESULT 5/5 targeted policy mutations detected' pg-mutation.log \
             || { echo "::error::pg-mutation.log does not record 5/5 mutations detected"; exit 1; }
+          test -s pg-trust-boundary.log \
+            || { echo "::error::trust boundary transcript missing; check did not execute"; exit 1; }
+          grep -q 'RESULT: trust boundary check - 10 passed, 0 failed' pg-trust-boundary.log \
+            || { echo "::error::pg-trust-boundary.log does not record 10 passed, 0 failed"; exit 1; }
           "${PG_BIN}/postgres" --version | tee -a "$GITHUB_STEP_SUMMARY"
-          echo "RESULT: PostgreSQL lab EXECUTED - 36/36 checks, 5/5 mutations detected." \
+          echo "RESULT: PostgreSQL lab EXECUTED - 36/36 checks, 5/5 mutations detected, 10/10 trust boundary checks." \
             | tee -a "$GITHUB_STEP_SUMMARY"
         env:
           PG_BIN: ${{ steps.pg.outputs.bindir }}
