@@ -16,12 +16,20 @@ Two package-root files were renamed, because a GitHub repository root needs its 
 | `labs/` | 20 | byte-for-byte identical |
 | `postgresql/` | 7 | byte-for-byte identical |
 | `assessments/` | 7 | byte-for-byte identical |
-| `evidence/` (V4G2, V4G3, V4G12, V4GA) | 13 | byte-for-byte identical |
+| `evidence/` (V4G2, V4G3, V4G12, V4GA) | 12 | byte-for-byte identical |
 | `plans/` | 1 | byte-for-byte identical |
 | `requirements.txt` | 1 | byte-for-byte identical |
 | `run_python_labs.py` | 1 | byte-for-byte identical |
 
-That is 50 of the 51 original entries; the 51st is the package manifest itself, retained as described above.
+These 49 paths are the preserved payload. With the two renamed entries above
+(`README.md` and `SHA256SUMS.txt`) they account for all 51 entries in the
+original archive.
+
+The repository's `evidence/` directory holds 13 files at its top level, not 12:
+the extra one is the relocated original manifest
+[`V4G12_Source_SHA256SUMS.txt`](../evidence/V4G12_Source_SHA256SUMS.txt), which is a
+renamed entry listed above rather than a preserved payload file. It is therefore
+counted once, in the rename table, and not here.
 
 ## Verifying the mapping
 

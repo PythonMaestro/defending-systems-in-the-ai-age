@@ -6,7 +6,45 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-Nothing yet.
+Post-`rc.1` review findings. The published `v1.0.0-rc.1` tag and its assets are
+unchanged; these corrections will ship in the next tag.
+
+### Fixed
+
+- **Documented payload breakdown was off by one.** `docs/compatibility-mapping.md`
+  listed 13 preserved files under `evidence/`, which counted the relocated
+  original manifest `evidence/V4G12_Source_SHA256SUMS.txt`. That file is a
+  renamed entry, not preserved payload. The correct count is **12**, and the
+  per-path table now sums to **49** preserved payload files, which with the two
+  renamed entries accounts for all 51 original archive entries. The 49/49
+  verification itself was always correct; only the prose breakdown was wrong.
+- **README download instructions verified the wrong thing.** Section 18 told
+  readers to run `shasum -c SHA256SUMS.txt` against a downloaded archive, but
+  that manifest ships *inside* the archive and covers the extracted tree. The
+  section is now an ordered flow: verify the ZIP against its `.sha256`
+  **before extraction**, extract only on success, then verify the extracted
+  tree, then verify provenance against the original package.
+
+### Changed
+
+- **The PostgreSQL lab is now a required release validation.** The job declares
+  `PG_REQUIRED: "true"` and **fails** when a runner cannot execute the lab,
+  instead of warning and continuing. It still prints a distinct
+  `RESULT: PostgreSQL lab NOT EXECUTED` line, so an environment limitation
+  remains distinguishable from a genuine pass — it is simply no longer a
+  passing conclusion. A new "Confirm the database lab actually executed" step
+  asserts both recorded results are present in the transcripts the job just
+  produced, so the job cannot conclude success without them.
+- **`actions/upload-artifact` pinned to v6** (`b7c566a772e6b6bfb58ed0dc250532a479d7789f`),
+  which runs on Node 24. The previously pinned v5 targeted Node 20 and produced
+  a runtime deprecation warning in each of the two jobs that upload transcripts.
+  The other four pinned actions were checked and already run on Node 24.
+
+### Added
+
+- `scripts/check_payload_breakdown.py`, run in CI, derives the per-directory
+  payload counts from the original manifest and fails if the documented table
+  disagrees. It reproduces the off-by-one above as a failure.
 
 ## [1.0.0-rc.1] — 2026-12-28
 

@@ -230,14 +230,50 @@ Please report suspected vulnerabilities in this companion code privately — see
 
 ## 18. Downloading the companion
 
-Download the companion archive and its checksum file from this repository's **Releases** page, then verify before use:
+Download **both** assets from this repository's [Releases](https://github.com/PythonMaestro/defending-systems-in-the-ai-age/releases) page: the companion archive and its `.sha256` checksum file.
+
+**Verify the archive before extracting it.** A corrupted or tampered archive should be rejected before any of its contents reach your filesystem.
+
+### Step 1 — verify the downloaded ZIP (before extraction)
+
+Run this in the directory you downloaded into, with both files side by side:
+
+```sh
+# macOS
+shasum -a 256 -c defending-systems-in-the-ai-age-companion-<version>.zip.sha256
+# GNU coreutils
+sha256sum -c defending-systems-in-the-ai-age-companion-<version>.zip.sha256
+```
+
+Expect exactly `defending-systems-in-the-ai-age-companion-<version>.zip: OK`.
+
+If it prints `FAILED`, or the file cannot be read, **stop — do not extract the archive.** Delete it and download again. Cross-check the digest against the one published in the release notes; if they still differ, do not use the archive.
+
+### Step 2 — extract only after Step 1 passes
+
+```sh
+unzip defending-systems-in-the-ai-age-companion-<version>.zip
+cd defending-systems-in-the-ai-age-companion-<version>
+```
+
+### Step 3 — verify the extracted tree
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt      # macOS
 sha256sum -c SHA256SUMS.txt          # GNU coreutils
 ```
 
-Compare the printed digest with the one published in the release notes. If the digests differ, do not use the archive.
+Every line must read `OK`, with no `FAILED` line and no warning about unreadable files.
+
+### Step 4 — verify provenance against the original package
+
+```sh
+bash scripts/verify_source_integrity.sh
+```
+
+This confirms the 49 preserved payload files still match the original, unmodified V4G12 manifest.
+
+These hashes prove byte integrity only. They are not a trusted publication signature and do not by themselves establish who produced the archive.
 
 ## Copyright and licensing
 

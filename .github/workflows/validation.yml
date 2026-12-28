@@ -78,7 +78,7 @@ jobs:
 
       - name: Upload Python transcript
         if: always()
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: python-run-log
           path: python-run.log
@@ -108,6 +108,9 @@ jobs:
 
       - name: Verify documented baselines
         run: python scripts/check_counts.py
+
+      - name: Verify the documented payload breakdown
+        run: python scripts/check_payload_breakdown.py
 
       - name: Validate JSON structure
         run: |
@@ -325,6 +328,10 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+    env:
+      # Release validation requires a real database run. A runner that cannot
+      # execute the lab fails this job; it is never reported as a pass.
+      PG_REQUIRED: "true"
     steps:
       - name: Check out repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -351,8 +358,14 @@ jobs:
             [[ -x $candidate/initdb ]] && bindir=$candidate
           done
           if [[ -z $bindir ]]; then
-            echo "::warning::No PostgreSQL server tools on this runner; skipping the database lab."
             echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "RESULT: PostgreSQL lab NOT EXECUTED - no server tools on this runner." \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+            if [[ ${PG_REQUIRED:-false} == true ]]; then
+              echo "::error::Required PostgreSQL validation could not execute on this runner; failing instead of reporting a pass."
+              exit 1
+            fi
+            echo "::warning::No PostgreSQL server tools on this runner; database lab NOT EXECUTED."
             exit 0
           fi
           echo "available=true" >> "$GITHUB_OUTPUT"
@@ -384,13 +397,27 @@ jobs:
           grep -q 'RESULT 5/5 targeted policy mutations detected' pg-mutation.log \
             || { echo "::error::expected all 5 policy mutations to be detected"; exit 1; }
 
-      - name: Report skip
-        if: steps.pg.outputs.available != 'true'
-        run: echo "PostgreSQL server tools unavailable - database lab NOT EXECUTED on this runner."
+      - name: Confirm the database lab actually executed
+        if: steps.pg.outputs.available == 'true'
+        working-directory: postgresql
+        run: |
+          # Positive gate: this job cannot conclude success unless both recorded
+          # results are present in the transcripts it just produced.
+          test -s pg-lab.log && test -s pg-mutation.log \
+            || { echo "::error::PostgreSQL transcripts missing; lab did not execute"; exit 1; }
+          grep -q 'RESULT 36/36 PASS' pg-lab.log \
+            || { echo "::error::pg-lab.log does not record 36/36 PASS"; exit 1; }
+          grep -q 'RESULT 5/5 targeted policy mutations detected' pg-mutation.log \
+            || { echo "::error::pg-mutation.log does not record 5/5 mutations detected"; exit 1; }
+          "${PG_BIN}/postgres" --version | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "RESULT: PostgreSQL lab EXECUTED - 36/36 checks, 5/5 mutations detected." \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          PG_BIN: ${{ steps.pg.outputs.bindir }}
 
       - name: Upload PostgreSQL transcripts
         if: always() && steps.pg.outputs.available == 'true'
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: postgresql-logs
           path: postgresql/pg-*.log
