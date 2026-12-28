@@ -121,6 +121,33 @@ unchanged; these corrections will ship in the next tag.
   running both platform alternatives, fails closed, and cannot extract an archive
   that did not verify. README §11/§18, `docs/getting-started.md` and
   `docs/reproducibility.md` updated to match. *(IR-02)*
+- **Verification could pass without checking the requested archive.** The IR-02
+  entry above claimed the helper "cannot extract an archive that did not verify".
+  That claim was too strong, and the follow-up review was right to reject it. The
+  script ran `sha256sum -c "$archive.sha256"`, which delegates the decision to the
+  checksum file: if that file lists only *other* files, and those files are present
+  and match, the utility reports `OK` and exits `0` — and the archive the reader
+  asked about is never read at all. With `--extract`, an entirely unverified
+  archive was then unpacked. Reproduced locally with synthetic files before the
+  fix.
+
+  `scripts/verify_release.sh` no longer delegates. It parses the checksum file
+  itself, requires **exactly one** record naming the requested archive (matched on
+  basename), computes that archive's digest in-script, and compares. It now refuses
+  missing checksum files, malformed digests, non-canonical formats such as BSD
+  `SHA256 (f) = d`, empty or record-free files, duplicate or conflicting records,
+  and files that record only unrelated paths. Extraction runs only after the
+  requested archive has itself passed.
+
+  Reader instructions carried the same defect and are corrected: README §18 now
+  leads with the helper and, for the manual fallback, has readers compare digests
+  directly instead of running `sha256sum -c` on a detached checksum file. README
+  §11 and §18 Step 3 keep `-c`, which is correct there — `SHA256SUMS.txt` is a
+  genuine multi-file manifest.
+
+  Pinned by **`scripts/verify_release_tests.sh`**, 22 regression cases over
+  synthetic local archives, gated in CI. The suite was mutation-tested against the
+  pre-fix script, which it fails. *(IR-02A)*
 
 ## [1.0.0-rc.1] — 2026-12-28
 

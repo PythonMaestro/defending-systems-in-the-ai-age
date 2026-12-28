@@ -26,9 +26,15 @@ ARCHIVE="defending-systems-in-the-ai-age-companion-v1.0.0-rc.1.zip"
 bash scripts/verify_release.sh "$ARCHIVE" --extract
 ```
 
-That helper selects whichever checksum utility this system provides, verifies the
-archive against its detached `.sha256` file, and **extracts only if verification
-passed**. A non-zero exit means nothing was extracted; do not use the archive.
+That helper selects whichever checksum utility this system provides, locates the
+single checksum record naming **the archive you asked about**, computes that
+archive's digest itself, and **extracts only if that archive verified**. It refuses
+a checksum file that is missing, malformed, ambiguous, or that records only other
+files. A non-zero exit means nothing was extracted; do not use the archive.
+
+Run it from a clone of this repository. The copy inside the archive is only
+reachable after extraction, which is too late to gate on. See `README.md` §18 for a
+manual fallback if you have neither.
 
 To check the extracted tree afterwards:
 

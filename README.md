@@ -259,53 +259,97 @@ Download **both** assets from this repository's [Releases](https://github.com/Py
 
 ### Step 1 — verify the downloaded ZIP (before extraction)
 
-Run this in the directory you downloaded into, with both files side by side. Set `VERSION` to the release tag you downloaded:
+The reliable way is the helper script, which verifies the archive **you asked
+about** and extracts only on success:
 
 ```sh
 VERSION="v1.0.0-rc.1"
 ARCHIVE="defending-systems-in-the-ai-age-companion-$VERSION.zip"
 
+bash scripts/verify_release.sh "$ARCHIVE"
+```
+
+Set `VERSION` to the release tag you actually downloaded. The helper lives in this
+repository (`scripts/verify_release.sh`), so run it from a clone, or from a copy
+downloaded alongside the archive. It is also present inside the archive — but that
+copy is only reachable *after* extraction, which is too late to gate on.
+
+Expect exactly one line naming your archive, then a pass line:
+
+```
+defending-systems-in-the-ai-age-companion-v1.0.0-rc.1.zip: OK (3f2a…)
+Verification passed.
+```
+
+It exits `0` only when the requested archive verified: `1` on digest mismatch, `2`
+when the archive or its `.sha256` is missing, unreadable, malformed, ambiguous, or
+contains no record for your archive, and `3` when no SHA-256 utility is available.
+
+If it reports anything other than a pass, **stop — do not extract the archive.**
+Delete it and download again. Cross-check the digest against the one published in the
+release notes; if they still differ, do not use the archive.
+
+#### If you cannot run the helper
+
+Compare the digests yourself. Compute the digest of the archive you downloaded, then
+read the record published for it:
+
+```sh
 # Select exactly one checksum utility for this system. Do not run both:
-# on macOS `sha256sum` is usually absent, on many Linux images `shasum` is.
-if command -v sha256sum >/dev/null 2>&1; then SHACHECK=(sha256sum -c --)
-elif command -v shasum  >/dev/null 2>&1; then SHACHECK=(shasum -a 256 -c --)
-else echo "No SHA-256 utility found - cannot verify; stop here."; SHACHECK=(false)
+# on macOS `sha256sum` is often absent, on many Linux images `shasum` is.
+if command -v sha256sum >/dev/null 2>&1; then SHASUM=(sha256sum)
+elif command -v shasum  >/dev/null 2>&1; then SHASUM=(shasum -a 256)
+else echo "No SHA-256 utility found - cannot verify; stop here."; SHASUM=(false)
 fi
 
-"${SHACHECK[@]}" "$ARCHIVE.sha256"
+"${SHASUM[@]}" "$ARCHIVE"     # the digest of the file on your disk
+cat "$ARCHIVE.sha256"          # the digest recorded for it
 ```
 
-Expect exactly one line, ending in `: OK`:
+The two 64-character digests must be identical, **and** the filename printed by
+`cat` must be the archive you are about to extract. Cross-check the same digest
+against the release notes.
 
-```
-defending-systems-in-the-ai-age-companion-v1.0.0-rc.1.zip: OK
-```
-
-If it prints `FAILED`, or the file cannot be read, **stop — do not extract the archive.** Delete it and download again. Cross-check the digest against the one published in the release notes; if they still differ, do not use the archive.
+> **Do not verify with `sha256sum -c "$ARCHIVE.sha256"` alone.**
+> `-c` checks whatever the checksum file happens to list. If that file names only
+> other files, and those files are present and match, the utility reports `OK` and
+> exits `0` — while your archive is never checked at all. Some `sha256sum` builds
+> also exit `0` on an empty or malformed checksum file. A success line is only
+> meaningful if it names *your* archive. The helper script enforces that; `-c` does
+> not.
 
 ### Step 2 — extract only after Step 1 passes
 
-Chain extraction to the check with `&&` so that it **cannot run** if verification
-fails. Do not paste the `unzip` line on its own.
-
-```sh
-"${SHACHECK[@]}" "$ARCHIVE.sha256" && unzip "$ARCHIVE" && cd "${ARCHIVE%.zip}"
-```
-
-Or run the helper shipped in the archive's `scripts/` directory, which selects the
-utility, fails closed, and refuses to overwrite an existing directory:
+Let the helper gate extraction, so that unpacking cannot happen unless the archive
+itself verified:
 
 ```sh
 bash scripts/verify_release.sh "$ARCHIVE" --extract
 ```
 
-It exits `0` only when verification passed: `1` on checksum mismatch, `2` when the
-archive or its `.sha256` is missing or the target already exists, `3` when no
-SHA-256 utility is available. In every non-zero case nothing is extracted.
+It refuses to overwrite an existing directory, and in every non-zero case nothing is
+extracted.
+
+If you verified by hand instead, extract only after you have confirmed the two
+digests match, and only then:
+
+```sh
+unzip "$ARCHIVE" && cd "${ARCHIVE%.zip}"
+```
 
 ### Step 3 — verify the extracted tree
 
+`SHA256SUMS.txt` is a genuine multi-file manifest covering the whole payload, so `-c`
+is the right tool here — unlike Step 1, you are checking every file it lists, not one
+named archive.
+
 ```sh
+# Select exactly one checksum utility for this system. Do not run both.
+if command -v sha256sum >/dev/null 2>&1; then SHACHECK=(sha256sum -c --)
+elif command -v shasum  >/dev/null 2>&1; then SHACHECK=(shasum -a 256 -c --)
+else echo "No SHA-256 utility found - cannot verify; stop here."; SHACHECK=(false)
+fi
+
 "${SHACHECK[@]}" SHA256SUMS.txt
 ```
 

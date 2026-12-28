@@ -64,15 +64,24 @@ without rebuilding.
 ## 2. Verifying what is actually verifiable
 
 Use `scripts/verify_release.sh`, which selects one checksum utility, fails closed and
-never extracts an archive that did not verify:
+never extracts an archive that did not verify. It does **not** delegate the decision
+to `sha256sum -c`: it parses the checksum file, requires exactly one record naming
+the requested archive, computes that archive's digest itself, and compares. A
+checksum file that lists only unrelated files is refused rather than reported as a
+pass (finding IR-02A):
 
 ```sh
 bash scripts/verify_release.sh defending-systems-in-the-ai-age-companion-v1.0.0-rc.1.zip --extract
 ```
 
-Exit codes: `0` verified, `1` verification failed, `2` usage/missing input or refusal
-to overwrite, `3` no SHA-256 utility available. A non-zero exit means **do not use the
-archive** — see `README.md` §18.
+Exit codes: `0` verified, `1` digest mismatch, `2` cannot verify (usage error,
+missing archive or `.sha256`, malformed record, ambiguous duplicate records, no
+record for the requested archive, or refusal to overwrite an existing directory),
+`3` no SHA-256 utility available. A non-zero exit means **do not use the archive** —
+see `README.md` §18.
+
+Its behaviour is pinned by `scripts/verify_release_tests.sh`, 22 regression cases
+built from synthetic local archives, run in CI.
 
 Interpret the result precisely:
 

@@ -122,11 +122,27 @@ jobs:
       - name: Verify repository manifest
         run: sha256sum -c SHA256SUMS.txt
 
+      - name: Verify the manifest covers every tracked file
+        run: |
+          set -o pipefail
+          bash scripts/check_manifest_coverage.sh 2>&1 | tee manifest-coverage.log
+          grep -q 'RESULT: manifest coverage - 0 unlisted, 0 orphaned' manifest-coverage.log \
+            || { echo "::error::SHA256SUMS.txt does not cover every tracked file"; exit 1; }
+
       - name: Verify documented baselines
         run: python scripts/check_counts.py
 
       - name: Verify the documented payload breakdown
         run: python scripts/check_payload_breakdown.py
+
+      - name: Package verifier regression tests
+        run: |
+          set -o pipefail
+          echo "bash: $BASH_VERSION"
+          echo "sha256 utility: $(command -v sha256sum || command -v shasum)"
+          bash scripts/verify_release_tests.sh 2>&1 | tee verifier-run.log
+          grep -q 'RESULT: package verifier - 22 passed, 0 failed' verifier-run.log \
+            || { echo "::error::package verifier regression tests did not report 22/22"; exit 1; }
 
       - name: Validate JSON structure
         run: |
