@@ -1,0 +1,114 @@
+V4G14 CR-09-review mutation investigation transcript
+====================================================
+
+This transcript records a NEW investigation run on the date below. It does not
+replace evidence/V4GA_Targeted_Probe_Index.csv, which remains the frozen
+historical record of the 39-probe campaign (38 DETECTED, 1 SURVIVED).
+
+Generated     : 2026-12-28T09:41:31Z
+Commit        : 061e843cafe3a19107c9caa19fa4f027867d45b6 (investigation artifacts not yet committed)
+Python        : Python 3.12.13 (main, Apr 14 2026, 14:36:32) [Clang 22.1.3 ] 
+Platform      : Darwin 25.5.0 x86_64
+
+--- 1. Historical record under investigation ------------------------------
+$ grep '^CR-09' evidence/V4GA_Targeted_Probe_Index.csv
+CR-09-evidence,DETECTED,HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py,Tests.test_same_instant_evidence_denied
+CR-09-review,SURVIVED,HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py,Tests.test_preissued_review_denied
+CR-09-dwell,DETECTED,HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py,Tests.test_limited_service_observation_bound
+
+Two sibling bound probes were DETECTED; only the review lower bound survived.
+
+--- 2. The mutation ------------------------------------------------------
+Probe CR-09-review relaxes the review-issuance lower bound in advance():
+12c12
+<         or not s.entered < approval.issued <= now
+---
+>         or not s.entered <= approval.issued <= now
+
+--- 3. Fixture integrity -------------------------------------------------
+$ shasum -a 256 labs/HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py
+322a04810d4e3ec5a6714b70f6b7b0651a5f05ba1e28530b7228652933e930e4  labs/HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py
+Manifest entry (evidence/V4G12_Source_SHA256SUMS.txt):
+322a04810d4e3ec5a6714b70f6b7b0651a5f05ba1e28530b7228652933e930e4  labs/HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py
+
+The shipped fixture is unmodified and still matches the recorded manifest hash.
+The mutant exists only in a disposable scratch copy outside the repository and
+is never committed.
+
+--- 4. Reproducing the historical survival -------------------------------
+$ python -I labs/HarborDesk_Chapter19_Recovery_Gate_Lab_v0.1.py                       # original   -> exit 0
+Ran 50 tests in 0.007s
+
+OK
+
+$ python -I <scratch mutant copy>            # CR-09-review -> exit 0
+Ran 50 tests in 0.007s
+
+OK
+
+The lab's own 50 tests pass against the mutant. The historical SURVIVED result
+is reproduced exactly on current tooling.
+
+--- 5. Classification: differential search -------------------------------
+The mutation can only change behaviour when approval.issued == s.entered.
+A differential harness compared advance() on the original and the mutant over
+a bounded grid of stages, targets, clocks, issuance times and evidence
+observation times, comparing BOTH Decision.eligible and Decision.reasons.
+
+$ python -I differential.py                  # -> exit 0
+configurations compared: 9792
+ELIGIBILITY differences: 0
+REASON-only differences: 3264
+    at ('restricted', 'contained', 100, 100, (99, 99), 99)
+      original: ('prestage:evidence_preserved', 'prestage:restriction_verified', 'review_required')
+      mutated : ('prestage:evidence_preserved', 'prestage:restriction_verified')
+    at ('restricted', 'contained', 100, 100, (99, 99), 100)
+      original: ('prestage:evidence_preserved', 'prestage:restriction_verified', 'review_required')
+      mutated : ('prestage:evidence_preserved', 'prestage:restriction_verified')
+    at ('restricted', 'contained', 100, 100, (99, 99), 101)
+      original: ('prestage:evidence_preserved', 'prestage:restriction_verified', 'review_required')
+      mutated : ('prestage:evidence_preserved', 'prestage:restriction_verified')
+
+--- 6. Classification: attempted refutation ------------------------------
+A second harness tried to refute the structural claim that the mutant can
+never become eligible, by brute-forcing the boundary case directly.
+
+$ python -I equivalence.py                   # -> exit 0
+NEEDED per stage:
+   contained        ['evidence_preserved', 'restriction_verified']
+   remediated       ['cause_addressed', 'trust_reestablished']
+   restored_isolated ['candidate_verified', 'restore_reconciled']
+   limited_service  ['dependencies_ready', 'monitoring_verified', 'tenant_boundaries']
+   normal_service   ['continuity_reconciled', 'limited_service_verified']
+STAGES: ('restricted', 'contained', 'remediated', 'restored_isolated', 'limited_service', 'normal_service')
+
+boundary configurations evaluated : 722600
+mutant eligible=True at boundary  : 0
+ELIGIBILITY-DISTINGUISHING inputs : 0
+
+--- 7. Verification of the correction ------------------------------------
+tests/test_recovery_gate_reason_codes.py asserts the reason codes that the
+lab's own deny() helper never checks. Run against both implementations:
+
+$ python -I run_regression_tests.py          # original -> exit 0
+Ran 9 tests in 0.002s
+
+OK
+RESULT 9/9 PASS regression assertions
+
+$ python -I run_regression_tests.py          # mutant   -> exit 1
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+FAILED (failures=3)
+RESULT: regression suite FAILED - 3 failures, 0 errors, 0 unexpected successes
+
+The correction kills the probe: the gate exits 0 against the shipped fixture
+and 1 against the mutant.
+
+--- 8. Scope limits ------------------------------------------------------
+This investigation covers ONE probe, CR-09-review, from the historical
+39-probe targeted campaign. It does not re-run the other 38 probes and does
+not reproduce the historical 918-mutant campaign. Mutations that were
+proposed but never executed remain open work and are not claimed as detected.

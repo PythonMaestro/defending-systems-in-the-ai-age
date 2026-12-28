@@ -42,9 +42,13 @@ Published example filenames are not renamed or moved without a compatibility map
 uv venv --python 3.12
 uv pip install -r requirements.txt
 .venv/bin/python run_python_labs.py
+.venv/bin/python run_regression_tests.py
 bash scripts/verify_source_integrity.sh
 .venv/bin/python scripts/check_counts.py
+.venv/bin/python scripts/check_payload_breakdown.py
 ```
+
+All five commands must exit zero before you open a pull request. CI runs the same checks on `ubuntu-24.04`.
 
 For new Python utilities, use type hints and a short docstring stating what the utility does and what it does not verify. For new Node.js projects, prefer `pnpm`; the existing PostgreSQL lab keeps `npm ci` with its committed lockfile. Match the surrounding style; avoid adding dependencies.
 

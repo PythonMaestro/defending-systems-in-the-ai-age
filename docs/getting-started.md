@@ -66,9 +66,13 @@ Each fixture prints a standard `unittest` summary. The per-program expected coun
 ## 6. Check integrity
 
 ```sh
-bash scripts/verify_source_integrity.sh    # payload matches the original V4G12 package
-.venv/bin/python scripts/check_counts.py   # documented baselines match the shipped data
+bash scripts/verify_source_integrity.sh              # payload matches the original V4G12 package
+.venv/bin/python scripts/check_counts.py             # documented baselines match the shipped data
+.venv/bin/python scripts/check_payload_breakdown.py  # documented per-directory payload counts add up
+.venv/bin/python run_regression_tests.py             # regression assertions on the preserved fixtures
 ```
+
+Each command exits non-zero on failure. Treat a non-zero exit as a failure to investigate, not a warning to skip.
 
 ## 7. Where to go next
 

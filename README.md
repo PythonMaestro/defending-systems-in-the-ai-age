@@ -69,12 +69,14 @@ Chapters 1–3 are conceptual and ship no executable fixture. Full defensive cov
 |---|---|
 | [`labs/`](labs/) | The twenty Python defensive teaching fixtures, byte-for-byte as referenced by the book. |
 | [`run_python_labs.py`](run_python_labs.py) | Hash-checks and runs all twenty programs, asserting the recorded per-program test counts. |
+| [`run_regression_tests.py`](run_regression_tests.py) | Runs the regression suite in [`tests/`](tests/) and fails on any missing or failing assertion. |
+| [`tests/`](tests/) | Post-release regression assertions that the preserved fixtures' own tests do not make. Not teaching fixtures. |
 | [`postgresql/`](postgresql/) | Disposable PostgreSQL row-level-security exercise, locked npm manifest and instructions. |
 | [`assessments/`](assessments/) | 40 threat-family mappings, 373 proposed scenarios, 22 requirement groups, criteria, run-record template, identifier index. |
 | [`evidence/`](evidence/) | Original V4G2/V4G3/V4G12 transcripts and indexes, plus `v4g13-local-rerun/` containing newly generated results kept separate from the originals. |
 | [`plans/`](plans/) | Chapter 9 delivery-control and evidence plan referenced by the book. |
 | [`docs/`](docs/) | Getting started, lab guide, assessment guide, reproducibility notes, and the compatibility mapping. |
-| [`scripts/`](scripts/) | Integrity verification, baseline count checks, and manifest generation. |
+| [`scripts/`](scripts/) | Integrity verification, baseline and payload-breakdown checks, manifest generation, and release packaging. |
 | [`SHA256SUMS.txt`](SHA256SUMS.txt) | Integrity manifest for the repository tree. |
 | [`evidence/V4G12_Source_SHA256SUMS.txt`](evidence/V4G12_Source_SHA256SUMS.txt) | The original, unmodified V4G12 package manifest, retained for provenance. |
 
@@ -224,6 +226,8 @@ Repository releases are tagged `vMAJOR.MINOR.PATCH`, with prereleases suffixed `
 
 Published tags are never moved or overwritten. Release assets are generated from an explicit allowlist of reader-facing files and ship with SHA-256 checksums. See [`CHANGELOG.md`](CHANGELOG.md).
 
+**The published `v1.0.0-rc.1` asset is a frozen snapshot, not the current tree.** It does not contain `tests/`, `run_regression_tests.py` or `scripts/check_payload_breakdown.py`, all of which were added after it was cut. If you downloaded `rc.1` and want the corrections, clone the repository instead, or wait for the next tag. The unreleased-changes table in [`CHANGELOG.md`](CHANGELOG.md) lists exactly what differs.
+
 ## 17. Reporting a security issue
 
 Please report suspected vulnerabilities in this companion code privately — see [`SECURITY.md`](SECURITY.md). Do not open a public issue for an unfixed vulnerability.
@@ -236,24 +240,29 @@ Download **both** assets from this repository's [Releases](https://github.com/Py
 
 ### Step 1 — verify the downloaded ZIP (before extraction)
 
-Run this in the directory you downloaded into, with both files side by side:
+Run this in the directory you downloaded into, with both files side by side. Set `VERSION` to the release tag you downloaded:
 
 ```sh
-# macOS
-shasum -a 256 -c defending-systems-in-the-ai-age-companion-<version>.zip.sha256
-# GNU coreutils
-sha256sum -c defending-systems-in-the-ai-age-companion-<version>.zip.sha256
+VERSION="v1.0.0-rc.1"
+ARCHIVE="defending-systems-in-the-ai-age-companion-$VERSION.zip"
+
+shasum -a 256 -c "$ARCHIVE.sha256"   # macOS
+sha256sum -c "$ARCHIVE.sha256"       # GNU coreutils
 ```
 
-Expect exactly `defending-systems-in-the-ai-age-companion-<version>.zip: OK`.
+Expect exactly one line, ending in `: OK`:
+
+```
+defending-systems-in-the-ai-age-companion-v1.0.0-rc.1.zip: OK
+```
 
 If it prints `FAILED`, or the file cannot be read, **stop — do not extract the archive.** Delete it and download again. Cross-check the digest against the one published in the release notes; if they still differ, do not use the archive.
 
 ### Step 2 — extract only after Step 1 passes
 
 ```sh
-unzip defending-systems-in-the-ai-age-companion-<version>.zip
-cd defending-systems-in-the-ai-age-companion-<version>
+unzip "$ARCHIVE"
+cd "${ARCHIVE%.zip}"
 ```
 
 ### Step 3 — verify the extracted tree

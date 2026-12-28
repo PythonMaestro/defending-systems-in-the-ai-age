@@ -16,8 +16,10 @@ ALLOW=(
   CHANGELOG.md
   requirements.txt
   run_python_labs.py
+  run_regression_tests.py
   SHA256SUMS.txt
   labs
+  tests
   postgresql
   assessments
   evidence

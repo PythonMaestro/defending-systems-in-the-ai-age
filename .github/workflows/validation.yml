@@ -57,7 +57,7 @@ jobs:
           PY
 
       - name: Compile every Python source file
-        run: .venv/bin/python -m compileall -q labs scripts run_python_labs.py postgresql/mutation_check.py
+        run: .venv/bin/python -m compileall -q labs scripts tests run_python_labs.py run_regression_tests.py postgresql/mutation_check.py
 
       - name: Verify pinned dependency versions
         run: |
@@ -76,12 +76,28 @@ jobs:
           grep -q 'RESULT: 715 passing local test methods, 20/20 programs matched' python-run.log \
             || { echo "::error::expected 715 passing tests across 20/20 programs"; exit 1; }
 
+      - name: Run the security regression suite
+        run: |
+          # Reason-code assertions that the shipped fixtures' own tests do not
+          # make. A failure here means a security invariant lost its cover, so
+          # it fails the job rather than being reported as a skip.
+          .venv/bin/python run_regression_tests.py | tee regression-run.log
+          status=${PIPESTATUS[0]}
+          if [[ $status -ne 0 ]]; then
+            echo "::error::security regression suite failed (exit $status)"
+            exit "$status"
+          fi
+          grep -q 'RESULT 9/9 PASS regression assertions' regression-run.log \
+            || { echo "::error::expected 9/9 passing regression assertions"; exit 1; }
+
       - name: Upload Python transcript
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: python-run-log
-          path: python-run.log
+          path: |
+            python-run.log
+            regression-run.log
           retention-days: 14
 
   integrity-and-data:

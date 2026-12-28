@@ -72,10 +72,12 @@ Linux x86-64, Linux aarch64 and arm64 macOS all have prebuilt wheels and need no
 uv venv --python 3.12
 uv pip install -r requirements.txt
 
-.venv/bin/python run_python_labs.py          # 715 / 20 programs
-bash scripts/verify_source_integrity.sh      # 49 payload files vs original manifest
-.venv/bin/python scripts/check_counts.py     # documented baselines vs shipped data
-shasum -a 256 -c SHA256SUMS.txt              # repository tree integrity
+.venv/bin/python run_python_labs.py                   # 715 / 20 programs
+.venv/bin/python run_regression_tests.py              # 9 / 9 regression assertions
+bash scripts/verify_source_integrity.sh               # 49 payload files vs original manifest
+.venv/bin/python scripts/check_counts.py              # documented baselines vs shipped data
+.venv/bin/python scripts/check_payload_breakdown.py   # documented payload breakdown adds up
+shasum -a 256 -c SHA256SUMS.txt                       # repository tree integrity
 
 cd postgresql
 npm ci --ignore-scripts

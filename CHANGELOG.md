@@ -9,6 +9,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 Post-`rc.1` review findings. The published `v1.0.0-rc.1` tag and its assets are
 unchanged; these corrections will ship in the next tag.
 
+> **Reading the evidence in this repository.** Two distinct states are recorded
+> here and must not be conflated:
+>
+> | | Frozen `v1.0.0-rc.1` | Repository `HEAD` |
+> |---|---|---|
+> | Tag and assets | Published, immutable, never moved | n/a |
+> | Payload | 49 preserved files, 70 manifest entries | 49 preserved files, manifest regenerated from Git |
+> | Regression suite | **absent** | `tests/`, `run_regression_tests.py` |
+> | Payload-breakdown check | **absent** | `scripts/check_payload_breakdown.py` |
+> | `CR-09-review` probe | historical **SURVIVED** | detected by the regression suite |
+> | Evidence of record | `evidence/V4GA_Targeted_Probe_Index.csv`, `evidence/V4G12_*`, `evidence/V4G2_*`, `evidence/V4G3_*` | the same files, unchanged, **plus** `evidence/V4G14_*` |
+>
+> Historical evidence files are never edited. New results are written to new
+> files. `evidence/V4G14_Targeted_Probe_Reverification.csv` records both the
+> historical result and the new one per probe, and marks the 38 probes that
+> were **not** re-executed as `NOT RE-EXECUTED` rather than inferring a result.
+
 ### Fixed
 
 - **Documented payload breakdown was off by one.** `docs/compatibility-mapping.md`
@@ -45,6 +62,19 @@ unchanged; these corrections will ship in the next tag.
 - `scripts/check_payload_breakdown.py`, run in CI, derives the per-directory
   payload counts from the original manifest and fails if the documented table
   disagrees. It reproduces the off-by-one above as a failure.
+- **Regression cover for the surviving `CR-09-review` mutation probe.**
+  `tests/test_recovery_gate_reason_codes.py` asserts the *reason codes* that
+  the Chapter 19 fixture's own `deny()` helper never checks, and
+  `run_regression_tests.py` runs the suite as a CI gate that fails rather than
+  skips. The historical probe survived because the fixture asserted only that
+  the gate denied, never why; at the mutated boundary a second independent rule
+  also fires, so the denial was over-determined and the weakened bound was
+  invisible. Investigation evidence is in
+  `evidence/V4G14_CR09_Mutation_Investigation_Transcript.txt`. The preserved
+  fixture is **not** modified — it still matches the original V4G12 manifest
+  byte for byte, and the new tests import it and pin its SHA-256.
+- The release allowlist now includes `tests/` and `run_regression_tests.py`, so
+  a reader's archive can run the same regression gate CI runs.
 
 ## [1.0.0-rc.1] — 2026-12-28
 
